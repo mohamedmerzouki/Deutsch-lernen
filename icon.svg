@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- App icon: navy background, gold graduation cap + "De" — same brand as the blog -->
+  <rect width="512" height="512" rx="96" fill="#0f2a4a"/>
+  <rect x="24" y="24" width="464" height="464" rx="80" fill="none" stroke="#d4a017" stroke-width="10"/>
+  <!-- graduation cap -->
+  <g fill="#d4a017">
+    <polygon points="256,108 72,196 256,284 440,196"/>
+    <path d="M168 236 v92 c0 34 176 34 176 0 v-92 l-88 30 z"/>
+    <rect x="424" y="196" width="12" height="120" rx="6"/>
+    <circle cx="430" cy="332" r="16"/>
+  </g>
+  <!-- De -->
+  <text x="256" y="452" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="104" font-weight="bold" fill="#f2c94c">De</text>
+</svg>

@@ -1,0 +1,50 @@
+/* Service worker — German flashcards PWA.
+   Caches the app shell (including the lazy audio-data chunks) so the app works
+   fully offline after the first visit, including audio.
+   Audio is embedded as base64 in audio-data-a1/a2/b1.js — there are no MP3 files. */
+const CACHE_NAME = 'deutsch-karten-v3';
+const ASSETS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon.svg',
+  './audio-data-a1.js',
+  './audio-data-a2.js',
+  './audio-data-b1.js'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(ASSETS))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  // Only handle same-origin requests; let everything else go to the network.
+  if (url.origin !== self.location.origin) return;
+
+  event.respondWith(
+    caches.match(event.request, { ignoreSearch: true }).then((cached) => {
+      if (cached) return cached;
+      return fetch(event.request).then((response) => {
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return response;
+      }).catch(() => caches.match('./index.html'));
+    })
+  );
+});

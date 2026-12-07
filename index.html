@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تعلّم الألمانية — بطاقات</title>
+<meta name="description" content="بطاقات لحفظ الكلمات الألمانية بطريقة التكرار المتباعد — للمغاربة المقبلين على الأوسبيلدونغ في ألمانيا">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f2a4a">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ألمانية">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{
+  --navy:#0f2a4a; --navy2:#16406b; --gold:#d4a017; --gold2:#f2c94c;
+  --bg:#f4f1e8; --card:#ffffff; --ink:#1c2733; --muted:#5b6b7c;
+  --green:#1e7d4f; --green-bg:#e3f2e9; --red:#c0392b; --red-bg:#fdecea;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Arabic",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:18px 16px 14px;text-align:center;border-bottom:4px solid var(--gold)}
+header .brand{font-size:24px;font-weight:800}
+header .sub{font-size:13px;opacity:.85;margin-top:2px}
+header .row{margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:12px;padding:4px 10px;border-radius:999px}
+.badge.gold{background:var(--gold);border-color:var(--gold);color:#231a00;font-weight:700}
+main{max-width:640px;margin:0 auto;padding:14px 12px 110px}
+.view{display:none}
+.view.active{display:block}
+.panel{background:var(--card);border:1px solid #e3ddcc;border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(15,42,74,.08)}
+.panel h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
+.panel h3{margin:0 0 8px;font-size:15px;color:var(--navy)}
+.muted{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid #e3ddcc;border-radius:var(--radius);padding:14px;text-align:center}
+.stat .num{font-size:30px;font-weight:800;color:var(--navy);line-height:1.1}
+.stat .lbl{font-size:13px;color:var(--muted)}
+.stat .num.gold{color:var(--gold)}
+.bar{height:10px;background:#ece7d8;border-radius:99px;overflow:hidden;margin:4px 0 10px}
+.bar > div{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:8px}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-gold{background:var(--gold);color:#231a00}
+.btn-green{background:var(--green);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn-outline{background:#fff;border:2px solid var(--navy);color:var(--navy)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn-row{display:flex;gap:10px}
+.btn-row .btn{margin-top:0}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pill{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:7px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.pill.active{background:var(--navy);color:#fff}
+.pill.gold{border-color:var(--gold);color:#7a5c00}
+.pill.gold.active{background:var(--gold);color:#231a00}
+/* flashcard */
+.flip{perspective:1200px;min-height:300px;margin-bottom:12px;cursor:pointer}
+.flip-inner{position:relative;width:100%;min-height:300px;transition:transform .55s;transform-style:preserve-3d}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border:2px solid var(--navy);border-radius:20px;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 4px 14px rgba(15,42,74,.14)}
+.face.back{transform:rotateY(180deg);border-color:var(--gold);background:#fffdf4}
+.face .lvl{position:absolute;top:12px;inset-inline-start:12px;background:var(--navy);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px}
+.face .cat{position:absolute;top:12px;inset-inline-end:12px;background:#eee7cf;color:#6b5a1d;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px}
+.de-word{font-size:34px;font-weight:800;color:var(--navy);line-height:1.25}
+.de-word .art{color:var(--gold);font-size:26px}
+.de-word small{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:4px}
+.ar-word{font-size:30px;font-weight:800;color:var(--navy)}
+.example{margin-top:14px;font-size:15px;background:#f4f1e8;border-radius:12px;padding:10px 12px;width:100%}
+.example .ex-de{font-weight:700}
+.example .ex-ar{color:var(--muted);font-size:14px}
+.hint{font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
+.speak{position:absolute;bottom:12px;inset-inline-end:12px;border:0;background:var(--gold);color:#231a00;width:46px;height:46px;border-radius:50%;font-size:22px;cursor:pointer}
+.star{position:absolute;bottom:12px;inset-inline-start:12px;border:0;background:#fff;border:2px solid var(--gold);width:46px;height:46px;border-radius:50%;font-size:22px;cursor:pointer;color:#b9b2a0;line-height:1}
+.star.on{color:var(--gold);background:#fff8e1}
+.ex-speak{margin-top:8px;border:2px solid var(--gold);background:#fff;color:#7a5c00;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.progress-line{font-size:13px;color:var(--muted);text-align:center;margin-bottom:8px}
+.grade{display:none;gap:10px}
+.grade.show{display:flex}
+.opt{display:block;width:100%;text-align:start;background:#fff;border:2px solid #d8d2c2;border-radius:14px;padding:14px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:8px;color:var(--ink)}
+.opt:hover{border-color:var(--navy)}
+.opt.correct{background:var(--green-bg);border-color:var(--green);color:var(--green)}
+.opt.wrong{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+.opt:disabled{cursor:default}
+.de{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.q-word{font-size:26px;font-weight:800;color:var(--navy);text-align:center}
+.score-big{font-size:44px;font-weight:800;color:var(--navy);text-align:center}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 12px 30px}
+.kbd-hint{background:#fffdf4;border:1px dashed var(--gold);border-radius:12px;padding:10px 12px;font-size:13px}
+ol.tight{margin:6px 0;padding-inline-start:20px}
+ol.tight li{margin-bottom:4px}
+/* bottom navigation */
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid var(--navy);display:flex;z-index:50;padding-bottom:env(safe-area-inset-bottom)}
+.bottomnav button{flex:1;background:none;border:0;padding:8px 2px 10px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bottomnav button .ic{font-size:20px;line-height:1}
+.bottomnav button.active{color:var(--navy)}
+.bottomnav button.active .ic{color:var(--gold)}
+/* level-up celebration */
+.levelup{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--gold),var(--gold2));color:#231a00;font-weight:800;padding:12px 20px;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.25);z-index:100;animation:pop .4s ease;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+@keyframes pop{0%{transform:translateX(-50%) scale(.7);opacity:0}100%{transform:translateX(-50%) scale(1);opacity:1}}
+/* search + browse */
+.searchbox{width:100%;padding:13px 14px;border:2px solid var(--navy);border-radius:14px;font-size:16px;font-family:inherit;background:#fff}
+.wordrow{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:start;background:#fff;border:1px solid #e3ddcc;border-radius:12px;padding:10px 12px;margin-top:6px;cursor:pointer;font-family:inherit;font-size:15px;color:var(--ink)}
+.wordrow:hover{border-color:var(--navy)}
+.wordrow .wr-ar{color:var(--muted)}
+.wordrow .wr-lvl{background:var(--navy);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;flex-shrink:0}
+.catgroup h3{margin:14px 0 4px;color:var(--navy);font-size:16px}
+.catgroup h3 span{color:var(--muted);font-size:13px;font-weight:400}
+/* badges */
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.badge-item{border:2px solid #e3ddcc;border-radius:14px;padding:12px;text-align:center;background:#faf8f1}
+.badge-item.earned{border-color:var(--gold);background:#fff8e1}
+.badge-item.locked{opacity:.55}
+.badge-item .bi{font-size:28px;line-height:1.2}
+.badge-item .bn{font-weight:800;font-size:14px;color:var(--navy)}
+.badge-item .bd{font-size:12px;color:var(--muted)}
+/* typing quiz */
+.type-input{width:100%;padding:13px 14px;border:2px solid var(--navy);border-radius:14px;font-size:18px;font-family:inherit;text-align:left;background:#fff}
+.type-input:disabled{opacity:.6}
+.autoplay-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid #e3ddcc;border-radius:var(--radius);padding:12px 16px;margin-bottom:12px;font-weight:700;font-size:15px;color:var(--navy)}
+.autoplay-row input{width:20px;height:20px;accent-color:var(--gold)}
+.wod-word{font-size:30px;font-weight:800;color:var(--navy);text-align:center}
+.wod-word .art{color:var(--gold);font-size:22px}
+.goal-flex{display:flex;align-items:center;gap:16px}
+.goal-flex .ring{flex-shrink:0}
+@media (max-width:380px){.de-word{font-size:28px}.ar-word{font-size:26px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">🎓 تعلّم الألمانية</div>
+  <div class="sub">بطاقات الكلمات • التكرار المتباعد • الأوسبيلدونغ في ألمانيا</div>
+  <div class="row">
+    <button class="badge gold" id="installBtn" style="display:none;cursor:pointer;border:0;font-family:inherit">⬇️ ثبّت التطبيق على هاتفك</button>
+    <span class="badge" id="offlineBadge" style="display:none">📶 يعمل دون إنترنت</span>
+    <span class="badge" id="onlineBadge">🌐 متصل</span>
+  </div>
+</header>
+
+<div id="levelUpBanner" class="levelup" style="display:none"></div>
+
+<main>
+  <!-- ============ HOME ============ -->
+  <section id="view-home" class="view active">
+    <div class="stats">
+      <div class="stat"><div class="num" id="stTotal">0</div><div class="lbl">كلمة في التطبيق</div></div>
+      <div class="stat"><div class="num gold" id="stLearned">0</div><div class="lbl">كلمة محفوظة ✅</div></div>
+      <div class="stat"><div class="num" id="stDue">0</div><div class="lbl">كلمة تنتظر المراجعة 🔁</div></div>
+      <div class="stat"><div class="num" id="stStreak">0</div><div class="lbl">يوم متتالي 🔥</div></div>
+    </div>
+
+    <div class="panel">
+      <h2>⭐ مستواك ونقاط XP</h2>
+      <div id="xpHome"></div>
+    </div>
+
+    <div class="panel">
+      <h2>🌟 كلمة اليوم</h2>
+      <div id="wodBody"></div>
+    </div>
+
+    <div class="panel">
+      <h2>🎯 هدف اليوم</h2>
+      <div class="goal-flex">
+        <div class="ring" id="goalRingHome"></div>
+        <div>
+          <div id="goalTextHome" style="font-weight:800;font-size:17px;color:var(--navy)"></div>
+          <p class="muted" style="margin:4px 0 0">راجع كلمات كل يوم لتحافظ على السلسلة 🔥 — تقدر تبدّل الهدف من صفحة التقدم.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>🔍 ابحث عن كلمة</h2>
+      <input class="searchbox" id="homeSearch" type="search" placeholder="ابحث بكلمة ألمانية أو عربية..." autocomplete="off">
+      <button class="btn btn-outline" id="btnBrowse">📚 تصفح كل الكلمات حسب التصنيف</button>
+    </div>
+
+    <div class="panel">
+      <h2>📊 تقدمك حسب المستوى</h2>
+      <div id="levelBars"></div>
+      <button class="btn btn-gold" id="btnReview">▶️ ابدأ المراجعة (<span id="dueCountBtn">0</span> كلمة)</button>
+      <button class="btn btn-navy" id="btnNew">🆕 كلمات جديدة</button>
+      <button class="btn btn-outline" id="btnQuizHome">✏️ اختبر نفسك — 10 أسئلة</button>
+    </div>
+
+    <div class="panel">
+      <h2>🧠 كيف تحفظ الكلمات؟</h2>
+      <ol class="tight">
+        <li>اقلب البطاقة وشوف المعنى بالعربية وجملة مثال.</li>
+        <li>قيّم نفسك: <b>عرفتها</b> أو <b>ما عرفتهاش</b>.</li>
+        <li>الكلمة اللي ما عرفتيهاش ترجع ليك بسرعة، واللي عرفتيها ترجع بعد مدة أطول (10 دقائق ← يوم ← 3 أيام ← أسبوع ← أسبوعان).</li>
+        <li>راجع كل يوم ولو 5 دقائق — الاستمرارية هي السر.</li>
+      </ol>
+      <p class="muted">كل تقدمك محفوظ في هاتفك فقط. لا حساب، لا سيرفر، لا تتبّع.</p>
+    </div>
+
+    <div class="panel">
+      <h2>📚 المستويات</h2>
+      <p><b>A1</b> — الحياة اليومية: تحيات، أرقام، أكل، عائلة، وقت.</p>
+      <p><b>A2</b> — الحياة في ألمانيا: سكن، مواصلات، تسوق، صحة، شغل.</p>
+      <p><b>B1</b> — الأوسبيلدونغ والشغل: مهن، مكان العمل، الطلبات، العقود.</p>
+    </div>
+  </section>
+
+  <!-- ============ STUDY ============ -->
+  <section id="view-study" class="view">
+    <div class="pills" id="deckPills">
+      <button class="pill active" data-deck="due">🔁 المراجعة</button>
+      <button class="pill" data-deck="A1">A1</button>
+      <button class="pill" data-deck="A2">A2</button>
+      <button class="pill" data-deck="B1">B1</button>
+      <button class="pill" data-deck="all">الكل</button>
+      <button class="pill gold" data-deck="fav">⭐ المفضلة</button>
+    </div>
+    <label class="autoplay-row">🔊 تشغيل الصوت تلقائيا عند ظهور البطاقة
+      <input type="checkbox" id="autoplayToggle">
+    </label>
+    <div id="studyArea"></div>
+    <div id="studyEmpty" class="panel" style="display:none">
+      <h2>🎉 لا كلمات هنا!</h2>
+      <p id="studyEmptyText"></p>
+      <button class="btn btn-gold" id="btnStudyNew">🆕 راجع كلمات جديدة</button>
+      <button class="btn btn-outline" id="btnStudyHome">🏠 رجوع للرئيسية</button>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section id="view-quiz" class="view">
+    <div id="quizSetup" class="panel">
+      <h2>✏️ اختبار — 10 أسئلة</h2>
+      <p class="muted">اختار نوع الاختبار والمستوى:</p>
+      <h3>نوع الاختبار</h3>
+      <div class="pills" id="quizModePills">
+        <button class="pill active" data-mode="mcq">🔀 اختيار من متعدد</button>
+        <button class="pill" data-mode="listen">🔊 استماع</button>
+        <button class="pill" data-mode="typing">⌨️ كتابة</button>
+      </div>
+      <h3>المستوى</h3>
+      <div class="pills" id="quizPills">
+        <button class="pill active" data-quiz="all">الكل</button>
+        <button class="pill" data-quiz="A1">A1</button>
+        <button class="pill" data-quiz="A2">A2</button>
+        <button class="pill" data-quiz="B1">B1</button>
+      </div>
+      <p class="muted" id="quizModeDesc">أسئلة في الاتجاهين: كلمة ألمانية ← معناها بالعربية، ومعنى عربي ← الكلمة الألمانية. كل جواب صحيح = 10 نقاط XP.</p>
+      <button class="btn btn-gold" id="btnStartQuiz">▶️ ابدأ الاختبار</button>
+    </div>
+    <div id="quizArea" style="display:none"></div>
+  </section>
+
+  <!-- ============ PROGRESS ============ -->
+  <section id="view-progress" class="view">
+    <div class="stats">
+      <div class="stat"><div class="num" id="pLearned">0</div><div class="lbl">كلمة محفوظة ✅</div></div>
+      <div class="stat"><div class="num" id="pDue">0</div><div class="lbl">تنتظر المراجعة 🔁</div></div>
+      <div class="stat"><div class="num" id="pStreak">0</div><div class="lbl">يوم متتالي 🔥</div></div>
+      <div class="stat"><div class="num gold" id="pXp">0</div><div class="lbl">نقاط XP ⭐</div></div>
+    </div>
+    <div class="panel">
+      <h2>⭐ مستواك</h2>
+      <div id="xpProgress"></div>
+    </div>
+    <div class="panel">
+      <h2>🎯 هدف اليوم</h2>
+      <div class="goal-flex">
+        <div class="ring" id="goalRingProgress"></div>
+        <div>
+          <div id="goalTextProgress" style="font-weight:800;font-size:17px;color:var(--navy)"></div>
+          <p class="muted" style="margin:4px 0 0">بدّل هدفك اليومي:</p>
+          <div class="pills" id="goalPills" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>🏅 الشارات</h2>
+      <div class="badges" id="badgesGrid"></div>
+    </div>
+    <div class="panel">
+      <h2>📊 التقدم حسب المستوى</h2>
+      <div id="levelBarsProgress"></div>
+    </div>
+  </section>
+
+  <!-- ============ BROWSE / SEARCH ============ -->
+  <section id="view-browse" class="view">
+    <div class="panel">
+      <h2>🔍 بحث وتصفح الكلمات</h2>
+      <input class="searchbox" id="searchInput" type="search" placeholder="ابحث بكلمة ألمانية أو عربية..." autocomplete="off">
+      <div id="searchResults"></div>
+    </div>
+    <div id="browseGroups"></div>
+    <button class="btn btn-outline" id="btnBrowseHome">🏠 رجوع للرئيسية</button>
+  </section>
+</main>
+
+<nav class="bottomnav">
+  <button data-view="home" class="active"><span class="ic">🏠</span><span>الرئيسية</span></button>
+  <button data-view="study"><span class="ic">🃏</span><span>البطاقات</span></button>
+  <button data-view="quiz"><span class="ic">✏️</span><span>الاختبار</span></button>
+  <button data-view="progress"><span class="ic">📊</span><span>التقدم</span></button>
+</nav>
+
+<footer>
+  تعلّم الألمانية بالبطاقات • صُنع للمغاربة المقبلين على الأوسبيلدونغ 🇲🇦🇩🇪<br>
+  يعمل دون إنترنت بعد أول زيارة • ausbildungmorocco.com
+</footer>
+<script>
+'use strict';
+/* Word list: [german, article ("der"/"die"/"das" or ""), arabic meaning,
+   german example, arabic translation of example, category, level] */
+const RAW = [
+/* ---- A1: الحياة اليومية ---- */
+["Hallo","","مرحبا","Hallo, wie geht es dir?","مرحبا، كيف حالك؟","تحيات","A1"],
+["Guten Morgen","","صباح الخير","Guten Morgen, Anna!","صباح الخير يا آنا!","تحيات","A1"],
+["Guten Tag","","نهارك سعيد","Guten Tag, Herr Müller.","نهارك سعيد، سيد مولر.","تحيات","A1"],
+["Guten Abend","","مساء الخير","Guten Abend! Wie war dein Tag?","مساء الخير! كيف كان يومك؟","تحيات","A1"],
+["Auf Wiedersehen","","إلى اللقاء","Auf Wiedersehen, bis morgen!","إلى اللقاء، حتى الغد!","تحيات","A1"],
+["Danke","","شكرا","Danke für deine Hilfe!","شكرا على مساعدتك!","تحيات","A1"],
+["Bitte","","عفوا / من فضلك","Bitte, nimm Platz.","من فضلك، اجلس.","تحيات","A1"],
+["Entschuldigung","","عذرا / آسف","Entschuldigung, wo ist der Bahnhof?","عذرا، أين المحطة؟","تحيات","A1"],
+["Ja","","نعم","Ja, ich komme.","نعم، أنا قادم.","كلمات أساسية","A1"],
+["Nein","","لا","Nein, ich habe keine Zeit.","لا، ليس لدي وقت.","كلمات أساسية","A1"],
+["eins","","واحد","Eins plus eins ist zwei.","واحد زائد واحد يساوي اثنان.","أرقام","A1"],
+["zwei","","اثنان","Ich habe zwei Brüder.","لدي أخوان.","أرقام","A1"],
+["drei","","ثلاثة","Es ist drei Uhr.","الساعة الثالثة.","أرقام","A1"],
+["zehn","","عشرة","Der Kurs hat zehn Schüler.","في الدورة عشرة تلاميذ.","أرقام","A1"],
+["zwanzig","","عشرون","Ich bin zwanzig Jahre alt.","عمري عشرون سنة.","أرقام","A1"],
+["Mutter","die","الأم","Meine Mutter kocht gut.","أمي تطبخ جيدا.","العائلة","A1"],
+["Vater","der","الأب","Mein Vater arbeitet in Tanger.","أبي يعمل في طنجة.","العائلة","A1"],
+["Familie","die","العائلة","Meine Familie ist groß.","عائلتي كبيرة.","العائلة","A1"],
+["Bruder","der","الأخ","Mein Bruder ist Lehrer.","أخي معلم.","العائلة","A1"],
+["Schwester","die","الأخت","Meine Schwester lernt Deutsch.","أختي تتعلم الألمانية.","العائلة","A1"],
+["Brot","das","الخبز","Ich esse Brot zum Frühstück.","آكل الخبز في الفطور.","الأكل","A1"],
+["Wasser","das","الماء","Ich trinke Wasser.","أشرب الماء.","الأكل","A1"],
+["Kaffee","der","القهوة","Ich trinke gern Kaffee.","أحب أن أشرب القهوة.","الأكل","A1"],
+["Tee","der","الشاي","Möchtest du einen Tee?","هل تريد شايا؟","الأكل","A1"],
+["Milch","die","الحليب","Ich trinke ein Glas Milch.","أشرب كوب حليب.","الأكل","A1"],
+["Obst","das","الفاكهة","Ich kaufe Obst auf dem Markt.","أشتري الفاكهة من السوق.","الأكل","A1"],
+["Gemüse","das","الخضار","Gemüse ist gesund.","الخضار صحية.","الأكل","A1"],
+["Tag","der","اليوم","Heute ist ein schöner Tag.","اليوم يوم جميل.","الوقت","A1"],
+["Woche","die","الأسبوع","Die Woche hat sieben Tage.","الأسبوع فيه سبعة أيام.","الوقت","A1"],
+["Montag","der","الاثنين","Am Montag beginnt die Schule.","يوم الاثنين تبدأ المدرسة.","الوقت","A1"],
+["heute","","اليوم","Heute lerne ich Deutsch.","اليوم أتعلم الألمانية.","الوقت","A1"],
+["morgen","","غدا","Morgen habe ich frei.","غدا عندي عطلة.","الوقت","A1"],
+["Uhr","die","الساعة","Wie viel Uhr ist es?","كم الساعة؟","الوقت","A1"],
+["Haus","das","البيت","Mein Haus ist klein.","بيتي صغير.","البيت","A1"],
+["Tür","die","الباب","Mach bitte die Tür zu.","أغلق الباب من فضلك.","البيت","A1"],
+["Zimmer","das","الغرفة","Mein Zimmer ist hell.","غرفتي مضيئة.","البيت","A1"],
+["Bett","das","السرير","Ich gehe ins Bett.","أذهب إلى السرير.","البيت","A1"],
+["Tisch","der","الطاولة","Das Buch liegt auf dem Tisch.","الكتاب على الطاولة.","البيت","A1"],
+["Stuhl","der","الكرسي","Der Stuhl ist bequem.","الكرسي مريح.","البيت","A1"],
+["sein","","يكون","Ich bin müde.","أنا متعب.","أفعال","A1"],
+["haben","","يملك / عنده","Ich habe ein Buch.","عندي كتاب.","أفعال","A1"],
+["gehen","","يذهب","Ich gehe zur Schule.","أذهب إلى المدرسة.","أفعال","A1"],
+["kommen","","يأتي","Kommst du morgen?","هل تأتي غدا؟","أفعال","A1"],
+["lernen","","يتعلم","Ich lerne Deutsch.","أتعلم الألمانية.","أفعال","A1"],
+["sprechen","","يتكلم","Ich spreche ein bisschen Deutsch.","أتكلم الألمانية قليلا.","أفعال","A1"],
+["wohnen","","يسكن","Ich wohne in Tanger.","أسكن في طنجة.","أفعال","A1"],
+["arbeiten","","يعمل","Ich arbeite in einem Restaurant.","أعمل في مطعم.","أفعال","A1"],
+["essen","","يأكل","Wir essen um zwölf Uhr.","نأكل في الساعة الثانية عشرة.","أفعال","A1"],
+["trinken","","يشرب","Ich trinke einen Tee.","أشرب شايا.","أفعال","A1"],
+["schlafen","","ينام","Ich schlafe acht Stunden.","أنام ثماني ساعات.","أفعال","A1"],
+/* ---- A1 (جديد) ---- */
+["Gute Nacht","","تصبح على خير","Gute Nacht! Schlaf gut.","تصبح على خير! نم جيدا.","تحيات","A1"],
+["Tschüss","","مع السلامة","Tschüss, bis bald!","مع السلامة، أراك قريبا!","تحيات","A1"],
+["Willkommen","","مرحبا (أهلا وسهلا)","Willkommen in Deutschland!","مرحبا بك في ألمانيا!","تحيات","A1"],
+["Wie geht's","","كيف حالك؟","Wie geht's dir heute?","كيف حالك اليوم؟","تحيات","A1"],
+["Mir geht es gut","","أنا بخير","Danke, mir geht es gut.","شكرا، أنا بخير.","تحيات","A1"],
+["vier","","أربعة","Ich habe vier Bücher.","عندي أربعة كتب.","أرقام","A1"],
+["fünf","","خمسة","Es sind fünf Kinder da.","هناك خمسة أطفال.","أرقام","A1"],
+["sechs","","ستة","Sechs plus vier ist zehn.","ستة زائد أربعة يساوي عشرة.","أرقام","A1"],
+["sieben","","سبعة","Ich habe sieben Euro.","عندي سبعة يورو.","أرقام","A1"],
+["acht","","ثمانية","Acht und zwei ist zehn.","ثمانية زائد اثنان يساوي عشرة.","أرقام","A1"],
+["neun","","تسعة","Es ist neun Uhr.","الساعة التاسعة.","أرقام","A1"],
+["elf","","أحد عشر","Elf Schüler sind in der Klasse.","أحد عشر تلميذا في القسم.","أرقام","A1"],
+["zwölf","","اثنا عشر","Es ist zwölf Uhr mittags.","الساعة الثانية عشرة ظهرا.","أرقام","A1"],
+["hundert","","مئة","Das Buch kostet hundert Euro.","الكتاب ثمنه مئة يورو.","أرقام","A1"],
+["Sohn","der","الابن","Mein Sohn ist fünf Jahre alt.","ابني عمره خمس سنوات.","العائلة","A1"],
+["Tochter","die","الابنة","Meine Tochter geht zur Schule.","ابنتي تذهب إلى المدرسة.","العائلة","A1"],
+["Baby","das","الرضيع","Das Baby schläft.","الرضيع ينام.","العائلة","A1"],
+["Mann","der","الرجل","Der Mann trinkt Kaffee.","الرجل يشرب القهوة.","الناس","A1"],
+["Frau","die","المرأة","Die Frau ist meine Lehrerin.","المرأة هي معلمتي.","الناس","A1"],
+["Freund","der","الصديق","Mein Freund heißt Omar.","صديقي اسمه عمر.","الناس","A1"],
+["Freundin","die","الصديقة","Meine Freundin wohnt in Berlin.","صديقتي تسكن في برلين.","الناس","A1"],
+["Apfel","der","التفاحة","Ich esse einen Apfel.","آكل تفاحة.","الأكل","A1"],
+["Banane","die","الموزة","Die Banane ist gelb.","الموزة صفراء.","الأكل","A1"],
+["Reis","der","الأرز","Ich esse Reis mit Gemüse.","آكل الأرز مع الخضار.","الأكل","A1"],
+["Fleisch","das","اللحم","Ich esse kein Fleisch.","لا آكل اللحم.","الأكل","A1"],
+["Fisch","der","السمك","Der Fisch ist frisch.","السمك طازج.","الأكل","A1"],
+["Ei","das","البيضة","Ich esse ein Ei zum Frühstück.","آكل بيضة في الفطور.","الأكل","A1"],
+["Käse","der","الجبن","Ich esse Brot mit Käse.","آكل الخبز مع الجبن.","الأكل","A1"],
+["Zucker","der","السكر","Ich nehme Zucker in den Tee.","أضع السكر في الشاي.","الأكل","A1"],
+["Salz","das","الملح","Das Salz ist auf dem Tisch.","الملح على الطاولة.","الأكل","A1"],
+["Frühstück","das","الفطور","Das Frühstück ist um 7 Uhr.","الفطور في السابعة.","الأكل","A1"],
+["Mittagessen","das","الغداء","Das Mittagessen ist um 12 Uhr.","الغداء في الثانية عشرة.","الأكل","A1"],
+["Abendessen","das","العشاء","Wir essen um 19 Uhr Abendessen.","نتعشى في السابعة مساء.","الأكل","A1"],
+["Hunger","der","الجوع","Ich habe Hunger.","أنا جائع.","الأكل","A1"],
+["Durst","der","العطش","Ich habe Durst.","أنا عطشان.","الأكل","A1"],
+["Jahr","das","السنة","Ein Jahr hat zwölf Monate.","السنة فيها اثنا عشر شهرا.","الوقت","A1"],
+["Monat","der","الشهر","Der Monat hat 30 Tage.","الشهر فيه ثلاثون يوما.","الوقت","A1"],
+["Dienstag","der","الثلاثاء","Am Dienstag habe ich Deutsch.","يوم الثلاثاء عندي الألمانية.","الوقت","A1"],
+["Mittwoch","der","الأربعاء","Am Mittwoch ist der Kurs.","يوم الأربعاء تكون الدورة.","الوقت","A1"],
+["Freitag","der","الجمعة","Am Freitag habe ich frei.","يوم الجمعة عندي عطلة.","الوقت","A1"],
+["Samstag","der","السبت","Am Samstag besuche ich meine Familie.","يوم السبت أزور عائلتي.","الوقت","A1"],
+["Sonntag","der","الأحد","Am Sonntag schlafe ich lange.","يوم الأحد أنام طويلا.","الوقت","A1"],
+["gestern","","أمس","Gestern war ich zu Hause.","أمس كنت في البيت.","الوقت","A1"],
+["Stunde","die","الساعة (المدة)","Der Kurs dauert eine Stunde.","الدورة تدوم ساعة.","الوقت","A1"],
+["Minute","die","الدقيقة","Warte eine Minute, bitte.","انتظر دقيقة من فضلك.","الوقت","A1"],
+["Fenster","das","النافذة","Mach das Fenster auf.","افتح النافذة.","البيت","A1"],
+["Lampe","die","المصباح","Die Lampe ist an.","المصباح مضاء.","البيت","A1"],
+["Schrank","der","الخزانة","Die Kleider sind im Schrank.","الملابس في الخزانة.","البيت","A1"],
+["Sofa","das","الأريكة","Ich sitze auf dem Sofa.","أجلس على الأريكة.","البيت","A1"],
+["Garten","der","الحديقة","Der Garten ist groß.","الحديقة كبيرة.","البيت","A1"],
+/* ---- A2: الحياة في ألمانيا ---- */
+["Wohnung","die","الشقة","Meine Wohnung ist groß.","شقتي كبيرة.","السكن","A2"],
+["Miete","die","الإيجار","Die Miete ist 500 Euro.","الإيجار 500 يورو.","السكن","A2"],
+["Küche","die","المطبخ","Die Küche ist modern.","المطبخ عصري.","السكن","A2"],
+["Bad","das","الحمام","Das Bad ist klein.","الحمام صغير.","السكن","A2"],
+["Schlüssel","der","المفتاح","Ich habe meinen Schlüssel verloren.","أضعت مفتاحي.","السكن","A2"],
+["Nachbar","der","الجار","Mein Nachbar ist freundlich.","جاري لطيف.","السكن","A2"],
+["Bahnhof","der","محطة القطار","Der Bahnhof ist in der Stadtmitte.","محطة القطار في وسط المدينة.","المواصلات","A2"],
+["Zug","der","القطار","Der Zug fährt um 8 Uhr.","القطار ينطلق في الثامنة.","المواصلات","A2"],
+["Bus","der","الحافلة","Ich fahre mit dem Bus zur Arbeit.","أذهب إلى العمل بالحافلة.","المواصلات","A2"],
+["Fahrkarte","die","تذكرة السفر","Ich kaufe eine Fahrkarte.","أشتري تذكرة.","المواصلات","A2"],
+["Auto","das","السيارة","Mein Auto ist alt.","سيارتي قديمة.","المواصلات","A2"],
+["Straße","die","الشارع","Die Straße ist lang.","الشارع طويل.","المواصلات","A2"],
+["Supermarkt","der","السوق الممتاز","Ich kaufe im Supermarkt ein.","أتسوق في السوق الممتاز.","التسوق","A2"],
+["Preis","der","الثمن","Der Preis ist gut.","الثمن جيد.","التسوق","A2"],
+["Geld","das","المال","Ich habe kein Geld dabei.","ليس معي مال.","التسوق","A2"],
+["bezahlen","","يدفع","Ich bezahle mit Karte.","أدفع بالبطاقة.","التسوق","A2"],
+["kaufen","","يشتري","Ich kaufe Brot und Milch.","أشتري الخبز والحليب.","التسوق","A2"],
+["Markt","der","السوق","Auf dem Markt gibt es frisches Gemüse.","في السوق خضار طازجة.","التسوق","A2"],
+["Arzt","der","الطبيب","Ich gehe zum Arzt.","أذهب إلى الطبيب.","الصحة","A2"],
+["krank","","مريض","Ich bin heute krank.","أنا مريض اليوم.","الصحة","A2"],
+["Apotheke","die","الصيدلية","Die Apotheke ist in der Nähe.","الصيدلية قريبة.","الصحة","A2"],
+["Medikament","das","الدواء","Ich nehme ein Medikament.","آخذ دواء.","الصحة","A2"],
+["Termin","der","الموعد","Ich habe einen Termin um 10 Uhr.","عندي موعد في العاشرة.","الصحة","A2"],
+["Beruf","der","المهنة","Was ist dein Beruf?","ما مهنتك؟","العمل","A2"],
+["Chef","der","المدير","Mein Chef ist nett.","مديري لطيف.","العمل","A2"],
+["Kollege","der","الزميل","Mein Kollege hilft mir.","زميلي يساعدني.","العمل","A2"],
+["Arbeit","die","العمل","Die Arbeit beginnt um 8 Uhr.","العمل يبدأ في الثامنة.","العمل","A2"],
+["Lohn","der","الأجر","Der Lohn kommt am Monatsende.","الأجر يأتي في نهاية الشهر.","العمل","A2"],
+["Urlaub","der","العطلة","Ich habe zwei Wochen Urlaub.","عندي أسبوعان عطلة.","العمل","A2"],
+["Sprache","die","اللغة","Deutsch ist eine schwierige Sprache.","الألمانية لغة صعبة.","التواصل","A2"],
+["verstehen","","يفهم","Ich verstehe dich nicht.","لا أفهمك.","التواصل","A2"],
+["fragen","","يسأل","Darf ich etwas fragen?","هل يمكنني أن أسأل شيئا؟","التواصل","A2"],
+["antworten","","يجيب","Bitte antworte mir.","أجبني من فضلك.","التواصل","A2"],
+["helfen","","يساعد","Kannst du mir helfen?","هل يمكنك مساعدتي؟","التواصل","A2"],
+["brauchen","","يحتاج","Ich brauche einen Stift.","أحتاج قلما.","التواصل","A2"],
+["möchten","","يريد (بأدب)","Ich möchte einen Kaffee.","أريد قهوة.","التواصل","A2"],
+["können","","يستطيع","Ich kann gut kochen.","أستطيع الطبخ جيدا.","التواصل","A2"],
+["müssen","","يجب","Ich muss morgen arbeiten.","يجب أن أعمل غدا.","التواصل","A2"],
+["Stadt","die","المدينة","Ich wohne in einer großen Stadt.","أسكن في مدينة كبيرة.","الحياة","A2"],
+["Dorf","das","القرية","Mein Dorf ist klein.","قريتي صغيرة.","الحياة","A2"],
+["Schule","die","المدرسة","Die Kinder gehen zur Schule.","الأطفال يذهبون إلى المدرسة.","الحياة","A2"],
+["Kurs","der","الدورة","Ich besuche einen Deutschkurs.","أحضر دورة ألمانية.","الحياة","A2"],
+["Buch","das","الكتاب","Das Buch ist interessant.","الكتاب ممتع.","الحياة","A2"],
+["Handy","das","الهاتف","Mein Handy ist neu.","هاتفي جديد.","الحياة","A2"],
+["Wetter","das","الطقس","Das Wetter ist heute schön.","الطقس جميل اليوم.","الحياة","A2"],
+["Winter","der","الشتاء","Im Winter ist es kalt.","في الشتاء يكون الجو باردا.","الحياة","A2"],
+["Sommer","der","الصيف","Im Sommer ist es warm.","في الصيف يكون الجو دافئا.","الحياة","A2"],
+["Zeit","die","الوقت","Ich habe keine Zeit.","ليس لدي وقت.","الحياة","A2"],
+["Mensch","der","الإنسان","Jeder Mensch braucht Freunde.","كل إنسان يحتاج أصدقاء.","الحياة","A2"],
+["Kind","das","الطفل","Das Kind spielt im Garten.","الطفل يلعب في الحديقة.","الحياة","A2"],
+/* ---- A2 (جديد) ---- */
+["Wohnzimmer","das","غرفة الجلوس","Das Wohnzimmer ist groß.","غرفة الجلوس كبيرة.","السكن","A2"],
+["Schlafzimmer","das","غرفة النوم","Das Schlafzimmer ist ruhig.","غرفة النوم هادئة.","السكن","A2"],
+["Toilette","die","المرحاض","Wo ist die Toilette?","أين المرحاض؟","السكن","A2"],
+["Balkon","der","الشرفة","Der Balkon ist klein.","الشرفة صغيرة.","السكن","A2"],
+["Treppe","die","الدرج","Die Treppe ist steil.","الدرج شديد الانحدار.","السكن","A2"],
+["Aufzug","der","المصعد","Der Aufzug ist kaputt.","المصعد معطل.","السكن","A2"],
+["Heizung","die","التدفئة","Die Heizung ist an.","التدفئة مشغلة.","السكن","A2"],
+["Strom","der","الكهرباء","Der Strom ist ausgefallen.","انقطعت الكهرباء.","السكن","A2"],
+["Internet","das","الإنترنت","Das Internet ist schnell.","الإنترنت سريع.","السكن","A2"],
+["U-Bahn","die","المترو","Ich fahre mit der U-Bahn.","أركب المترو.","المواصلات","A2"],
+["S-Bahn","die","القطار السريع","Die S-Bahn fährt alle 10 Minuten.","القطار السريع يأتي كل 10 دقائق.","المواصلات","A2"],
+["Taxi","das","التاكسي","Ich nehme ein Taxi.","آخذ تاكسي.","المواصلات","A2"],
+["Fahrrad","das","الدراجة","Ich fahre mit dem Fahrrad.","أركب الدراجة.","المواصلات","A2"],
+["Ticket","das","التذكرة","Das Ticket kostet 3 Euro.","التذكرة ثمنها 3 يورو.","المواصلات","A2"],
+["Haltestelle","die","محطة التوقف","Die Haltestelle ist hier.","محطة التوقف هنا.","المواصلات","A2"],
+["Ampel","die","إشارة المرور","Die Ampel ist rot.","الإشارة حمراء.","المواصلات","A2"],
+["Brücke","die","الجسر","Die Brücke ist lang.","الجسر طويل.","المواصلات","A2"],
+["Park","der","الحديقة العامة","Wir gehen in den Park.","نذهب إلى الحديقة.","الحياة","A2"],
+["Kleidung","die","الملابس","Die Kleidung ist billig.","الملابس رخيصة.","التسوق","A2"],
+["Hose","die","السروال","Die Hose ist blau.","السروال أزرق.","التسوق","A2"],
+["Hemd","das","القميص","Das Hemd ist weiß.","القميص أبيض.","التسوق","A2"],
+["Schuhe","die","الحذاء","Die Schuhe sind neu.","الحذاء جديد.","التسوق","A2"],
+["Jacke","die","المعطف","Die Jacke ist warm.","المعطف دافئ.","التسوق","A2"],
+["Brille","die","النظارة","Meine Brille ist kaputt.","نظارتي مكسورة.","التسوق","A2"],
+["Kasse","die","الصندوق","Die Kasse ist dort.","الصندوق هناك.","التسوق","A2"],
+["Rechnung","die","الفاتورة","Die Rechnung, bitte.","الفاتورة من فضلك.","التسوق","A2"],
+["Rabatt","der","التخفيض","Es gibt 20 Prozent Rabatt.","هناك تخفيض 20 بالمئة.","التسوق","A2"],
+["Kopf","der","الرأس","Mein Kopf tut weh.","رأسي يؤلمني.","الصحة","A2"],
+["Zahn","der","السن","Mein Zahn tut weh.","سني يؤلمني.","الصحة","A2"],
+["Fieber","das","الحمى","Ich habe Fieber.","عندي حمى.","الصحة","A2"],
+["Husten","der","السعال","Ich habe Husten.","عندي سعال.","الصحة","A2"],
+["Schmerzen","die","الألم","Ich habe Schmerzen.","أشعر بالألم.","الصحة","A2"],
+["gesund","","صحي / سليم","Ich bin gesund.","أنا بصحة جيدة.","الصحة","A2"],
+["müde","","متعب","Ich bin müde.","أنا متعب.","الصحة","A2"],
+["aufwachen","","يستيقظ","Ich wache um 6 Uhr auf.","أستيقظ في السادسة.","الصحة","A2"],
+["Job","der","الوظيفة","Ich suche einen Job.","أبحث عن وظيفة.","العمل","A2"],
+["Büro","das","المكتب","Mein Büro ist im ersten Stock.","مكتبي في الطابق الأول.","العمل","A2"],
+["Stelle","die","الوظيفة / المنصب","Ich suche eine Stelle.","أبحث عن وظيفة.","العمل","A2"],
+["Besprechung","die","الاجتماع","Die Besprechung ist um 10 Uhr.","الاجتماع في العاشرة.","العمل","A2"],
+["Feierabend","der","نهاية العمل","Um 17 Uhr habe ich Feierabend.","في الخامسة أنتهي من العمل.","العمل","A2"],
+["Brief","der","الرسالة","Ich schreibe einen Brief.","أكتب رسالة.","التواصل","A2"],
+["E-Mail","die","البريد الإلكتروني","Schick mir eine E-Mail.","أرسل لي بريدا إلكترونيا.","التواصل","A2"],
+["Telefon","das","الهاتف","Das Telefon klingelt.","الهاتف يرن.","التواصل","A2"],
+["Nummer","die","الرقم","Was ist deine Nummer?","ما رقمك؟","التواصل","A2"],
+["Nachricht","die","الرسالة / الخبر","Ich schicke dir eine Nachricht.","أرسل لك رسالة.","التواصل","A2"],
+["wichtig","","مهم","Das ist sehr wichtig.","هذا مهم جدا.","التواصل","A2"],
+["schnell","","سريع","Bitte sprich nicht so schnell.","من فضلك لا تتكلم بسرعة.","التواصل","A2"],
+["langsam","","بطيء","Ich lerne langsam, aber sicher.","أتعلم ببطء لكن بثبات.","التواصل","A2"],
+["Regen","der","المطر","Heute gibt es Regen.","اليوم يوجد مطر.","الحياة","A2"],
+["Schnee","der","الثلج","Im Winter gibt es Schnee.","في الشتاء يوجد ثلج.","الحياة","A2"],
+/* ---- B1: الأوسبيلدونغ والشغل ---- */
+["Auszubildende","der","المتدرب","Der Auszubildende lernt den Beruf.","المتدرب يتعلم المهنة.","التكوين","B1"],
+["Ausbildung","die","التكوين المهني","Die Ausbildung dauert drei Jahre.","التكوين يدوم ثلاث سنوات.","التكوين","B1"],
+["Betrieb","der","الشركة / المؤسسة","Mein Betrieb ist in Hamburg.","شركتي في هامبورغ.","التكوين","B1"],
+["Berufsschule","die","مدرسة التكوين المهني","In der Berufsschule lerne ich Theorie.","في مدرسة التكوين أتعلم النظرية.","التكوين","B1"],
+["Ausbilder","der","المكوّن / المشرف","Mein Ausbilder erklärt mir alles.","مكوني يشرح لي كل شيء.","التكوين","B1"],
+["Koch","der","الطباخ","Der Koch arbeitet im Restaurant.","الطباخ يعمل في المطعم.","المهن","B1"],
+["Pflegekraft","die","عامل الرعاية","Die Pflegekraft hilft den Patienten.","عامل الرعاية يساعد المرضى.","المهن","B1"],
+["Fahrer","der","السائق","Der Fahrer fährt den Lkw.","السائق يقود الشاحنة.","المهن","B1"],
+["Verkäufer","der","البائع","Der Verkäufer arbeitet im Geschäft.","البائع يعمل في المتجر.","المهن","B1"],
+["Elektriker","der","الكهربائي","Der Elektriker repariert die Lampe.","الكهربائي يصلح المصباح.","المهن","B1"],
+["Abteilung","die","القسم","Ich arbeite in der Abteilung Küche.","أعمل في قسم المطبخ.","مكان العمل","B1"],
+["Schicht","die","الوردية","Heute habe ich die Frühschicht.","اليوم عندي وردية الصباح.","مكان العمل","B1"],
+["Pause","die","الاستراحة","Um 12 Uhr mache ich Pause.","في الثانية عشرة آخذ استراحة.","مكان العمل","B1"],
+["Arbeitszeit","die","وقت العمل","Die Arbeitszeit ist von 8 bis 16 Uhr.","وقت العمل من الثامنة إلى الرابعة.","مكان العمل","B1"],
+["Arbeitsplatz","der","مكان العمل","Mein Arbeitsplatz ist sauber.","مكان عملي نظيف.","مكان العمل","B1"],
+["Aufgabe","die","المهمة","Ich habe heute viele Aufgaben.","عندي مهام كثيرة اليوم.","مكان العمل","B1"],
+["Erfahrung","die","التجربة","Ich habe Erfahrung im Service.","لدي تجربة في الخدمة.","مكان العمل","B1"],
+["Fähigkeit","die","المهارة / القدرة","Geduld ist eine wichtige Fähigkeit.","الصبر مهارة مهمة.","مكان العمل","B1"],
+["Team","das","الفريق","Unser Team arbeitet gut zusammen.","فريقنا يعمل جيدا معا.","مكان العمل","B1"],
+["Sicherheit","die","السلامة / الأمان","Sicherheit ist am Arbeitsplatz wichtig.","السلامة مهمة في مكان العمل.","مكان العمل","B1"],
+["Bewerbung","die","طلب التوظيف","Ich schreibe eine Bewerbung.","أكتب طلب توظيف.","الطلب والعقد","B1"],
+["Lebenslauf","der","السيرة الذاتية","Mein Lebenslauf ist fertig.","سيرتي الذاتية جاهزة.","الطلب والعقد","B1"],
+["Vorstellungsgespräch","das","مقابلة العمل","Morgen habe ich ein Vorstellungsgespräch.","غدا عندي مقابلة عمل.","الطلب والعقد","B1"],
+["Vertrag","der","العقد","Ich unterschreibe den Vertrag.","أوقع العقد.","الطلب والعقد","B1"],
+["Gehalt","das","الراتب","Das Gehalt ist gut.","الراتب جيد.","الطلب والعقد","B1"],
+["Vergütung","die","الأجر / التعويض","Die Ausbildungsvergütung steigt jedes Jahr.","أجر التكوين يرتفع كل سنة.","الطلب والعقد","B1"],
+["Antrag","der","الطلب (الإداري)","Ich stelle einen Antrag auf ein Visum.","أقدم طلبا للحصول على تأشيرة.","الطلب والعقد","B1"],
+["Visum","das","التأشيرة","Ich brauche ein Visum für Deutschland.","أحتاج تأشيرة لألمانيا.","الطلب والعقد","B1"],
+["Erlaubnis","die","الإذن / الترخيص","Ich habe eine Arbeitserlaubnis.","عندي إذن عمل.","الطلب والعقد","B1"],
+["Behörde","die","الإدارة","Die Behörde prüft meinen Antrag.","الإدارة تدرس طلبي.","الطلب والعقد","B1"],
+["sich bewerben","","يتقدم بطلب","Ich bewerbe mich um eine Ausbildung.","أتقدم بطلب للتكوين المهني.","أفعال العمل","B1"],
+["unterschreiben","","يوقع","Bitte unterschreiben Sie hier.","وقع هنا من فضلك.","أفعال العمل","B1"],
+["organisieren","","ينظم","Ich organisiere meine Arbeit gut.","أنظم عملي جيدا.","أفعال العمل","B1"],
+["verantwortlich","","مسؤول","Ich bin verantwortlich für die Küche.","أنا مسؤول عن المطبخ.","أفعال العمل","B1"],
+["pünktlich","","في الوقت / دقيق","Sei bitte pünktlich!","كن في الوقت من فضلك!","أفعال العمل","B1"],
+["zuverlässig","","موثوق","Ein Auszubildender muss zuverlässig sein.","يجب أن يكون المتدرب موثوقا.","أفعال العمل","B1"],
+["selbstständig","","مستقل","Ich arbeite selbstständig.","أعمل مستقلا.","أفعال العمل","B1"],
+["Prüfung","die","الامتحان","Die Prüfung ist im Juni.","الامتحان في يونيو.","أفعال العمل","B1"],
+["bestehen","","ينجح (في الامتحان)","Ich will die Prüfung bestehen.","أريد أن أنجح في الامتحان.","أفعال العمل","B1"],
+["Abschluss","der","الشهادة / التخرج","Nach dem Abschluss bekomme ich einen Job.","بعد التخرج سأحصل على عمل.","أفعال العمل","B1"],
+["Wohnungssuche","die","البحث عن سكن","Die Wohnungssuche ist schwierig.","البحث عن سكن صعب.","الحياة في ألمانيا","B1"],
+["Krankenversicherung","die","التأمين الصحي","Die Krankenversicherung ist Pflicht.","التأمين الصحي إجباري.","الحياة في ألمانيا","B1"],
+["Steuer","die","الضريبة","Die Steuer wird vom Lohn abgezogen.","الضريبة تقتطع من الأجر.","الحياة في ألمانيا","B1"],
+["Konto","das","الحساب البنكي","Ich eröffne ein Konto.","أفتح حسابا بنكيا.","الحياة في ألمانيا","B1"],
+["Aufenthalt","der","الإقامة","Mein Aufenthalt in Deutschland ist befristet.","إقامتي في ألمانيا مؤقتة.","الحياة في ألمانيا","B1"],
+["Anerkennung","die","الاعتراف بالشهادة","Die Anerkennung dauert drei Monate.","الاعتراف بالشهادة يستغرق ثلاثة أشهر.","الحياة في ألمانيا","B1"],
+["Qualifikation","die","المؤهل","Meine Qualifikation ist gut.","مؤهلاتي جيدة.","الحياة في ألمانيا","B1"],
+["Bewerbungsunterlagen","die","وثائق الطلب","Die Bewerbungsunterlagen sind vollständig.","وثائق الطلب كاملة.","الحياة في ألمانيا","B1"],
+["Ausbildungsplatz","der","مكان التكوين","Ich suche einen Ausbildungsplatz.","أبحث عن مكان للتكوين.","الحياة في ألمانيا","B1"],
+["Fachkräftemangel","der","نقص العمال المهرة","Es gibt einen Fachkräftemangel in Deutschland.","هناك نقص في العمال المهرة في ألمانيا.","الحياة في ألمانيا","B1"],
+/* ---- B1 (جديد) ---- */
+["Azubi","der","المتدرب (مختصر)","Der Azubi beginnt im August.","المتدرب يبدأ في أغسطس.","التكوين","B1"],
+["Lehrjahr","das","سنة التكوين","Ich bin im zweiten Lehrjahr.","أنا في السنة الثانية من التكوين.","التكوين","B1"],
+["Berufsausbildung","die","التكوين المهني","Die Berufsausbildung dauert drei Jahre.","التكوين المهني يدوم ثلاث سنوات.","التكوين","B1"],
+["Zwischenprüfung","die","الامتحان النصفي","Die Zwischenprüfung ist im zweiten Jahr.","الامتحان النصفي في السنة الثانية.","التكوين","B1"],
+["Abschlussprüfung","die","الامتحان النهائي","Die Abschlussprüfung ist schwer.","الامتحان النهائي صعب.","التكوين","B1"],
+["Unterricht","der","الدرس","Der Unterricht beginnt um 8 Uhr.","الدرس يبدأ في الثامنة.","التكوين","B1"],
+["Kellner","der","النادل","Der Kellner bringt das Essen.","النادل يحضر الطعام.","المهن","B1"],
+["Friseur","der","الحلاق","Der Friseur schneidet die Haare.","الحلاق يقص الشعر.","المهن","B1"],
+["Mechaniker","der","الميكانيكي","Der Mechaniker repariert das Auto.","الميكانيكي يصلح السيارة.","المهن","B1"],
+["Maler","der","الصباغ","Der Maler streicht die Wand.","الصباغ يدهن الحائط.","المهن","B1"],
+["Bäcker","der","الخباز","Der Bäcker backt Brot.","الخباز يخبز الخبز.","المهن","B1"],
+["Krankenschwester","die","الممرضة","Die Krankenschwester hilft dem Arzt.","الممرضة تساعد الطبيب.","المهن","B1"],
+["Lagerarbeiter","der","عامل المستودع","Der Lagerarbeiter packt die Pakete.","عامل المستودع يجهز الطرود.","المهن","B1"],
+["Bürokaufmann","der","موظف المكتب التجاري","Der Bürokaufmann arbeitet im Büro.","موظف المكتب يعمل في المكتب.","المهن","B1"],
+["Vorgesetzte","der","الرئيس المباشر","Mein Vorgesetzter ist nett.","رئيسي المباشر لطيف.","مكان العمل","B1"],
+["Arbeitskleidung","die","ملابس العمل","Die Arbeitskleidung ist sauber.","ملابس العمل نظيفة.","مكان العمل","B1"],
+["Überstunden","die","ساعات العمل الإضافية","Heute mache ich Überstunden.","اليوم أعمل ساعات إضافية.","مكان العمل","B1"],
+["Dienstplan","der","جدول العمل","Der Dienstplan hängt an der Wand.","جدول العمل معلق على الحائط.","مكان العمل","B1"],
+["Verantwortung","die","المسؤولية","Ich habe viel Verantwortung.","لدي مسؤولية كبيرة.","مكان العمل","B1"],
+["Leistung","die","الأداء","Deine Leistung ist sehr gut.","أداؤك جيد جدا.","مكان العمل","B1"],
+["Fehler","der","الخطأ","Jeder macht Fehler.","الجميع يخطئ.","مكان العمل","B1"],
+["Verbesserung","die","التحسين","Ich arbeite an meiner Verbesserung.","أعمل على تحسين نفسي.","مكان العمل","B1"],
+["Einladung","die","الدعوة","Ich habe eine Einladung zum Gespräch.","تلقيت دعوة للمقابلة.","الطلب والعقد","B1"],
+["Zusage","die","القبول","Ich habe eine Zusage bekommen.","تلقيت قبولا.","الطلب والعقد","B1"],
+["Absage","die","الرفض","Leider habe ich eine Absage bekommen.","للأسف تلقيت رفضا.","الطلب والعقد","B1"],
+["Arbeitsvertrag","der","عقد العمل","Ich unterschreibe den Arbeitsvertrag.","أوقع عقد العمل.","الطلب والعقد","B1"],
+["Probezeit","die","فترة التجربة","Die Probezeit dauert drei Monate.","فترة التجربة تدوم ثلاثة أشهر.","الطلب والعقد","B1"],
+["Kündigung","die","الاستقالة / الفصل","Die Kündigung muss schriftlich sein.","الاستقالة يجب أن تكون كتابية.","الطلب والعقد","B1"],
+["Bruttolohn","der","الأجر الإجمالي","Der Bruttolohn ist 2500 Euro.","الأجر الإجمالي 2500 يورو.","الطلب والعقد","B1"],
+["Nettolohn","der","الأجر الصافي","Der Nettolohn ist 1800 Euro.","الأجر الصافي 1800 يورو.","الطلب والعقد","B1"],
+["Aufenthaltserlaubnis","die","تصريح الإقامة","Ich brauche eine Aufenthaltserlaubnis.","أحتاج تصريح إقامة.","الطلب والعقد","B1"],
+["Aufenthaltstitel","der","تصريح الإقامة","Der Aufenthaltstitel ist gültig.","تصريح الإقامة ساري.","الطلب والعقد","B1"],
+["Einreise","die","الدخول إلى البلد","Die Einreise nach Deutschland ist möglich.","الدخول إلى ألمانيا ممكن.","الطلب والعقد","B1"],
+["sich anmelden","","يسجل نفسه","Ich melde mich beim Bürgeramt an.","أسجل نفسي في مكتب المواطنين.","أفعال العمل","B1"],
+["sich vorstellen","","يقدم نفسه","Ich stelle mich kurz vor.","أقدم نفسي باختصار.","أفعال العمل","B1"],
+["sich vorbereiten","","يستعد","Ich bereite mich auf die Prüfung vor.","أستعد للامتحان.","أفعال العمل","B1"],
+["teilnehmen","","يشارك","Ich nehme am Kurs teil.","أشارك في الدورة.","أفعال العمل","B1"],
+["zusammenarbeiten","","يعمل معا","Wir arbeiten gut zusammen.","نعمل جيدا معا.","أفعال العمل","B1"],
+["fleißig","","مجتهد","Er ist ein fleißiger Azubi.","إنه متدرب مجتهد.","صفات","B1"],
+["geduldig","","صبور","Ein guter Ausbilder ist geduldig.","المكون الجيد صبور.","صفات","B1"],
+["freundlich","","لطيف","Die Kollegen sind sehr freundlich.","الزملاء لطيفون جدا.","صفات","B1"],
+["hilfsbereit","","متعاون","Meine Kollegin ist sehr hilfsbereit.","زميلتي متعاونة جدا.","صفات","B1"],
+["motiviert","","متحمس","Ich bin sehr motiviert.","أنا متحمس جدا.","صفات","B1"],
+["stressig","","مرهق","Die Arbeit ist manchmal stressig.","العمل مرهق أحيانا.","صفات","B1"],
+["Anmeldung","die","التسجيل","Die Anmeldung ist kostenlos.","التسجيل مجاني.","الحياة في ألمانيا","B1"],
+["Bürgeramt","das","مكتب المواطنين","Ich gehe zum Bürgeramt.","أذهب إلى مكتب المواطنين.","الحياة في ألمانيا","B1"],
+["Ausländerbehörde","die","مصلحة الأجانب","Die Ausländerbehörde prüft meinen Antrag.","مصلحة الأجانب تدرس طلبي.","الحياة في ألمانيا","B1"],
+["Integrationskurs","der","دورة الاندماج","Der Integrationskurs hilft mir.","دورة الاندماج تساعدني.","الحياة في ألمانيا","B1"],
+["Sprachzertifikat","das","شهادة اللغة","Ich brauche ein Sprachzertifikat B1.","أحتاج شهادة لغة B1.","الحياة في ألمانيا","B1"],
+["Aufenthaltsdauer","die","مدة الإقامة","Die Aufenthaltsdauer ist drei Jahre.","مدة الإقامة ثلاث سنوات.","الحياة في ألمانيا","B1"]
+];
+
+const WORDS = RAW.map(function (r, i) {
+  return { id: i, de: r[0], art: r[1], ar: r[2], ex: r[3], exAr: r[4], cat: r[5], lvl: r[6] };
+});
+
+/* ================= Storage & SRS ================= */
+const STORE_KEY = 'deKarten.v1';
+/* Intervals after a correct answer, by new level (1..5):
+   10 min, 1 day, 3 days, 7 days, 14 days */
+const INTERVALS = [0, 10 * 60 * 1000, 86400000, 3 * 86400000, 7 * 86400000, 14 * 86400000];
+const LEARNED_LEVEL = 3; // level >= 3 counts as "learned"
+
+/* XP levels: thresholds in XP */
+const LEVELS = [
+  { xp: 0, name: 'مبتدئ' },
+  { xp: 100, name: 'متعلم' },
+  { xp: 300, name: 'متوسط' },
+  { xp: 600, name: 'متقدم' },
+  { xp: 1000, name: 'خبير' }
+];
+const XP_PER_CORRECT = 10;
+const BADGES = [
+  { id: 'first10', icon: '🌱', name: 'أول 10 كلمات', desc: 'احفظ أول 10 كلمات' },
+  { id: 'streak7', icon: '🔥', name: '7 أيام متتالية', desc: 'راجع 7 أيام متتالية' },
+  { id: 'master100', icon: '💯', name: '100 كلمة محفوظة', desc: 'احفظ 100 كلمة' },
+  { id: 'perfect', icon: '🏆', name: 'اختبار مثالي', desc: 'احصل على 10/10 في اختبار' },
+  { id: 'xp500', icon: '⭐', name: '500 نقطة XP', desc: 'اجمع 500 نقطة خبرة' }
+];
+const GOAL_OPTIONS = [5, 10, 15, 20];
+
+function defaultStore() {
+  return { words: {}, streak: { last: '', count: 0 }, xp: 0, badges: [], favorites: [], goal: 10, reviewed: {}, autoplay: false, lastLevel: 0 };
+}
+function loadStore() {
+  const s = defaultStore();
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && parsed.words) {
+        if (parsed.words) s.words = parsed.words;
+        if (parsed.streak && typeof parsed.streak === 'object') s.streak = parsed.streak;
+        if (typeof parsed.xp === 'number') s.xp = parsed.xp;
+        if (Array.isArray(parsed.badges)) s.badges = parsed.badges;
+        if (Array.isArray(parsed.favorites)) s.favorites = parsed.favorites;
+        if (typeof parsed.goal === 'number' && GOAL_OPTIONS.indexOf(parsed.goal) !== -1) s.goal = parsed.goal;
+        if (parsed.reviewed && typeof parsed.reviewed === 'object') s.reviewed = parsed.reviewed;
+        if (typeof parsed.autoplay === 'boolean') s.autoplay = parsed.autoplay;
+        if (typeof parsed.lastLevel === 'number') s.lastLevel = parsed.lastLevel;
+      }
+    }
+  } catch (e) { /* corrupted storage: start fresh */ }
+  return s;
+}
+let store = loadStore();
+function saveStore() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+}
+function wstate(id) {
+  return store.words[id] || { l: 0, d: 0 };
+}
+function setState(id, st) { store.words[id] = st; saveStore(); }
+function isDue(id, now) {
+  const st = wstate(id);
+  return st.l === 0 || st.d <= now;
+}
+function learnedCount() {
+  let n = 0;
+  for (let i = 0; i < WORDS.length; i++) if (wstate(i).l >= LEARNED_LEVEL) n++;
+  return n;
+}
+function dueCount() {
+  const now = Date.now();
+  let n = 0;
+  for (let i = 0; i < WORDS.length; i++) if (isDue(i, now)) n++;
+  return n;
+}
+function levelStats(lvl) {
+  const total = WORDS.filter(function (w) { return w.lvl === lvl; }).length;
+  const learned = WORDS.filter(function (w) { return w.lvl === lvl && wstate(w.id).l >= LEARNED_LEVEL; }).length;
+  return { total: total, learned: learned };
+}
+function todayStr() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function yesterdayStr() {
+  const d = new Date(Date.now() - 86400000);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function touchStreak() {
+  const t = todayStr();
+  if (store.streak.last === t) return;
+  if (store.streak.last === yesterdayStr()) store.streak.count += 1;
+  else store.streak.count = 1;
+  store.streak.last = t;
+  saveStore();
+  checkBadges();
+}
+
+/* ================= XP, levels, badges ================= */
+function levelFor(xp) {
+  let idx = 0;
+  for (let i = 0; i < LEVELS.length; i++) if (xp >= LEVELS[i].xp) idx = i;
+  const next = idx + 1 < LEVELS.length ? LEVELS[idx + 1] : null;
+  const cur = LEVELS[idx];
+  const progress = next ? (xp - cur.xp) / (next.xp - cur.xp) : 1;
+  return { index: idx, name: cur.name, xp: xp, next: next, nextXp: next ? next.xp : null, progress: Math.max(0, Math.min(1, progress)) };
+}
+function hasBadge(id) { return store.badges.some(function (b) { return b.id === id; }); }
+function unlockBadge(id) {
+  if (hasBadge(id)) return false;
+  store.badges.push({ id: id, date: todayStr() });
+  saveStore();
+  return true;
+}
+function checkBadges() {
+  if (learnedCount() >= 10) unlockBadge('first10');
+  if (learnedCount() >= 100) unlockBadge('master100');
+  if (store.streak.count >= 7) unlockBadge('streak7');
+  if ((store.xp || 0) >= 500) unlockBadge('xp500');
+}
+function showLevelUp(name) {
+  const b = el('levelUpBanner');
+  b.textContent = '🎉 مستوى جديد! أنت الآن: ' + name;
+  b.style.display = '';
+  setTimeout(function () { b.style.display = 'none'; }, 4000);
+}
+function addXP(n) {
+  const before = levelFor(store.xp || 0).index;
+  store.xp = (store.xp || 0) + n;
+  const after = levelFor(store.xp).index;
+  saveStore();
+  if (after > before) {
+    store.lastLevel = after;
+    saveStore();
+    showLevelUp(LEVELS[after].name);
+  }
+  checkBadges();
+  return { leveledUp: after > before, level: after, xp: store.xp };
+}
+
+/* ================= Daily goal & reviewed tracking ================= */
+function markReviewed() {
+  const t = todayStr();
+  store.reviewed[t] = (store.reviewed[t] || 0) + 1;
+  saveStore();
+}
+function reviewedToday() { return store.reviewed[todayStr()] || 0; }
+function setGoal(n) {
+  if (GOAL_OPTIONS.indexOf(n) === -1) return false;
+  store.goal = n;
+  saveStore();
+  return true;
+}
+
+/* ================= Favorites ================= */
+function isFavorite(id) { return store.favorites.indexOf(id) !== -1; }
+function toggleFavorite(id) {
+  const i = store.favorites.indexOf(id);
+  if (i === -1) store.favorites.push(id);
+  else store.favorites.splice(i, 1);
+  saveStore();
+  return isFavorite(id);
+}
+
+/* ================= Search & word of the day ================= */
+function searchWords(q) {
+  const needle = String(q || '').trim();
+  if (!needle) return [];
+  const low = needle.toLowerCase();
+  return WORDS.filter(function (w) {
+    return w.de.toLowerCase().indexOf(low) !== -1 ||
+      deFull(w).toLowerCase().indexOf(low) !== -1 ||
+      w.ar.indexOf(needle) !== -1;
+  });
+}
+function dayOfYear(date) {
+  const start = new Date(date.getFullYear(), 0, 0);
+  return Math.floor((date - start) / 86400000);
+}
+function wordOfDay(date) {
+  const d = date || new Date();
+  return WORDS[dayOfYear(d) % WORDS.length];
+}
+
+/* ================= Typing normalization ================= */
+function normalizeTyping(s) {
+  let t = String(s || '').trim().toLowerCase();
+  t = t.replace(/^(der|die|das)\s+/, '');
+  t = t.replace(/\s+/g, ' ');
+  return t;
+}
+function typingCorrect(input, w) {
+  const t = normalizeTyping(input);
+  return t !== '' && t === normalizeTyping(w.de);
+}
+
+/* ================= Helpers ================= */
+function $(sel) { return document.querySelector(sel); }
+function el(id) { return document.getElementById(id); }
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function speak(text) {
+  try {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'de-DE';
+    u.rate = 0.85;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function deFull(w) { return (w.art ? w.art + ' ' : '') + w.de; }
+
+/* ================= Audio (embedded base64, speechSynthesis fallback) ================= */
+/* Audio lives in lazy-loaded chunks (audio-data-a1/a2/b1.js) as base64 MP3s, so the
+   app stays 100% text files and works offline. A chunk loads only when a word of
+   that level is played for the first time. Decoded clips are cached as object URLs. */
+let currentAudio = null;
+const audioUrlCache = {};    // key ('w12' / 'e12') -> blob: object URL
+const audioChunkLoaded = {}; // level -> true
+const audioChunkLoading = {}; // level -> Promise
+const AUDIO_CHUNK_FILE = { A1: 'audio-data-a1.js', A2: 'audio-data-a2.js', B1: 'audio-data-b1.js' };
+const AUDIO_CHUNK_GLOBAL = { A1: 'AUDIO_A1', A2: 'AUDIO_A2', B1: 'AUDIO_B1' };
+function levelForId(id) { return id < 100 ? 'A1' : id < 200 ? 'A2' : 'B1'; }
+function ensureAudioChunk(level) {
+  if (audioChunkLoaded[level] || window[AUDIO_CHUNK_GLOBAL[level]]) { audioChunkLoaded[level] = true; return Promise.resolve(true); }
+  if (audioChunkLoading[level]) return audioChunkLoading[level];
+  const p = new Promise(function (resolve) {
+    try {
+      const s = document.createElement('script');
+      s.src = AUDIO_CHUNK_FILE[level];
+      s.onload = function () { audioChunkLoaded[level] = true; resolve(true); };
+      s.onerror = function () { resolve(false); };
+      document.head.appendChild(s);
+    } catch (e) { resolve(false); }
+  });
+  audioChunkLoading[level] = p;
+  return p;
+}
+function embeddedAudioUrl(key, level) {
+  if (audioUrlCache[key]) return audioUrlCache[key];
+  const map = window[AUDIO_CHUNK_GLOBAL[level]];
+  if (!map || !map[key]) return null;
+  try {
+    if (typeof atob === 'undefined' || typeof Blob === 'undefined' || !URL || !URL.createObjectURL) return null;
+    const bin = atob(map[key]);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const url = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
+    audioUrlCache[key] = url;
+    return url;
+  } catch (e) { return null; }
+}
+function playEmbedded(key, level, fallbackText) {
+  const url = embeddedAudioUrl(key, level);
+  if (!url) { speak(fallbackText); return; }
+  try {
+    if (typeof Audio === 'undefined') { speak(fallbackText); return; }
+    if (currentAudio) { try { currentAudio.pause(); } catch (e) {} }
+    const a = new Audio(url);
+    currentAudio = a;
+    a.onerror = function () { speak(fallbackText); };
+    let p = null;
+    try { p = a.play(); } catch (e) { speak(fallbackText); return; }
+    if (p && typeof p.catch === 'function') p.catch(function () {});
+  } catch (e) { speak(fallbackText); }
+}
+function playAudioKey(key, fallbackText) {
+  window.__lastAudio = key; // test hook: last audio key requested (e.g. 'w12', 'e12')
+  const id = parseInt(key.slice(1), 10);
+  const level = levelForId(id);
+  if (audioChunkLoaded[level] || window[AUDIO_CHUNK_GLOBAL[level]]) { playEmbedded(key, level, fallbackText); return; }
+  ensureAudioChunk(level).then(function () { playEmbedded(key, level, fallbackText); });
+}
+function playWordAudio(id) {
+  const w = WORDS[id];
+  playAudioKey('w' + id, deFull(w));
+}
+function playExampleAudio(id) {
+  const w = WORDS[id];
+  playAudioKey('e' + id, w.ex);
+}
+
+/* ================= Navigation ================= */
+let currentView = 'home';
+function showView(name) {
+  currentView = name;
+  document.querySelectorAll('.view').forEach(function (v) { v.classList.remove('active'); });
+  el('view-' + name).classList.add('active');
+  document.querySelectorAll('.bottomnav button').forEach(function (b) {
+    b.classList.toggle('active', b.getAttribute('data-view') === name);
+  });
+  if (name === 'home') renderHome();
+  if (name === 'progress') renderProgress();
+  if (name === 'browse') renderBrowse(el('searchInput').value);
+  try { window.scrollTo(0, 0); } catch (e) {}
+}
+document.querySelectorAll('.bottomnav button').forEach(function (b) {
+  b.addEventListener('click', function () { showView(b.getAttribute('data-view')); });
+});
+
+/* ================= Goal ring (SVG) ================= */
+function ringSVG(done, goal, size) {
+  const r = 34, c = 2 * Math.PI * r;
+  const frac = goal > 0 ? Math.min(1, done / goal) : 0;
+  const off = c * (1 - frac);
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 84 84">' +
+    '<circle cx="42" cy="42" r="' + r + '" fill="none" stroke="#ece7d8" stroke-width="9"/>' +
+    '<circle cx="42" cy="42" r="' + r + '" fill="none" stroke="#d4a017" stroke-width="9" stroke-linecap="round" ' +
+    'stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" transform="rotate(-90 42 42)"/>' +
+    '<text x="42" y="39" text-anchor="middle" font-size="16" font-weight="800" fill="#0f2a4a">' + done + '/' + goal + '</text>' +
+    '<text x="42" y="55" text-anchor="middle" font-size="10" fill="#5b6b7c">كلمة</text></svg>';
+}
+function xpBarHTML(lv) {
+  let nextTxt;
+  if (lv.next) nextTxt = (lv.nextXp - lv.xp) + ' نقطة XP للمستوى التالي: <b>' + lv.next.name + '</b>';
+  else nextTxt = 'وصلت لأعلى مستوى! 👑';
+  return '<div style="display:flex;justify-content:space-between;font-size:15px"><span>مستواك: <b>' + lv.name + '</b></span><span><b>' + lv.xp + '</b> XP</span></div>' +
+    '<div class="bar"><div style="width:' + Math.round(lv.progress * 100) + '%"></div></div>' +
+    '<div class="muted">' + nextTxt + '</div>';
+}
+
+/* ================= Home ================= */
+function renderHome() {
+  el('stTotal').textContent = WORDS.length;
+  el('stLearned').textContent = learnedCount();
+  el('stDue').textContent = dueCount();
+  el('stStreak').textContent = store.streak.count;
+  el('dueCountBtn').textContent = dueCount();
+  const lv = levelFor(store.xp || 0);
+  el('xpHome').innerHTML = xpBarHTML(lv);
+  // word of the day
+  const wod = wordOfDay();
+  el('wodBody').innerHTML =
+    '<div class="wod-word" dir="ltr">' + (wod.art ? '<span class="art">' + wod.art + '</span> ' : '') + esc(wod.de) + '</div>' +
+    '<div style="text-align:center;font-size:20px;font-weight:700;color:var(--navy)">' + esc(wod.ar) + '</div>' +
+    '<div style="text-align:center" class="muted">' + esc(wod.cat) + ' • ' + wod.lvl + '</div>' +
+    '<div class="btn-row"><button class="btn btn-gold" id="wodSpeak">🔊 اسمعها</button>' +
+    '<button class="btn btn-navy" id="wodOpen">🃏 افتح البطاقة</button></div>';
+  el('wodSpeak').addEventListener('click', function () { playWordAudio(wod.id); });
+  el('wodOpen').addEventListener('click', function () { openWord(wod.id); });
+  // daily goal ring
+  const done = reviewedToday(), goal = store.goal || 10;
+  el('goalRingHome').innerHTML = ringSVG(done, goal, 84);
+  el('goalTextHome').textContent = done >= goal
+    ? '🎉 برافو! حققت هدف اليوم (' + done + ' / ' + goal + ')'
+    : 'راجعت ' + done + ' من ' + goal + ' كلمة اليوم';
+  // level bars
+  let html = '';
+  ['A1', 'A2', 'B1'].forEach(function (lvl) {
+    const s = levelStats(lvl);
+    const pct = s.total ? Math.round((s.learned / s.total) * 100) : 0;
+    html += '<div style="display:flex;justify-content:space-between;font-size:14px"><span><b>' + lvl + '</b> — محفوظة ' + s.learned + ' من ' + s.total + '</span><span>' + pct + '%</span></div>' +
+      '<div class="bar"><div style="width:' + pct + '%"></div></div>';
+  });
+  el('levelBars').innerHTML = html;
+}
+
+/* ================= Progress ================= */
+function renderProgress() {
+  el('pLearned').textContent = learnedCount();
+  el('pDue').textContent = dueCount();
+  el('pStreak').textContent = store.streak.count;
+  el('pXp').textContent = store.xp || 0;
+  el('xpProgress').innerHTML = xpBarHTML(levelFor(store.xp || 0));
+  const done = reviewedToday(), goal = store.goal || 10;
+  el('goalRingProgress').innerHTML = ringSVG(done, goal, 84);
+  el('goalTextProgress').textContent = done >= goal
+    ? '🎉 برافو! حققت هدف اليوم (' + done + ' / ' + goal + ')'
+    : 'راجعت ' + done + ' من ' + goal + ' كلمة اليوم';
+  let gp = '';
+  GOAL_OPTIONS.forEach(function (g) {
+    gp += '<button class="pill' + (goal === g ? ' active' : '') + '" data-goal="' + g + '">' + g + ' كلمات</button>';
+  });
+  el('goalPills').innerHTML = gp;
+  el('goalPills').querySelectorAll('.pill').forEach(function (p) {
+    p.addEventListener('click', function () {
+      setGoal(parseInt(p.getAttribute('data-goal'), 10));
+      renderProgress();
+      renderHome();
+    });
+  });
+  let bh = '';
+  BADGES.forEach(function (b) {
+    const earned = hasBadge(b.id);
+    const rec = earned ? store.badges.filter(function (x) { return x.id === b.id; })[0] : null;
+    bh += '<div class="badge-item ' + (earned ? 'earned' : 'locked') + '">' +
+      '<div class="bi">' + (earned ? b.icon : '🔒') + '</div>' +
+      '<div class="bn">' + b.name + '</div>' +
+      '<div class="bd">' + b.desc + (earned && rec ? '<br>✅ ' + rec.date : '') + '</div></div>';
+  });
+  el('badgesGrid').innerHTML = bh;
+  let html = '';
+  ['A1', 'A2', 'B1'].forEach(function (lvl) {
+    const s = levelStats(lvl);
+    const pct = s.total ? Math.round((s.learned / s.total) * 100) : 0;
+    html += '<div style="display:flex;justify-content:space-between;font-size:14px"><span><b>' + lvl + '</b> — محفوظة ' + s.learned + ' من ' + s.total + '</span><span>' + pct + '%</span></div>' +
+      '<div class="bar"><div style="width:' + pct + '%"></div></div>';
+  });
+  el('levelBarsProgress').innerHTML = html;
+}
+
+/* ================= Browse & search ================= */
+function wordRowHTML(w) {
+  return '<button class="wordrow" data-id="' + w.id + '">' +
+    '<span dir="ltr"><b>' + esc(deFull(w)) + '</b></span>' +
+    '<span class="wr-ar">' + esc(w.ar) + '</span>' +
+    '<span class="wr-lvl">' + w.lvl + '</span></button>';
+}
+function renderBrowse(query) {
+  const q = String(query || '').trim();
+  const res = el('searchResults');
+  const groups = el('browseGroups');
+  if (q) {
+    const hits = searchWords(q);
+    groups.innerHTML = '';
+    if (!hits.length) {
+      res.innerHTML = '<p class="muted" style="margin-top:10px">ما لقيتش حتى كلمة بـ "' + esc(q) + '". جرّب كلمة أخرى.</p>';
+    } else {
+      res.innerHTML = '<p class="muted" style="margin:10px 0 4px">لقيت ' + hits.length + ' كلمة — اضغط على وحدة باش تفتح بطاقتها:</p>' +
+        hits.map(wordRowHTML).join('');
+    }
+  } else {
+    res.innerHTML = '';
+    const cats = [];
+    const byCat = {};
+    WORDS.forEach(function (w) {
+      if (!byCat[w.cat]) { byCat[w.cat] = []; cats.push(w.cat); }
+      byCat[w.cat].push(w);
+    });
+    let html = '';
+    cats.forEach(function (cat) {
+      html += '<div class="panel catgroup"><h3>' + esc(cat) + ' <span>(' + byCat[cat].length + ' كلمة)</span></h3>' +
+        byCat[cat].map(wordRowHTML).join('') + '</div>';
+    });
+    groups.innerHTML = html;
+  }
+}
+function bindWordRows(container) {
+  container.addEventListener('click', function (ev) {
+    const row = ev.target.closest('.wordrow');
+    if (!row) return;
+    openWord(parseInt(row.getAttribute('data-id'), 10));
+  });
+}
+bindWordRows(el('searchResults'));
+bindWordRows(el('browseGroups'));
+el('searchInput').addEventListener('input', function () { renderBrowse(el('searchInput').value); });
+el('homeSearch').addEventListener('input', function () {
+  el('searchInput').value = el('homeSearch').value;
+  showView('browse');
+});
+el('btnBrowse').addEventListener('click', function () {
+  el('searchInput').value = '';
+  showView('browse');
+});
+el('btnBrowseHome').addEventListener('click', function () { showView('home'); });
+
+/* ================= Study ================= */
+let deck = 'due';
+let session = null; // {queue:[ids], pos:0, total:0, known:0, unknown:0, requeues:{}, xp:0}
+function buildQueue(mode) {
+  const now = Date.now();
+  let ids = [];
+  if (mode === 'due') {
+    ids = WORDS.filter(function (w) { return isDue(w.id, now); }).map(function (w) { return w.id; });
+  } else if (mode === 'all') {
+    ids = WORDS.map(function (w) { return w.id; });
+  } else if (mode === 'fav') {
+    ids = store.favorites.slice();
+  } else {
+    ids = WORDS.filter(function (w) { return w.lvl === mode; }).map(function (w) { return w.id; });
+  }
+  return shuffle(ids).slice(0, 20);
+}
+function startStudy(mode, ids) {
+  const q = ids ? ids.slice() : buildQueue(mode);
+  session = { queue: q, pos: 0, total: q.length, known: 0, unknown: 0, requeues: {}, xp: 0 };
+  el('studyEmpty').style.display = 'none';
+  el('studyArea').style.display = '';
+  if (q.length === 0) { showStudyEmpty(mode); return; }
+  renderCard();
+}
+function openWord(id) {
+  deck = 'single';
+  document.querySelectorAll('#deckPills .pill').forEach(function (x) { x.classList.remove('active'); });
+  showView('study');
+  startStudy('single', [id]);
+}
+function showStudyEmpty(mode) {
+  el('studyArea').style.display = 'none';
+  const e = el('studyEmpty');
+  e.style.display = '';
+  el('studyEmptyText').textContent =
+    mode === 'due'
+      ? 'لا كلمات تنتظر المراجعة الآن. كل الكلمات في موعدها — عُد غدا أو راجع كلمات جديدة.'
+      : mode === 'fav'
+        ? 'ما عندك حتى كلمة مفضلة دابا. اضغط على ⭐ في أي بطاقة باش تزيدها للمفضلة.'
+        : 'لا كلمات في هذه المجموعة.';
+}
+function renderCard() {
+  if (!session || session.pos >= session.queue.length) { endSession(); return; }
+  const w = WORDS[session.queue[session.pos]];
+  const st = wstate(w.id);
+  const dots = '●'.repeat(Math.min(st.l, 5)) + '○'.repeat(5 - Math.min(st.l, 5));
+  const fav = isFavorite(w.id);
+  el('studyArea').innerHTML =
+    '<div class="progress-line">بطاقة ' + (session.pos + 1) + ' من ' + session.total + ' &nbsp;•&nbsp; ' + dots + '</div>' +
+    '<div class="flip" id="flipCard">' +
+      '<div class="flip-inner">' +
+        '<div class="face front">' +
+          '<span class="lvl">' + w.lvl + '</span><span class="cat">' + esc(w.cat) + '</span>' +
+          '<div class="de-word" dir="ltr">' + (w.art ? '<span class="art">' + w.art + '</span> ' : '') + esc(w.de) +
+          '<small>اضغط على البطاقة لقلبها</small></div>' +
+          '<button class="star' + (fav ? ' on' : '') + '" id="starBtn" title="أضف للمفضلة">' + (fav ? '⭐' : '☆') + '</button>' +
+          '<button class="speak" id="speakBtn" title="اسمع النطق">🔊</button>' +
+        '</div>' +
+        '<div class="face back">' +
+          '<span class="lvl">' + w.lvl + '</span><span class="cat">' + esc(w.cat) + '</span>' +
+          '<div class="ar-word">' + esc(w.ar) + '</div>' +
+          '<div class="example"><div class="ex-de" dir="ltr">' + esc(w.ex) + '</div><div class="ex-ar">' + esc(w.exAr) + '</div>' +
+          '<button class="ex-speak" id="speakExBtn">🔊 اسمع الجملة</button></div>' +
+          '<button class="speak" id="speakBtn2" title="اسمع النطق">🔊</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="hint">👆 اضغط على البطاقة لقلبها، أو اضغط 🔊 لتسمع النطق</div>' +
+    '<div class="grade" id="gradeRow">' +
+      '<button class="btn btn-red" id="btnUnknown">✗ ما عرفتهاش</button>' +
+      '<button class="btn btn-green" id="btnKnown">✓ عرفتها</button>' +
+    '</div>';
+  const flip = el('flipCard');
+  flip.addEventListener('click', function (ev) {
+    if (ev.target.closest('.speak') || ev.target.closest('.star') || ev.target.closest('.ex-speak')) return;
+    flip.classList.toggle('flipped');
+    el('gradeRow').classList.add('show');
+  });
+  el('speakBtn').addEventListener('click', function (ev) { ev.stopPropagation(); playWordAudio(w.id); });
+  el('speakBtn2').addEventListener('click', function (ev) { ev.stopPropagation(); playWordAudio(w.id); });
+  el('speakExBtn').addEventListener('click', function (ev) { ev.stopPropagation(); playExampleAudio(w.id); });
+  el('starBtn').addEventListener('click', function (ev) {
+    ev.stopPropagation();
+    const nowFav = toggleFavorite(w.id);
+    ev.target.classList.toggle('on', nowFav);
+    ev.target.textContent = nowFav ? '⭐' : '☆';
+  });
+  el('btnKnown').addEventListener('click', function () { grade(true); });
+  el('btnUnknown').addEventListener('click', function () { grade(false); });
+  if (store.autoplay) playWordAudio(w.id);
+}
+function grade(knew) {
+  if (!session) return;
+  const id = session.queue[session.pos];
+  const st = wstate(id);
+  if (knew) {
+    const nl = Math.min(st.l + 1, 5);
+    setState(id, { l: nl, d: Date.now() + INTERVALS[nl] });
+    session.known += 1;
+    session.xp += XP_PER_CORRECT;
+    addXP(XP_PER_CORRECT);
+    session.pos += 1;
+  } else {
+    setState(id, { l: 0, d: Date.now() });
+    session.unknown += 1;
+    const rq = session.requeues[id] || 0;
+    if (rq < 2) {
+      session.requeues[id] = rq + 1;
+      session.queue.push(id);
+      session.total += 1;
+    }
+    session.pos += 1;
+  }
+  markReviewed();
+  touchStreak();
+  checkBadges();
+  renderCard();
+}
+function endSession() {
+  const s = session;
+  el('studyArea').innerHTML =
+    '<div class="panel" style="text-align:center">' +
+    '<h2>🎉 أحسنت!</h2>' +
+    '<p>راجعت <b>' + s.total + '</b> بطاقة.</p>' +
+    '<p>✅ عرفتها: <b>' + s.known + '</b> &nbsp;•&nbsp; ❌ ما عرفتهاش: <b>' + s.unknown + '</b></p>' +
+    '<p>⭐ ربحت <b>' + s.xp + '</b> نقطة XP في هاد الجلسة.</p>' +
+    '<p class="muted">الكلمات الصعبة غادي ترجع ليك بعد 10 دقائق، والمحفوظة بعد مدة أطول.</p>' +
+    '<button class="btn btn-gold" id="btnAgain">🔁 جلسة أخرى</button>' +
+    '<button class="btn btn-outline" id="btnEndHome">🏠 رجوع للرئيسية</button>' +
+    '</div>';
+  el('btnAgain').addEventListener('click', function () { startStudy(deck === 'single' ? 'due' : deck); });
+  el('btnEndHome').addEventListener('click', function () { showView('home'); });
+  session = null;
+  renderHome();
+}
+document.querySelectorAll('#deckPills .pill').forEach(function (p) {
+  p.addEventListener('click', function () {
+    document.querySelectorAll('#deckPills .pill').forEach(function (x) { x.classList.remove('active'); });
+    p.classList.add('active');
+    deck = p.getAttribute('data-deck');
+    startStudy(deck);
+  });
+});
+el('autoplayToggle').checked = !!store.autoplay;
+el('autoplayToggle').addEventListener('change', function () {
+  store.autoplay = el('autoplayToggle').checked;
+  saveStore();
+});
+el('btnReview').addEventListener('click', function () { showView('study'); deck = 'due'; startStudy('due'); });
+el('btnNew').addEventListener('click', function () {
+  showView('study');
+  const fresh = WORDS.filter(function (w) { const st = wstate(w.id); return st.l === 0 && st.d === 0; });
+  const pool = fresh.length ? fresh : WORDS;
+  const q = shuffle(pool.map(function (w) { return w.id; })).slice(0, 20);
+  session = { queue: q, pos: 0, total: q.length, known: 0, unknown: 0, requeues: {}, xp: 0 };
+  el('studyEmpty').style.display = 'none';
+  el('studyArea').style.display = '';
+  renderCard();
+});
+el('btnStudyNew').addEventListener('click', function () { el('btnNew').click(); });
+el('btnStudyHome').addEventListener('click', function () { showView('home'); });
+el('btnQuizHome').addEventListener('click', function () { showView('quiz'); });
+
+/* ================= Quiz ================= */
+let quizLevel = 'all';
+let quizMode = 'mcq';
+let quiz = null; // {mode, qs, pos, score, mistakes:[]}
+const QUIZ_MODE_DESC = {
+  mcq: 'أسئلة في الاتجاهين: كلمة ألمانية ← معناها بالعربية، ومعنى عربي ← الكلمة الألمانية. كل جواب صحيح = 10 نقاط XP.',
+  listen: 'اسمع الكلمة الألمانية واختار معناها الصحيح بالعربية من 4 اختيارات. كل جواب صحيح = 10 نقاط XP.',
+  typing: 'شوف المعنى بالعربية وجملة المثال، وكتب الكلمة الألمانية (بالأداة أو بلا أداة، ماشي مشكل). كل جواب صحيح = 10 نقاط XP.'
+};
+document.querySelectorAll('#quizModePills .pill').forEach(function (p) {
+  p.addEventListener('click', function () {
+    document.querySelectorAll('#quizModePills .pill').forEach(function (x) { x.classList.remove('active'); });
+    p.classList.add('active');
+    quizMode = p.getAttribute('data-mode');
+    el('quizModeDesc').textContent = QUIZ_MODE_DESC[quizMode];
+  });
+});
+document.querySelectorAll('#quizPills .pill').forEach(function (p) {
+  p.addEventListener('click', function () {
+    document.querySelectorAll('#quizPills .pill').forEach(function (x) { x.classList.remove('active'); });
+    p.classList.add('active');
+    quizLevel = p.getAttribute('data-quiz');
+  });
+});
+function buildQuiz(mode, level) {
+  mode = mode || quizMode;
+  level = level || quizLevel;
+  const pool = level === 'all' ? WORDS : WORDS.filter(function (w) { return w.lvl === level; });
+  const picked = shuffle(pool).slice(0, 10);
+  const qs = picked.map(function (w) {
+    if (mode === 'typing') {
+      return { w: w, mode: 'typing', answer: w.de };
+    }
+    if (mode === 'listen') {
+      const others = shuffle(pool.filter(function (x) { return x.id !== w.id; })).slice(0, 3);
+      const opts = shuffle([w.ar].concat(others.map(function (x) { return x.ar; })));
+      return { w: w, mode: 'listen', opts: opts, answer: w.ar };
+    }
+    const dir = Math.random() < 0.5 ? 'de-ar' : 'ar-de';
+    const others = shuffle(pool.filter(function (x) { return x.id !== w.id; })).slice(0, 3);
+    let opts;
+    if (dir === 'de-ar') {
+      opts = shuffle([w.ar].concat(others.map(function (x) { return x.ar; })));
+    } else {
+      opts = shuffle([deFull(w)].concat(others.map(function (x) { return deFull(x); })));
+    }
+    return { w: w, dir: dir, opts: opts, answer: dir === 'de-ar' ? w.ar : deFull(w) };
+  });
+  return { mode: mode, qs: qs, pos: 0, score: 0, mistakes: [] };
+}
+function startQuiz() {
+  quiz = buildQuiz(quizMode, quizLevel);
+  el('quizSetup').style.display = 'none';
+  el('quizArea').style.display = '';
+  renderQuestion();
+}
+function renderQuestion() {
+  if (!quiz || quiz.pos >= quiz.qs.length) { endQuiz(); return; }
+  const q = quiz.qs[quiz.pos];
+  let prompt = '';
+  if (quiz.mode === 'listen') {
+    prompt = '<div style="text-align:center"><button class="btn btn-gold" id="qListenBig" style="font-size:22px">🔊 اسمع الكلمة</button>' +
+      '<p class="muted">اسمع الكلمة الألمانية واختار معناها بالعربية</p></div>';
+  } else if (quiz.mode === 'typing') {
+    prompt = '<div class="q-word">' + esc(q.w.ar) + '</div>' +
+      '<p style="text-align:center" class="muted">جملة المثال: <span dir="ltr">' + esc(q.w.ex) + '</span><br>' + esc(q.w.exAr) + '</p>' +
+      '<p style="text-align:center" class="muted">كتب الكلمة الألمانية (تقدر تكتبها بلا أداة der/die/das):</p>' +
+      '<button class="btn btn-outline" id="qListenBtn">🔊 استمع</button>' +
+      '<input class="type-input" id="typeInput" type="text" lang="de" dir="ltr" placeholder="...die Antwort" autocomplete="off">' +
+      '<button class="btn btn-gold" id="btnSubmitType">✅ تأكيد الجواب</button>' +
+      '<div id="qFeed" style="margin-top:10px"></div>';
+  } else {
+    prompt = q.dir === 'de-ar'
+      ? '<div class="q-word" dir="ltr">' + esc(deFull(q.w)) + '</div><p style="text-align:center" class="muted">شنو معناها بالعربية؟</p>'
+      : '<div class="q-word">' + esc(q.w.ar) + '</div><p style="text-align:center" class="muted">شنو الكلمة الألمانية ديالها؟</p>';
+    prompt += '<button class="btn btn-outline" id="qListenBtn">🔊 استمع</button>';
+  }
+  let optsHtml = '';
+  if (quiz.mode !== 'typing') {
+    q.opts.forEach(function (o) {
+      const dirAttr = (quiz.mode === 'mcq' && q.dir === 'ar-de') ? ' dir="ltr"' : '';
+      optsHtml += '<button class="opt"' + dirAttr + ' data-opt="' + esc(o) + '">' + esc(o) + '</button>';
+    });
+  }
+  el('quizArea').innerHTML =
+    '<div class="progress-line">سؤال ' + (quiz.pos + 1) + ' من ' + quiz.qs.length + ' &nbsp;•&nbsp; النقاط: ' + quiz.score + '</div>' +
+    '<div class="panel">' + prompt + optsHtml +
+    (quiz.mode === 'typing' ? '' : '<div id="qFeed" style="margin-top:10px"></div>') + '</div>';
+  if (quiz.mode === 'listen') {
+    el('qListenBig').addEventListener('click', function () { playWordAudio(q.w.id); });
+    playWordAudio(q.w.id); // auto-play the word when the question appears
+  }
+  if (quiz.mode === 'mcq' || quiz.mode === 'typing') {
+    el('qListenBtn').addEventListener('click', function () { playWordAudio(q.w.id); });
+  }
+  if (quiz.mode === 'typing') {
+    const input = el('typeInput');
+    input.focus();
+    const submit = function () { answerTyping(); };
+    el('btnSubmitType').addEventListener('click', submit);
+    input.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') submit(); });
+  } else {
+    el('quizArea').querySelectorAll('.opt').forEach(function (btn) {
+      btn.addEventListener('click', function () { answerQuiz(btn); });
+    });
+  }
+}
+function answerQuiz(btn) {
+  const q = quiz.qs[quiz.pos];
+  const chosen = btn.getAttribute('data-opt');
+  const correct = chosen === q.answer;
+  el('quizArea').querySelectorAll('.opt').forEach(function (b) {
+    b.disabled = true;
+    if (b.getAttribute('data-opt') === q.answer) b.classList.add('correct');
+    else if (b === btn) b.classList.add('wrong');
+  });
+  if (correct) {
+    quiz.score += 1;
+    addXP(XP_PER_CORRECT);
+    el('qFeed').innerHTML = '<p style="color:var(--green);font-weight:700">✅ صحيح! +10 نقاط XP.</p>';
+  } else {
+    quiz.mistakes.push(q);
+    el('qFeed').innerHTML = '<p style="color:var(--red);font-weight:700">❌ الجواب الصحيح: <b>' + esc(q.answer) + '</b></p>' +
+      '<p class="muted"><span dir="ltr">' + esc(deFull(q.w)) + '</span> = ' + esc(q.w.ar) + '</p>';
+  }
+  markReviewed();
+  touchStreak();
+  const next = document.createElement('button');
+  next.className = 'btn btn-navy';
+  next.textContent = quiz.pos + 1 >= quiz.qs.length ? 'شوف النتيجة 🏁' : 'السؤال الجاي ➡️';
+  next.addEventListener('click', function () { quiz.pos += 1; renderQuestion(); });
+  el('qFeed').appendChild(next);
+}
+function answerTyping() {
+  const q = quiz.qs[quiz.pos];
+  const input = el('typeInput');
+  const val = input.value;
+  const correct = typingCorrect(val, q.w);
+  input.disabled = true;
+  el('btnSubmitType').disabled = true;
+  if (correct) {
+    quiz.score += 1;
+    addXP(XP_PER_CORRECT);
+    el('qFeed').innerHTML = '<p style="color:var(--green);font-weight:700">✅ صحيح! +10 نقاط XP.<br>الكلمة: <span dir="ltr"><b>' + esc(deFull(q.w)) + '</b></span></p>';
+  } else {
+    quiz.mistakes.push(q);
+    el('qFeed').innerHTML = '<p style="color:var(--red);font-weight:700">❌ الجواب الصحيح: <span dir="ltr"><b>' + esc(deFull(q.w)) + '</b></span> = ' + esc(q.w.ar) + '</p>';
+  }
+  markReviewed();
+  touchStreak();
+  const next = document.createElement('button');
+  next.className = 'btn btn-navy';
+  next.textContent = quiz.pos + 1 >= quiz.qs.length ? 'شوف النتيجة 🏁' : 'السؤال الجاي ➡️';
+  next.addEventListener('click', function () { quiz.pos += 1; renderQuestion(); });
+  el('qFeed').appendChild(next);
+}
+function endQuiz() {
+  const s = quiz.score;
+  const total = quiz.qs.length;
+  const xpEarned = s * XP_PER_CORRECT;
+  if (s === total && total === 10) unlockBadge('perfect');
+  checkBadges();
+  let msg = s >= 9 ? '🏆 ممتاز! أنت جاهز.' : s >= 7 ? '👏 مزيان بزاف! واصل.' : s >= 5 ? '🙂 مقبول — راجع البطاقات وعاود.' : '💪 ما تستسلمش — راجع البطاقات وعاود الاختبار.';
+  let misHtml = '';
+  if (quiz.mistakes.length) {
+    misHtml = '<h3>الكلمات اللي غلطتي فيها:</h3>';
+    quiz.mistakes.forEach(function (q) {
+      misHtml += '<p><span dir="ltr"><b>' + esc(deFull(q.w)) + '</b></span> = ' + esc(q.w.ar) + '</p>';
+    });
+  }
+  el('quizArea').innerHTML =
+    '<div class="panel" style="text-align:center">' +
+    '<div class="score-big">' + s + ' / ' + total + '</div>' +
+    '<p><b>' + msg + '</b></p>' +
+    '<p>⭐ ربحت <b>' + xpEarned + '</b> نقطة XP في هاد الاختبار.</p>' + misHtml +
+    '<button class="btn btn-gold" id="btnQuizAgain">🔁 اختبار جديد</button>' +
+    '<button class="btn btn-outline" id="btnQuizHome2">🏠 رجوع للرئيسية</button>' +
+    '</div>';
+  el('btnQuizAgain').addEventListener('click', function () { startQuiz(); });
+  el('btnQuizHome2').addEventListener('click', function () {
+    el('quizArea').style.display = 'none';
+    el('quizSetup').style.display = '';
+    showView('home');
+  });
+  touchStreak();
+  quiz = null;
+  renderHome();
+}
+el('btnStartQuiz').addEventListener('click', startQuiz);
+
+/* ================= PWA: install + offline ================= */
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', function (e) {
+  e.preventDefault();
+  deferredPrompt = e;
+  el('installBtn').style.display = '';
+});
+el('installBtn').addEventListener('click', function () {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(function () { deferredPrompt = null; el('installBtn').style.display = 'none'; });
+});
+function updateOnline() {
+  const online = navigator.onLine;
+  el('onlineBadge').style.display = online ? '' : 'none';
+  el('offlineBadge').style.display = online ? 'none' : '';
+}
+window.addEventListener('online', updateOnline);
+window.addEventListener('offline', updateOnline);
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+
+/* ================= Init ================= */
+renderHome();
+if (deck === 'due') startStudy('due');
+
+/* Test hooks (harmless in production): data + pure logic for automated checks. */
+window.__flashcards = {
+  WORDS: WORDS,
+  RAW: RAW,
+  INTERVALS: INTERVALS,
+  LEARNED_LEVEL: LEARNED_LEVEL,
+  LEVELS: LEVELS,
+  BADGES: BADGES,
+  GOAL_OPTIONS: GOAL_OPTIONS,
+  XP_PER_CORRECT: XP_PER_CORRECT,
+  store: store,
+  wstate: wstate,
+  isDue: isDue,
+  learnedCount: learnedCount,
+  dueCount: dueCount,
+  levelStats: levelStats,
+  buildQueue: buildQueue,
+  buildQuiz: buildQuiz,
+  touchStreak: touchStreak,
+  todayStr: todayStr,
+  yesterdayStr: yesterdayStr,
+  levelFor: levelFor,
+  addXP: addXP,
+  hasBadge: hasBadge,
+  unlockBadge: unlockBadge,
+  checkBadges: checkBadges,
+  markReviewed: markReviewed,
+  reviewedToday: reviewedToday,
+  setGoal: setGoal,
+  isFavorite: isFavorite,
+  toggleFavorite: toggleFavorite,
+  searchWords: searchWords,
+  wordOfDay: wordOfDay,
+  dayOfYear: dayOfYear,
+  normalizeTyping: normalizeTyping,
+  typingCorrect: typingCorrect,
+  playWordAudio: playWordAudio,
+  playExampleAudio: playExampleAudio,
+  getQuiz: function () { return quiz; },
+  getSession: function () { return session; },
+  getDeck: function () { return deck; },
+  getCurrentView: function () { return currentView; },
+  showView: showView,
+  openWord: openWord,
+  grade: grade,
+  renderHome: renderHome,
+  renderProgress: renderProgress,
+  renderBrowse: renderBrowse
+};
+</script>
+</body>
+</html>
