@@ -216,6 +216,12 @@ ol.tight li{margin-bottom:4px}
     </div>
 
     <div class="panel">
+      <h2>📝 امتحان B1 التجريبي</h2>
+      <p class="muted">امتحان تجريبي كامل بصيغة ÖSD: قراءة، استماع، كتابة، تحدث — كل قسم من 100 نقطة والنجاح 60.</p>
+      <button class="btn btn-navy" id="btnExam">📝 افتح الامتحان التجريبي</button>
+    </div>
+
+    <div class="panel">
       <h2>📊 تقدمك حسب المستوى</h2>
       <div id="levelBars"></div>
       <button class="btn btn-gold" id="btnReview">▶️ ابدأ المراجعة (<span id="dueCountBtn">0</span> كلمة)</button>
@@ -250,6 +256,7 @@ ol.tight li{margin-bottom:4px}
       <button class="pill" data-deck="A1">A1</button>
       <button class="pill" data-deck="A2">A2</button>
       <button class="pill" data-deck="B1">B1</button>
+      <button class="pill" data-deck="B1-EXAM">B1 – كلمات الامتحان</button>
       <button class="pill" data-deck="all">الكل</button>
       <button class="pill gold" data-deck="fav">⭐ المفضلة</button>
     </div>
@@ -282,6 +289,7 @@ ol.tight li{margin-bottom:4px}
         <button class="pill" data-quiz="A1">A1</button>
         <button class="pill" data-quiz="A2">A2</button>
         <button class="pill" data-quiz="B1">B1</button>
+        <button class="pill" data-quiz="B1-EXAM">B1-EXAM</button>
       </div>
       <p class="muted" id="quizModeDesc">أسئلة في الاتجاهين: كلمة ألمانية ← معناها بالعربية، ومعنى عربي ← الكلمة الألمانية. كل جواب صحيح = 10 نقاط XP.</p>
       <button class="btn btn-gold" id="btnStartQuiz">▶️ ابدأ الاختبار</button>
@@ -354,12 +362,19 @@ ol.tight li{margin-bottom:4px}
     <div id="placementArea"></div>
     <button class="btn btn-outline" id="btnPlacementHome">🏠 رجوع للرئيسية</button>
   </section>
+
+  <!-- ============ EXAM ============ -->
+  <section id="view-exam" class="view">
+    <div id="examArea"></div>
+    <button class="btn btn-outline" id="btnExamHome">🏠 رجوع للرئيسية</button>
+  </section>
 </main>
 
 <nav class="bottomnav">
   <button data-view="home" class="active"><span class="ic">🏠</span><span>الرئيسية</span></button>
   <button data-view="study"><span class="ic">🃏</span><span>البطاقات</span></button>
   <button data-view="quiz"><span class="ic">✏️</span><span>الاختبار</span></button>
+  <button data-view="exam"><span class="ic">📝</span><span>الامتحان</span></button>
   <button data-view="progress"><span class="ic">📊</span><span>التقدم</span></button>
 </nav>
 
@@ -371,6 +386,10 @@ ol.tight li{margin-bottom:4px}
 <script src="games.js"></script>
 <script src="placement.js"></script>
 <script src="stories-data.js"></script>
+<script src="exam-words-data.js"></script>
+<script src="exam-data.js"></script>
+<script src="exam-hoeren-data.js"></script>
+<script src="exam.js"></script>
 <script src="auth.js"></script>
 <script>
 'use strict';
@@ -685,6 +704,10 @@ const RAW = [
 ["Aufenthaltsdauer","die","مدة الإقامة","Die Aufenthaltsdauer ist drei Jahre.","مدة الإقامة ثلاث سنوات.","الحياة في ألمانيا","B1"]
 ];
 
+/* كلمات B1 للامتحان (150 كلمة من exam-words-data.js): تُلحق بـ RAW
+   فتصبح ids 300-449 بمستوى "B1-EXAM" (الكلمات الأصلية 0-299 لا تتغير). */
+RAW.push.apply(RAW, window.EXAM_WORDS_RAW || []);
+
 const WORDS = RAW.map(function (r, i) {
   return { id: i, de: r[0], art: r[1], ar: r[2], ex: r[3], exAr: r[4], cat: r[5], lvl: r[6] };
 });
@@ -918,9 +941,9 @@ let currentAudio = null;
 const audioUrlCache = {};    // key ('w12' / 'e12') -> blob: object URL
 const audioChunkLoaded = {}; // level -> true
 const audioChunkLoading = {}; // level -> Promise
-const AUDIO_CHUNK_FILE = { A1: 'audio-data-a1.js', A2: 'audio-data-a2.js', B1: 'audio-data-b1.js' };
-const AUDIO_CHUNK_GLOBAL = { A1: 'AUDIO_A1', A2: 'AUDIO_A2', B1: 'AUDIO_B1' };
-function levelForId(id) { return id < 100 ? 'A1' : id < 200 ? 'A2' : 'B1'; }
+const AUDIO_CHUNK_FILE = { A1: 'audio-data-a1.js', A2: 'audio-data-a2.js', B1: 'audio-data-b1.js', 'B1-EXAM': 'audio-data-b1exam.js' };
+const AUDIO_CHUNK_GLOBAL = { A1: 'AUDIO_A1', A2: 'AUDIO_A2', B1: 'AUDIO_B1', 'B1-EXAM': 'AUDIO_B1EXAM' };
+function levelForId(id) { return id < 100 ? 'A1' : id < 200 ? 'A2' : id < 300 ? 'B1' : 'B1-EXAM'; }
 function ensureAudioChunk(level) {
   if (audioChunkLoaded[level] || window[AUDIO_CHUNK_GLOBAL[level]]) { audioChunkLoaded[level] = true; return Promise.resolve(true); }
   if (audioChunkLoading[level]) return audioChunkLoading[level];
@@ -993,6 +1016,20 @@ function ensureStoryAudio() {
 }
 window.__ensureStoryAudio = ensureStoryAudio;
 
+/* Lazy-load the exam listening audio chunk (base64 MP3s) only when the exam view
+   is opened, so the first page load stays fast. */
+let examAudioLoaded = false;
+function ensureExamAudio() {
+  if (examAudioLoaded || window.EXAM_AUDIO) { examAudioLoaded = true; return; }
+  examAudioLoaded = true;
+  try {
+    const s = document.createElement('script');
+    s.src = 'exam-audio.js';
+    document.head.appendChild(s);
+  } catch (e) {}
+}
+window.__ensureExamAudio = ensureExamAudio;
+
 /* ================= Navigation ================= */
 let currentView = 'home';
 function showView(name) {
@@ -1011,6 +1048,10 @@ function showView(name) {
     if (typeof window.Stories !== 'undefined' && window.Stories.render) { try { window.Stories.render(el('storiesArea')); } catch (e) {} }
   }
   if (name === 'placement' && typeof window.Placement !== 'undefined' && window.Placement.render) { try { window.Placement.render(el('placementArea'), placementDone); } catch (e) {} }
+  if (name === 'exam') {
+    ensureExamAudio();
+    if (typeof window.Exam !== 'undefined' && window.Exam.render) { try { window.Exam.render(el('examArea')); } catch (e) {} }
+  }
   try { window.scrollTo(0, 0); } catch (e) {}
 }
 function placementDone(level) {
@@ -1377,9 +1418,11 @@ el('btnQuizHome').addEventListener('click', function () { showView('quiz'); });
 el('btnPlacement').addEventListener('click', function () { showView('placement'); });
 el('btnGames').addEventListener('click', function () { showView('games'); });
 el('btnStories').addEventListener('click', function () { showView('stories'); });
+el('btnExam').addEventListener('click', function () { showView('exam'); });
 el('btnGamesHome').addEventListener('click', function () { showView('home'); });
 el('btnStoriesHome').addEventListener('click', function () { showView('home'); });
 el('btnPlacementHome').addEventListener('click', function () { showView('home'); });
+el('btnExamHome').addEventListener('click', function () { showView('home'); });
 
 /* ================= Quiz ================= */
 let quizLevel = 'all';
