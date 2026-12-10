@@ -11,6 +11,11 @@
 - **3 أنواع اختبارات:** اختيار من متعدد (في الاتجاهين)، اختبار استماع، واختبار كتابة
 - **نقاط XP ومستويات وشارات** (مبتدئ → متعلم → متوسط → متقدم → خبير)
 - **مفضلة، بحث، كلمة اليوم، هدف يومي، وستريك (streak) يومي**
+- **صور مع الكلمات** — صور توضيحية للكلمات الملموسة (من ويكيميديا كومنز، رخصة حرة)
+- **ألعاب صغيرة** — لعبة الذاكرة (زوج الكلمات) وترتيب الحروف
+- **اختبار تحديد المستوى** — 12 سؤالا تحدد مستواك (A1 / A2 / B1) وتبدأ من المستوى المناسب
+- **قصص قصيرة بالصوت** — 4 قصص ألمانية مع أسئلة فهم
+- **دخول كضيف أو بحساب Google/Facebook (اختياري)** — الدخول كضيف يعمل دائما حتى دون إنترنت؛ تسجيل الدخول يحتاج إعداد Firebase (انظر FIREBASE_SETUP.md)
 - **يعمل بلا إنترنت** بعد أول زيارة (PWA — تقدر تثبّتو فالشاشة الرئيسية ديال التيليفون)
 
 ## كيفاش تستعملو؟
@@ -26,6 +31,7 @@ Free flashcard app to learn German vocabulary, made for Arabic speakers preparin
 - Spaced repetition (10 min → 1 day → 3 days → 7 days → 14 days)
 - 3 quiz modes: multiple choice (both directions), listening, typing
 - XP, levels, badges, favorites, search, word of the day, daily goal & streak
+- Pictures with words (Wikimedia Commons, free license), mini-games (memory match, unscramble), a 12-question placement test (A1/A2/B1), 4 short stories with audio and comprehension questions, optional Google/Facebook sign-in (guest mode always works offline; sign-in needs Firebase setup — see FIREBASE_SETUP.md)
 - Works offline after the first visit (installable PWA, no account needed)
 
 ## كلمات مفتاحية / Keywords

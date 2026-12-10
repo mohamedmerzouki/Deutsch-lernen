@@ -126,6 +126,24 @@ ol.tight li{margin-bottom:4px}
 .wod-word .art{color:var(--gold);font-size:22px}
 .goal-flex{display:flex;align-items:center;gap:16px}
 .goal-flex .ring{flex-shrink:0}
+/* card picture */
+.card-img{max-width:100%;max-height:150px;border-radius:12px;object-fit:cover;margin-bottom:10px;border:1px solid #e3ddcc}
+/* memory game */
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.mem-card{aspect-ratio:3/4;border:2px solid var(--navy);border-radius:12px;background:#fff;font-family:inherit;cursor:pointer;font-size:14px;font-weight:700;color:var(--navy);padding:6px;display:flex;align-items:center;justify-content:center;text-align:center}
+.mem-card.flipped{background:#fffdf4;border-color:var(--gold)}
+.mem-card.matched{background:var(--green-bg);border-color:var(--green);color:var(--green);cursor:default}
+.mem-card .back-txt{font-size:22px;color:var(--gold)}
+/* unscramble */
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.tile{border:2px solid var(--navy);background:#fff;border-radius:10px;min-width:44px;height:48px;font-size:22px;font-weight:800;color:var(--navy);cursor:pointer;font-family:inherit}
+.tile.used{opacity:.3;cursor:default}
+.answer-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:52px;background:#f4f1e8;border-radius:12px;padding:8px;margin-bottom:8px}
+.answer-row .tile{cursor:pointer}
+/* stories */
+.story-item{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:start;background:#fff;border:1px solid #e3ddcc;border-radius:12px;padding:12px;margin-top:8px;cursor:pointer;font-family:inherit;font-size:15px;color:var(--ink)}
+.story-item:hover{border-color:var(--navy)}
+.story-text{font-size:17px;line-height:1.9;text-align:left;direction:ltr;background:#fffdf4;border:1px solid #e3ddcc;border-radius:12px;padding:14px}
 @media (max-width:380px){.de-word{font-size:28px}.ar-word{font-size:26px}}
 </style>
 </head>
@@ -179,6 +197,24 @@ ol.tight li{margin-bottom:4px}
       <button class="btn btn-outline" id="btnBrowse">📚 تصفح كل الكلمات حسب التصنيف</button>
     </div>
 
+    <div class="panel" id="placementPanel">
+      <h2>🧭 اختبار تحديد المستوى</h2>
+      <p class="muted" id="placementStatus">12 سؤالا تحدد مستواك: A1 أو A2 أو B1 — وبعدها نبدأ من المستوى المناسب لك.</p>
+      <button class="btn btn-gold" id="btnPlacement">▶️ ابدأ اختبار تحديد المستوى</button>
+    </div>
+
+    <div class="panel">
+      <h2>🎮 ألعاب صغيرة</h2>
+      <p class="muted">تعلّم وأنت تلعب — لعبة الذاكرة وترتيب الحروف.</p>
+      <button class="btn btn-navy" id="btnGames">🎮 افتح الألعاب</button>
+    </div>
+
+    <div class="panel">
+      <h2>📖 قصص قصيرة</h2>
+      <p class="muted">اسمع قصصا ألمانية قصيرة وجاوب على أسئلة عليها — للسمع والنطق.</p>
+      <button class="btn btn-navy" id="btnStories">📖 افتح القصص</button>
+    </div>
+
     <div class="panel">
       <h2>📊 تقدمك حسب المستوى</h2>
       <div id="levelBars"></div>
@@ -196,6 +232,7 @@ ol.tight li{margin-bottom:4px}
         <li>راجع كل يوم ولو 5 دقائق — الاستمرارية هي السر.</li>
       </ol>
       <p class="muted">كل تقدمك محفوظ في هاتفك فقط. لا حساب، لا سيرفر، لا تتبّع.</p>
+      <p class="muted">جديد: صور مع الكلمات، ألعاب صغيرة، قصص قصيرة بالصوت، واختبار تحديد المستوى — كلها من الرئيسية.</p>
     </div>
 
     <div class="panel">
@@ -283,6 +320,10 @@ ol.tight li{margin-bottom:4px}
       <h2>📊 التقدم حسب المستوى</h2>
       <div id="levelBarsProgress"></div>
     </div>
+    <div class="panel">
+      <h2>👤 حسابك</h2>
+      <div id="accountArea"></div>
+    </div>
   </section>
 
   <!-- ============ BROWSE / SEARCH ============ -->
@@ -294,6 +335,24 @@ ol.tight li{margin-bottom:4px}
     </div>
     <div id="browseGroups"></div>
     <button class="btn btn-outline" id="btnBrowseHome">🏠 رجوع للرئيسية</button>
+  </section>
+
+  <!-- ============ GAMES ============ -->
+  <section id="view-games" class="view">
+    <div id="gamesArea"></div>
+    <button class="btn btn-outline" id="btnGamesHome">🏠 رجوع للرئيسية</button>
+  </section>
+
+  <!-- ============ STORIES ============ -->
+  <section id="view-stories" class="view">
+    <div id="storiesArea"></div>
+    <button class="btn btn-outline" id="btnStoriesHome">🏠 رجوع للرئيسية</button>
+  </section>
+
+  <!-- ============ PLACEMENT ============ -->
+  <section id="view-placement" class="view">
+    <div id="placementArea"></div>
+    <button class="btn btn-outline" id="btnPlacementHome">🏠 رجوع للرئيسية</button>
   </section>
 </main>
 
@@ -308,6 +367,11 @@ ol.tight li{margin-bottom:4px}
   تعلّم الألمانية بالبطاقات • صُنع للمغاربة المقبلين على الأوسبيلدونغ 🇲🇦🇩🇪<br>
   يعمل دون إنترنت بعد أول زيارة • ausbildungmorocco.com
 </footer>
+<script src="images-data.js"></script>
+<script src="games.js"></script>
+<script src="placement.js"></script>
+<script src="stories-data.js"></script>
+<script src="auth.js"></script>
 <script>
 'use strict';
 /* Word list: [german, article ("der"/"die"/"das" or ""), arabic meaning,
@@ -651,7 +715,7 @@ const BADGES = [
 const GOAL_OPTIONS = [5, 10, 15, 20];
 
 function defaultStore() {
-  return { words: {}, streak: { last: '', count: 0 }, xp: 0, badges: [], favorites: [], goal: 10, reviewed: {}, autoplay: false, lastLevel: 0 };
+  return { words: {}, streak: { last: '', count: 0 }, xp: 0, badges: [], favorites: [], goal: 10, reviewed: {}, autoplay: false, lastLevel: 0, placement: null };
 }
 function loadStore() {
   const s = defaultStore();
@@ -669,6 +733,7 @@ function loadStore() {
         if (parsed.reviewed && typeof parsed.reviewed === 'object') s.reviewed = parsed.reviewed;
         if (typeof parsed.autoplay === 'boolean') s.autoplay = parsed.autoplay;
         if (typeof parsed.lastLevel === 'number') s.lastLevel = parsed.lastLevel;
+        if (parsed.placement && typeof parsed.placement === 'object') s.placement = parsed.placement;
       }
     }
   } catch (e) { /* corrupted storage: start fresh */ }
@@ -677,6 +742,7 @@ function loadStore() {
 let store = loadStore();
 function saveStore() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+  try { if (typeof window.__authSyncStore === 'function') window.__authSyncStore(); } catch (e) {}
 }
 function wstate(id) {
   return store.words[id] || { l: 0, d: 0 };
@@ -913,6 +979,19 @@ function playExampleAudio(id) {
   const w = WORDS[id];
   playAudioKey('e' + id, w.ex);
 }
+/* Lazy-load the stories audio chunk (base64 MP3s) only when the stories view
+   is opened, so the first page load stays fast. */
+let storyAudioLoaded = false;
+function ensureStoryAudio() {
+  if (storyAudioLoaded || window.STORY_AUDIO) { storyAudioLoaded = true; return; }
+  storyAudioLoaded = true;
+  try {
+    const s = document.createElement('script');
+    s.src = 'stories-audio.js';
+    document.head.appendChild(s);
+  } catch (e) {}
+}
+window.__ensureStoryAudio = ensureStoryAudio;
 
 /* ================= Navigation ================= */
 let currentView = 'home';
@@ -926,7 +1005,21 @@ function showView(name) {
   if (name === 'home') renderHome();
   if (name === 'progress') renderProgress();
   if (name === 'browse') renderBrowse(el('searchInput').value);
+  if (name === 'games' && typeof window.Games !== 'undefined' && window.Games.render) { try { window.Games.render(el('gamesArea')); } catch (e) {} }
+  if (name === 'stories') {
+    ensureStoryAudio();
+    if (typeof window.Stories !== 'undefined' && window.Stories.render) { try { window.Stories.render(el('storiesArea')); } catch (e) {} }
+  }
+  if (name === 'placement' && typeof window.Placement !== 'undefined' && window.Placement.render) { try { window.Placement.render(el('placementArea'), placementDone); } catch (e) {} }
   try { window.scrollTo(0, 0); } catch (e) {}
+}
+function placementDone(level) {
+  // After the placement test: jump into study with the recommended level deck.
+  showView('study');
+  deck = level;
+  document.querySelectorAll('#deckPills .pill').forEach(function (x) { x.classList.toggle('active', x.getAttribute('data-deck') === level); });
+  startStudy(level);
+  renderHome();
 }
 document.querySelectorAll('.bottomnav button').forEach(function (b) {
   b.addEventListener('click', function () { showView(b.getAttribute('data-view')); });
@@ -978,6 +1071,14 @@ function renderHome() {
   el('goalTextHome').textContent = done >= goal
     ? '🎉 برافو! حققت هدف اليوم (' + done + ' / ' + goal + ')'
     : 'راجعت ' + done + ' من ' + goal + ' كلمة اليوم';
+  // placement test status
+  const pl = store.placement;
+  const ps = el('placementStatus');
+  if (ps) {
+    ps.textContent = pl && pl.level
+      ? 'مستواك حسب الاختبار: ' + pl.level + ' (بتاريخ ' + pl.date + ') — تقدر تعاود الاختبار وقت ما بغيتي.'
+      : '12 سؤالا تحدد مستواك: A1 أو A2 أو B1 — وبعدها نبدأ من المستوى المناسب لك.';
+  }
   // level bars
   let html = '';
   ['A1', 'A2', 'B1'].forEach(function (lvl) {
@@ -1031,6 +1132,15 @@ function renderProgress() {
       '<div class="bar"><div style="width:' + pct + '%"></div></div>';
   });
   el('levelBarsProgress').innerHTML = html;
+  // account (guest by default; optional Google/Facebook sign-in via Firebase)
+  const acc = el('accountArea');
+  if (acc) {
+    if (typeof window.AppAuth !== 'undefined' && window.AppAuth.renderAccount) {
+      try { window.AppAuth.renderAccount(acc); } catch (e) { acc.innerHTML = '<p class="muted">أنت تدخل كضيف — تقدمك محفوظ في هاتفك فقط.</p>'; }
+    } else {
+      acc.innerHTML = '<p class="muted">أنت تدخل كضيف — تقدمك محفوظ في هاتفك فقط.</p>';
+    }
+  }
 }
 
 /* ================= Browse & search ================= */
@@ -1118,7 +1228,13 @@ function openWord(id) {
   deck = 'single';
   document.querySelectorAll('#deckPills .pill').forEach(function (x) { x.classList.remove('active'); });
   showView('study');
-  startStudy('single', [id]);
+  // Sequential flow: start at the tapped word, then continue with the following
+  // words in order (wrapping to the start), so the cards keep coming one after another.
+  const ordered = [];
+  for (let k = 0; k < WORDS.length && ordered.length < 20; k++) {
+    ordered.push((id + k) % WORDS.length);
+  }
+  startStudy('single', ordered);
 }
 function showStudyEmpty(mode) {
   el('studyArea').style.display = 'none';
@@ -1137,12 +1253,15 @@ function renderCard() {
   const st = wstate(w.id);
   const dots = '●'.repeat(Math.min(st.l, 5)) + '○'.repeat(5 - Math.min(st.l, 5));
   const fav = isFavorite(w.id);
+  const imgUrl = (typeof wordImageFor === 'function') ? wordImageFor(w.id) : null;
+  const imgHtml = imgUrl ? '<img class="card-img" src="' + esc(imgUrl) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '';
   el('studyArea').innerHTML =
     '<div class="progress-line">بطاقة ' + (session.pos + 1) + ' من ' + session.total + ' &nbsp;•&nbsp; ' + dots + '</div>' +
     '<div class="flip" id="flipCard">' +
       '<div class="flip-inner">' +
         '<div class="face front">' +
           '<span class="lvl">' + w.lvl + '</span><span class="cat">' + esc(w.cat) + '</span>' +
+          imgHtml +
           '<div class="de-word" dir="ltr">' + (w.art ? '<span class="art">' + w.art + '</span> ' : '') + esc(w.de) +
           '<small>اضغط على البطاقة لقلبها</small></div>' +
           '<button class="star' + (fav ? ' on' : '') + '" id="starBtn" title="أضف للمفضلة">' + (fav ? '⭐' : '☆') + '</button>' +
@@ -1198,7 +1317,10 @@ function grade(knew) {
     const rq = session.requeues[id] || 0;
     if (rq < 2) {
       session.requeues[id] = rq + 1;
-      session.queue.push(id);
+      // Spaced return: re-insert the unknown word after ~3 other cards,
+      // one by one, instead of piling all unknowns at the end of the queue.
+      const insertAt = Math.min(session.pos + 4, session.queue.length);
+      session.queue.splice(insertAt, 0, id);
       session.total += 1;
     }
     session.pos += 1;
@@ -1216,7 +1338,7 @@ function endSession() {
     '<p>راجعت <b>' + s.total + '</b> بطاقة.</p>' +
     '<p>✅ عرفتها: <b>' + s.known + '</b> &nbsp;•&nbsp; ❌ ما عرفتهاش: <b>' + s.unknown + '</b></p>' +
     '<p>⭐ ربحت <b>' + s.xp + '</b> نقطة XP في هاد الجلسة.</p>' +
-    '<p class="muted">الكلمات الصعبة غادي ترجع ليك بعد 10 دقائق، والمحفوظة بعد مدة أطول.</p>' +
+    '<p class="muted">الكلمات الصعبة رجعت ليك متباعدة خلال الجلسة، والمحفوظة ترجع بعد مدة أطول.</p>' +
     '<button class="btn btn-gold" id="btnAgain">🔁 جلسة أخرى</button>' +
     '<button class="btn btn-outline" id="btnEndHome">🏠 رجوع للرئيسية</button>' +
     '</div>';
@@ -1252,6 +1374,12 @@ el('btnNew').addEventListener('click', function () {
 el('btnStudyNew').addEventListener('click', function () { el('btnNew').click(); });
 el('btnStudyHome').addEventListener('click', function () { showView('home'); });
 el('btnQuizHome').addEventListener('click', function () { showView('quiz'); });
+el('btnPlacement').addEventListener('click', function () { showView('placement'); });
+el('btnGames').addEventListener('click', function () { showView('games'); });
+el('btnStories').addEventListener('click', function () { showView('stories'); });
+el('btnGamesHome').addEventListener('click', function () { showView('home'); });
+el('btnStoriesHome').addEventListener('click', function () { showView('home'); });
+el('btnPlacementHome').addEventListener('click', function () { showView('home'); });
 
 /* ================= Quiz ================= */
 let quizLevel = 'all';
@@ -1469,6 +1597,9 @@ if ('serviceWorker' in navigator) {
 }
 
 /* ================= Init ================= */
+if (typeof window.AppAuth !== 'undefined' && window.AppAuth.init) {
+  try { window.AppAuth.init(); } catch (e) {}
+}
 renderHome();
 if (deck === 'due') startStudy('due');
 
@@ -1514,6 +1645,8 @@ window.__flashcards = {
   getSession: function () { return session; },
   getDeck: function () { return deck; },
   getCurrentView: function () { return currentView; },
+  getStore: function () { return store; },
+  ensureStoryAudio: ensureStoryAudio,
   showView: showView,
   openWord: openWord,
   grade: grade,
