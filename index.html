@@ -222,6 +222,12 @@ ol.tight li{margin-bottom:4px}
     </div>
 
     <div class="panel">
+      <h2>📖 القواعد</h2>
+      <p class="muted">قواعد الألمانية مشروحة بالعربية من A1 إلى B1 — 36 موضوعاً مع أمثلة وتدريب، وكل تدريب مكتمل = 10 نقاط XP.</p>
+      <button class="btn btn-navy" id="btnGrammar">📖 افتح القواعد</button>
+    </div>
+
+    <div class="panel">
       <h2>📊 تقدمك حسب المستوى</h2>
       <div id="levelBars"></div>
       <button class="btn btn-gold" id="btnReview">▶️ ابدأ المراجعة (<span id="dueCountBtn">0</span> كلمة)</button>
@@ -238,7 +244,7 @@ ol.tight li{margin-bottom:4px}
         <li>راجع كل يوم ولو 5 دقائق — الاستمرارية هي السر.</li>
       </ol>
       <p class="muted">كل تقدمك محفوظ في هاتفك فقط. لا حساب، لا سيرفر، لا تتبّع.</p>
-      <p class="muted">جديد: صور مع الكلمات، ألعاب صغيرة، قصص قصيرة بالصوت، واختبار تحديد المستوى — كلها من الرئيسية.</p>
+      <p class="muted">جديد: صور مع الكلمات، ألعاب صغيرة، قصص قصيرة بالصوت، اختبار تحديد المستوى، وقسم القواعد — كلها من الرئيسية.</p>
     </div>
 
     <div class="panel">
@@ -368,6 +374,12 @@ ol.tight li{margin-bottom:4px}
     <div id="examArea"></div>
     <button class="btn btn-outline" id="btnExamHome">🏠 رجوع للرئيسية</button>
   </section>
+
+  <!-- ============ GRAMMAR ============ -->
+  <section id="view-grammar" class="view">
+    <div id="grammarArea"></div>
+    <button class="btn btn-outline" id="btnGrammarHome">🏠 رجوع للرئيسية</button>
+  </section>
 </main>
 
 <nav class="bottomnav">
@@ -390,6 +402,10 @@ ol.tight li{margin-bottom:4px}
 <script src="exam-data.js"></script>
 <script src="exam-hoeren-data.js"></script>
 <script src="exam.js"></script>
+<script src="grammar-data-a1.js"></script>
+<script src="grammar-data-a2.js"></script>
+<script src="grammar-data-b1.js"></script>
+<script src="grammar.js"></script>
 <script src="auth.js"></script>
 <script>
 'use strict';
@@ -1052,6 +1068,7 @@ function showView(name) {
     ensureExamAudio();
     if (typeof window.Exam !== 'undefined' && window.Exam.render) { try { window.Exam.render(el('examArea')); } catch (e) {} }
   }
+  if (name === 'grammar' && typeof window.Grammar !== 'undefined' && window.Grammar.render) { try { window.Grammar.render(el('grammarArea')); } catch (e) {} }
   try { window.scrollTo(0, 0); } catch (e) {}
 }
 function placementDone(level) {
@@ -1419,10 +1436,12 @@ el('btnPlacement').addEventListener('click', function () { showView('placement')
 el('btnGames').addEventListener('click', function () { showView('games'); });
 el('btnStories').addEventListener('click', function () { showView('stories'); });
 el('btnExam').addEventListener('click', function () { showView('exam'); });
+el('btnGrammar').addEventListener('click', function () { showView('grammar'); });
 el('btnGamesHome').addEventListener('click', function () { showView('home'); });
 el('btnStoriesHome').addEventListener('click', function () { showView('home'); });
 el('btnPlacementHome').addEventListener('click', function () { showView('home'); });
 el('btnExamHome').addEventListener('click', function () { showView('home'); });
+el('btnGrammarHome').addEventListener('click', function () { showView('home'); });
 
 /* ================= Quiz ================= */
 let quizLevel = 'all';
