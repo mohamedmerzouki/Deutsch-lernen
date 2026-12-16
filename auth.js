@@ -295,9 +295,14 @@ window.FIREBASE_CONFIG = null;
         html += '<button class="btn btn-outline" data-auth-action="signout">تسجيل الخروج</button>';
       } else {
         html += '<p>أنت تدخل كضيف — تقدمك محفوظ في هاتفك فقط.</p>';
-        html += '<button class="btn btn-gold" data-auth-action="google">تسجيل الدخول بـ Google</button>';
-        html += '<button class="btn btn-navy" data-auth-action="facebook">تسجيل الدخول بـ Facebook</button>';
-        html += '<p class="muted">اختياري — الدخول كضيف يعمل دائما حتى دون إنترنت.</p>';
+        /* بدون إعداد Firebase، أزرار الدخول ما كتدير والو: كنخفيوهم حتى يتفعّل الإعداد. */
+        if (window.FIREBASE_CONFIG) {
+          html += '<button class="btn btn-gold" data-auth-action="google">تسجيل الدخول بـ Google</button>';
+          html += '<button class="btn btn-navy" data-auth-action="facebook">تسجيل الدخول بـ Facebook</button>';
+          html += '<p class="muted">اختياري — الدخول كضيف يعمل دائما حتى دون إنترنت.</p>';
+        } else {
+          html += '<p class="muted">تسجيل الدخول بـ Google/Facebook مازال ما تفعّلش — غادي يتفعل من بعد ما يكمل إعداد Firebase. الدخول كضيف خدام عادي، وتقدمك محفوظ في هاتفك.</p>';
+        }
       }
       html += '</div>';
       containerEl.innerHTML = html;

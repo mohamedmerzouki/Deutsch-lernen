@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ألمانية">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <style>
 :root{
   --navy:#0f2a4a; --navy2:#16406b; --gold:#d4a017; --gold2:#f2c94c;
@@ -120,6 +120,8 @@ ol.tight li{margin-bottom:4px}
 /* typing quiz */
 .type-input{width:100%;padding:13px 14px;border:2px solid var(--navy);border-radius:14px;font-size:18px;font-family:inherit;text-align:left;background:#fff}
 .type-input:disabled{opacity:.6}
+/* iPhone: one-line "Add to Home Screen" hint (mobile Safari only, hidden when installed) */
+.ios-hint{background:#fffdf4;border-bottom:1px solid #e3ddcc;color:var(--navy);font-size:13px;font-weight:600;padding:8px 12px;text-align:center}
 .autoplay-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid #e3ddcc;border-radius:var(--radius);padding:12px 16px;margin-bottom:12px;font-weight:700;font-size:15px;color:var(--navy)}
 .autoplay-row input{width:20px;height:20px;accent-color:var(--gold)}
 .wod-word{font-size:30px;font-weight:800;color:var(--navy);text-align:center}
@@ -157,6 +159,7 @@ ol.tight li{margin-bottom:4px}
     <span class="badge" id="onlineBadge">🌐 متصل</span>
   </div>
 </header>
+<div id="iosInstallHint" class="ios-hint" style="display:none">📲 للتثبيت على iPhone: اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية»</div>
 
 <div id="levelUpBanner" class="levelup" style="display:none"></div>
 
@@ -217,7 +220,7 @@ ol.tight li{margin-bottom:4px}
 
     <div class="panel">
       <h2>📝 امتحان B1 التجريبي</h2>
-      <p class="muted">امتحان تجريبي كامل بصيغة ÖSD: قراءة، استماع، كتابة، تحدث — كل قسم من 100 نقطة والنجاح 60.</p>
+      <p class="muted">امتحان تجريبي بصيغة ÖSD: قراءة كاملة (5 أجزاء و30 سؤالاً في 65 دقيقة)، تدريب سريع للقراءة، استماع، كتابة، تحدث — كل قسم من 100 نقطة والنجاح 60. مكتوب للتدريب، ماشي ورقة رسمية.</p>
       <button class="btn btn-navy" id="btnExam">📝 افتح الامتحان التجريبي</button>
     </div>
 
@@ -311,6 +314,7 @@ ol.tight li{margin-bottom:4px}
       <div class="stat"><div class="num" id="pStreak">0</div><div class="lbl">يوم متتالي 🔥</div></div>
       <div class="stat"><div class="num gold" id="pXp">0</div><div class="lbl">نقاط XP ⭐</div></div>
     </div>
+    <p class="muted" id="pBestStreak" style="text-align:center;margin:0 0 12px;display:none"></p>
     <div class="panel">
       <h2>⭐ مستواك</h2>
       <div id="xpProgress"></div>
@@ -333,6 +337,14 @@ ol.tight li{margin-bottom:4px}
     <div class="panel">
       <h2>📊 التقدم حسب المستوى</h2>
       <div id="levelBarsProgress"></div>
+    </div>
+    <div class="panel">
+      <h2>💾 نسخة احتياطية للتقدم</h2>
+      <p class="muted">تقدمك محفوظ في هاد الهاتف فقط. صدّر نسخة واحفظها، وإلا بدلت الهاتف ولا مسحت المتصفح تقدر ترجعها من هنا.</p>
+      <button class="btn btn-navy" id="btnExportProgress">⬇️ صدّر التقدم (ملف JSON)</button>
+      <button class="btn btn-outline" id="btnImportProgress">⬆️ استرجع من ملف</button>
+      <input type="file" id="importProgressFile" accept=".json,application/json" style="display:none">
+      <p class="muted" id="backupStatus" style="margin:8px 0 0"></p>
     </div>
     <div class="panel">
       <h2>👤 حسابك</h2>
@@ -401,6 +413,7 @@ ol.tight li{margin-bottom:4px}
 <script src="exam-words-data.js"></script>
 <script src="exam-data.js"></script>
 <script src="exam-hoeren-data.js"></script>
+<script src="exam-lesen-full-data.js"></script>
 <script src="exam.js"></script>
 <script src="grammar-data-a1.js"></script>
 <script src="grammar-data-a2.js"></script>
@@ -754,31 +767,68 @@ const BADGES = [
 const GOAL_OPTIONS = [5, 10, 15, 20];
 
 function defaultStore() {
-  return { words: {}, streak: { last: '', count: 0 }, xp: 0, badges: [], favorites: [], goal: 10, reviewed: {}, autoplay: false, lastLevel: 0, placement: null };
+  return { words: {}, streak: { last: '', count: 0, best: 0 }, xp: 0, badges: [], favorites: [], goal: 10, reviewed: {}, autoplay: false, lastLevel: 0, placement: null };
+}
+/* يبني مخزنا سليما من كائن مقروء (من التخزين المحلي أو من ملف نسخة احتياطية).
+   يعيد null إذا لم يكن الكائن نسخة تقدم صالحة. */
+function storeFromObject(parsed) {
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+  if (!parsed.words || typeof parsed.words !== 'object' || Array.isArray(parsed.words)) return null;
+  const s = defaultStore();
+  const words = {};
+  Object.keys(parsed.words).forEach(function (k) {
+    const v = parsed.words[k];
+    if (!v || typeof v !== 'object') return;
+    const l = Number(v.l), d = Number(v.d);
+    words[k] = Object.assign({}, v, { l: isFinite(l) ? l : 0, d: isFinite(d) ? d : 0 });
+  });
+  s.words = words;
+  if (parsed.streak && typeof parsed.streak === 'object') {
+    const st = parsed.streak;
+    s.streak = {
+      last: typeof st.last === 'string' ? st.last : '',
+      count: typeof st.count === 'number' && isFinite(st.count) && st.count >= 0 ? st.count : 0,
+      best: typeof st.best === 'number' && isFinite(st.best) && st.best >= 0 ? st.best : 0
+    };
+  }
+  if (typeof parsed.xp === 'number' && isFinite(parsed.xp)) s.xp = parsed.xp;
+  if (Array.isArray(parsed.badges)) s.badges = parsed.badges;
+  if (Array.isArray(parsed.favorites)) s.favorites = parsed.favorites;
+  if (typeof parsed.goal === 'number' && GOAL_OPTIONS.indexOf(parsed.goal) !== -1) s.goal = parsed.goal;
+  if (parsed.reviewed && typeof parsed.reviewed === 'object' && !Array.isArray(parsed.reviewed)) s.reviewed = parsed.reviewed;
+  if (typeof parsed.autoplay === 'boolean') s.autoplay = parsed.autoplay;
+  if (typeof parsed.lastLevel === 'number' && isFinite(parsed.lastLevel)) s.lastLevel = parsed.lastLevel;
+  if (parsed.placement && typeof parsed.placement === 'object') s.placement = parsed.placement;
+  return s;
 }
 function loadStore() {
-  const s = defaultStore();
   try {
     const raw = localStorage.getItem(STORE_KEY);
     if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed && typeof parsed === 'object' && parsed.words) {
-        if (parsed.words) s.words = parsed.words;
-        if (parsed.streak && typeof parsed.streak === 'object') s.streak = parsed.streak;
-        if (typeof parsed.xp === 'number') s.xp = parsed.xp;
-        if (Array.isArray(parsed.badges)) s.badges = parsed.badges;
-        if (Array.isArray(parsed.favorites)) s.favorites = parsed.favorites;
-        if (typeof parsed.goal === 'number' && GOAL_OPTIONS.indexOf(parsed.goal) !== -1) s.goal = parsed.goal;
-        if (parsed.reviewed && typeof parsed.reviewed === 'object') s.reviewed = parsed.reviewed;
-        if (typeof parsed.autoplay === 'boolean') s.autoplay = parsed.autoplay;
-        if (typeof parsed.lastLevel === 'number') s.lastLevel = parsed.lastLevel;
-        if (parsed.placement && typeof parsed.placement === 'object') s.placement = parsed.placement;
-      }
+      const s = storeFromObject(JSON.parse(raw));
+      if (s) return s;
     }
   } catch (e) { /* corrupted storage: start fresh */ }
-  return s;
+  return defaultStore();
 }
 let store = loadStore();
+/* السلسلة = أيام متتالية فيها مراجعة. إذا كان آخر يوم مراجعة ماشي اليوم ولا البارح،
+   العدد المحفوظ ماشي سلسلة حالية: كنحفظوه كأفضل سلسلة، والعداد كيرجع ل0. */
+function reconcileStreak() {
+  if (!store.streak || typeof store.streak !== 'object') store.streak = { last: '', count: 0, best: 0 };
+  const st = store.streak;
+  const today = todayStr(), yesterday = yesterdayStr();
+  let changed = false;
+  if (st.last !== today && st.last !== yesterday && (st.count || 0) > 0) {
+    if (st.count > (st.best || 0)) st.best = st.count;
+    st.count = 0;
+    changed = true;
+  }
+  if ((st.count || 0) > (st.best || 0)) { st.best = st.count; changed = true; }
+  if (changed) saveStore();
+  return st.count;
+}
+reconcileStreak();
 function saveStore() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
   try { if (typeof window.__authSyncStore === 'function') window.__authSyncStore(); } catch (e) {}
@@ -821,6 +871,7 @@ function touchStreak() {
   if (store.streak.last === yesterdayStr()) store.streak.count += 1;
   else store.streak.count = 1;
   store.streak.last = t;
+  if ((store.streak.best || 0) < store.streak.count) store.streak.best = store.streak.count;
   saveStore();
   checkBadges();
 }
@@ -912,9 +963,12 @@ function wordOfDay(date) {
 }
 
 /* ================= Typing normalization ================= */
+/* Learners type on keyboards without ä/ö/ü/ß: treat ae/oe/ue/ss and the real
+   letters as the same answer. Both sides are normalised before comparing. */
 function normalizeTyping(s) {
   let t = String(s || '').trim().toLowerCase();
   t = t.replace(/^(der|die|das)\s+/, '');
+  t = t.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
   t = t.replace(/\s+/g, ' ');
   return t;
 }
@@ -1048,7 +1102,9 @@ window.__ensureExamAudio = ensureExamAudio;
 
 /* ================= Navigation ================= */
 let currentView = 'home';
-function showView(name) {
+function showView(name, opts) {
+  const fromPop = !!(opts && opts.fromPop);
+  const prev = currentView;
   currentView = name;
   document.querySelectorAll('.view').forEach(function (v) { v.classList.remove('active'); });
   el('view-' + name).classList.add('active');
@@ -1070,6 +1126,11 @@ function showView(name) {
   }
   if (name === 'grammar' && typeof window.Grammar !== 'undefined' && window.Grammar.render) { try { window.Grammar.render(el('grammarArea')); } catch (e) {} }
   try { window.scrollTo(0, 0); } catch (e) {}
+  /* Android back button: each view change gets a history entry, so back returns
+     to the previous screen instead of closing the app. */
+  if (!fromPop && name !== prev) {
+    try { window.history.pushState({ view: name }, ''); } catch (e) {}
+  }
 }
 function placementDone(level) {
   // After the placement test: jump into study with the recommended level deck.
@@ -1081,6 +1142,12 @@ function placementDone(level) {
 }
 document.querySelectorAll('.bottomnav button').forEach(function (b) {
   b.addEventListener('click', function () { showView(b.getAttribute('data-view')); });
+});
+window.addEventListener('popstate', function (ev) {
+  const st = ev.state;
+  if (st && typeof st.view === 'string') { showView(st.view, { fromPop: true }); return; }
+  /* No state on this entry: show home instead of letting the app close. */
+  if (currentView !== 'home') showView('home', { fromPop: true });
 });
 
 /* ================= Goal ring (SVG) ================= */
@@ -1103,6 +1170,91 @@ function xpBarHTML(lv) {
     '<div class="bar"><div style="width:' + Math.round(lv.progress * 100) + '%"></div></div>' +
     '<div class="muted">' + nextTxt + '</div>';
 }
+
+/* ================= Progress backup (export / import) ================= */
+/* There is no account, so a phone change would lose everything: export the
+   progress to a JSON file, and import it back on the new device. */
+const BACKUP_APP = 'deutsch-karten';
+function buildBackup() {
+  return { app: BACKUP_APP, version: 1, exportedAt: new Date().toISOString(), store: store };
+}
+function backupFileName() { return 'deutsch-karten-progress-' + todayStr() + '.json'; }
+function setBackupStatus(msg) {
+  const p = el('backupStatus');
+  if (p) p.textContent = msg || '';
+}
+function exportProgress() {
+  const name = backupFileName();
+  try {
+    const blob = new Blob([JSON.stringify(buildBackup(), null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
+    setBackupStatus('✅ تصدّرت النسخة: ' + name + ' — حطها في مكان آمن.');
+  } catch (e) {
+    setBackupStatus('❌ ما قدرناش نصدّروا الملف. جرّب من متصفح آخر.');
+  }
+}
+/* Keep the same store object so every closure and test hook still sees it. */
+function replaceStore(incoming) {
+  Object.keys(store).forEach(function (k) { delete store[k]; });
+  Object.keys(incoming).forEach(function (k) { store[k] = incoming[k]; });
+}
+function importProgressFile(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function () {
+    let parsed = null;
+    try { parsed = JSON.parse(String(reader.result || '')); } catch (e) { parsed = null; }
+    if (!parsed || typeof parsed !== 'object') {
+      setBackupStatus('❌ الملف ماشي JSON صحيح.');
+      return;
+    }
+    const incoming = storeFromObject(parsed.store && typeof parsed.store === 'object' ? parsed.store : parsed);
+    if (!incoming) {
+      setBackupStatus('❌ هاد الملف ماشي نسخة ديال تقدم التطبيق.');
+      return;
+    }
+    let learned = 0;
+    Object.keys(incoming.words).forEach(function (k) { if (incoming.words[k].l >= LEARNED_LEVEL) learned++; });
+    const msg = 'غادي نبدل التقدم الحالي في هاد الهاتف بالملف اللي ختاريتي.\n\n' +
+      'الملف: ' + learned + ' كلمة محفوظة • ' + incoming.xp + ' XP\n' +
+      'دابا: ' + learnedCount() + ' كلمة محفوظة • ' + (store.xp || 0) + ' XP\n\n' +
+      'متأكد؟ ما يمكنش نرجعو للوراء من بعد هادشي.';
+    let ok = false;
+    try { ok = window.confirm(msg); } catch (e) { ok = false; }
+    if (!ok) {
+      setBackupStatus('ما بدلناش والو — التقدم الحالي باقي كيف ما هو.');
+      return;
+    }
+    replaceStore(incoming);
+    saveStore();
+    reconcileStreak();
+    saveStore();
+    renderHome();
+    renderProgress();
+    setBackupStatus('✅ رجعنا التقدم من الملف: ' + learnedCount() + ' كلمة محفوظة.');
+  };
+  reader.onerror = function () { setBackupStatus('❌ ما قدرناش نقراو الملف.'); };
+  reader.readAsText(file);
+}
+el('btnExportProgress').addEventListener('click', function () { exportProgress(); });
+el('btnImportProgress').addEventListener('click', function () {
+  const input = el('importProgressFile');
+  if (!input) return;
+  input.value = ''; /* حتى نفس الملف يتقرا مرة أخرى */
+  input.click();
+});
+el('importProgressFile').addEventListener('change', function () {
+  const input = el('importProgressFile');
+  const f = input.files && input.files[0];
+  if (f) importProgressFile(f);
+});
 
 /* ================= Home ================= */
 function renderHome() {
@@ -1154,6 +1306,16 @@ function renderProgress() {
   el('pDue').textContent = dueCount();
   el('pStreak').textContent = store.streak.count;
   el('pXp').textContent = store.xp || 0;
+  const bestStreak = (store.streak && store.streak.best) || 0;
+  const bestEl = el('pBestStreak');
+  if (bestEl) {
+    if (bestStreak > 0) {
+      bestEl.textContent = '🔥 أفضل سلسلة عندك: ' + bestStreak + ' يوم';
+      bestEl.style.display = '';
+    } else {
+      bestEl.style.display = 'none';
+    }
+  }
   el('xpProgress').innerHTML = xpBarHTML(levelFor(store.xp || 0));
   const done = reviewedToday(), goal = store.goal || 10;
   el('goalRingProgress').innerHTML = ringSVG(done, goal, 84);
@@ -1645,6 +1807,26 @@ el('installBtn').addEventListener('click', function () {
   deferredPrompt.prompt();
   deferredPrompt.userChoice.then(function () { deferredPrompt = null; el('installBtn').style.display = 'none'; });
 });
+/* iPhone: iOS ignores beforeinstallprompt, so show a one-line hint in mobile
+   Safari while the app is not installed yet. Hidden in standalone mode. */
+function isIosSafari() {
+  const ua = navigator.userAgent || '';
+  const iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);
+  if (!iOS) return false;
+  if (/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo|FBAN|FBAV|Instagram/.test(ua)) return false;
+  return /Safari/.test(ua);
+}
+function isStandalone() {
+  try {
+    if (window.navigator.standalone === true) return true;
+    return !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  } catch (e) { return false; }
+}
+function updateIosInstallHint() {
+  const hint = el('iosInstallHint');
+  if (!hint) return;
+  hint.style.display = (isIosSafari() && !isStandalone()) ? '' : 'none';
+}
 function updateOnline() {
   const online = navigator.onLine;
   el('onlineBadge').style.display = online ? '' : 'none';
@@ -1662,6 +1844,9 @@ if ('serviceWorker' in navigator) {
 if (typeof window.AppAuth !== 'undefined' && window.AppAuth.init) {
   try { window.AppAuth.init(); } catch (e) {}
 }
+updateIosInstallHint();
+/* Base history entry for the Android back button (see showView). */
+try { window.history.replaceState({ view: currentView }, ''); } catch (e) {}
 renderHome();
 if (deck === 'due') startStudy('due');
 
@@ -1701,6 +1886,12 @@ window.__flashcards = {
   dayOfYear: dayOfYear,
   normalizeTyping: normalizeTyping,
   typingCorrect: typingCorrect,
+  storeFromObject: storeFromObject,
+  reconcileStreak: reconcileStreak,
+  buildBackup: buildBackup,
+  isIosSafari: isIosSafari,
+  isStandalone: isStandalone,
+  updateIosInstallHint: updateIosInstallHint,
   playWordAudio: playWordAudio,
   playExampleAudio: playExampleAudio,
   getQuiz: function () { return quiz; },
