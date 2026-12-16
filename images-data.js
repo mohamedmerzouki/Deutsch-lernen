@@ -13,7 +13,7 @@
  * failed load, e.g. when offline) as a graceful fallback: show the card
  * without an image. Do not block the card on the image loading.
  *
- * Coverage: 163 of 2584 words (125 originally + 38 added 2026-12-16).
+ * Coverage: 191 of 2584 words (125 originally + 66 added 2026-12-16).
  *
  * Audit 2026-12-10: all 125 pictures were visually checked against the
  * word meaning AND a modernity rule (modern colour photos only — no
@@ -193,7 +193,36 @@ window.WORD_IMAGES = {
   338: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Open_refrigerator_with_food_at_night.jpg/500px-Open_refrigerator_with_food_at_night.jpg", // Kühlschrank
   1386: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/1200gsfr.jpg/500px-1200gsfr.jpg", // Motorrad
   2482: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/San_Francisco-Bay_Bridge02.jpg/500px-San_Francisco-Bay_Bridge02.jpg", // Tunnel
-  485: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Late_2016_MacBook_Pro.jpg/500px-Late_2016_MacBook_Pro.jpg", // Laptop
+  485: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Late_2016_MacBook_Pro.jpg/500px-Late_2016_MacBook_Pro.jpg", // Laptop,
+  /* ---- إضافات 2026-12-16 (دفعة 3): صور متحقق منها بالعين ---- */
+  2529: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/M%C3%BCtzenstand.JPG/500px-M%C3%BCtzenstand.JPG", // Mütze
+  1395: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Rucksack1.jpg/500px-Rucksack1.jpg", // Rucksack
+  1380: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Reisegep%C3%A4ck.JPG/500px-Reisegep%C3%A4ck.JPG", // Koffer
+  789: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Human_eye%2C_anterior_view.jpg/500px-Human_eye%2C_anterior_view.jpg", // Auge
+  1320: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Neus1.jpg/500px-Neus1.jpg", // Nase
+  1322: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Menschliche_Ohrmuschel.jpg/500px-Menschliche_Ohrmuschel.jpg", // Ohr
+  2113: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Hand_female_3.jpg/500px-Hand_female_3.jpg", // Hand
+  1304: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Pores_p%C3%A9dieux_m%C3%A2le_T.gracilis.jpg/500px-Pores_p%C3%A9dieux_m%C3%A2le_T.gracilis.jpg", // Finger
+  1305: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Grown_man%27s_feet_2.jpg/500px-Grown_man%27s_feet_2.jpg", // Fuß
+  1328: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Human_back.jpg/500px-Human_back.jpg", // Rücken
+  1309: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Female_neck.jpg/500px-Female_neck.jpg", // Hals
+  1544: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Sequoiadendron_giganteum_at_Kenilworth_Castle.jpg/500px-Sequoiadendron_giganteum_at_Kenilworth_Castle.jpg", // Baum
+  1562: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Blume_mit_Schmetterling_und_Biene_1uf.JPG/500px-Blume_mit_Schmetterling_und_Biene_1uf.JPG", // Blume
+  1543: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Herbstwald_bei_H%C3%BClshof_Gem._Bad_Endbach.jpg/500px-Herbstwald_bei_H%C3%BClshof_Gem._Bad_Endbach.jpg", // Wald
+  1547: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Kodaki_fuji_frm_shojinko.jpg/500px-Kodaki_fuji_frm_shojinko.jpg", // Berg
+  1550: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Ulm2-midsize.jpg/500px-Ulm2-midsize.jpg", // Fluss
+  1551: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Gentau_Pic_du_Midi_Ossau.jpg/500px-Gentau_Pic_du_Midi_Ossau.jpg", // See
+  1404: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Strandbad_-_Kiesstrand_-_2019.jpg/500px-Strandbad_-_Kiesstrand_-_2019.jpg", // Strand
+  1558: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Bemooste_Bachsteine.JPG/500px-Bemooste_Bachsteine.JPG", // Stein
+  1597: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Full_Moon_Luc_Viatour.jpg/500px-Full_Moon_Luc_Viatour.jpg", // Mond
+  1528: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Clouds_time_lapse.webm/500px-Clouds_time_lapse.webm.jpg", // Wolke
+  388: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/LSZH_001.jpg/500px-LSZH_001.jpg", // Flughafen
+  1375: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Hotel_Ritz_Paris.jpg/500px-Hotel_Ritz_Paris.jpg", // Hotel
+  2582: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Post_Ilmenau.JPG/500px-Post_Ilmenau.JPG", // Post
+  1315: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/KlinikumAachen.jpg/500px-KlinikumAachen.jpg", // Krankenhaus
+  1679: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Cour_Napol%C3%A9on_at_night_-_Louvre.jpg/500px-Cour_Napol%C3%A9on_at_night_-_Louvre.jpg", // Museum
+  1676: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Ptuj%2C_city_cinema.jpg/500px-Ptuj%2C_city_cinema.jpg", // Kino
+  1483: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Very_friendly_MPS_officers_in_London.jpg/500px-Very_friendly_MPS_officers_in_London.jpg", // Polizist
 };
 
 window.wordImageFor = function (id) {
