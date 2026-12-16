@@ -385,6 +385,10 @@ ol.tight li{margin-bottom:4px}
       <input type="checkbox" id="autoplayToggle">
     </label>
     <div id="studyArea"></div>
+    <p class="muted" style="font-size:12px;text-align:center;margin:10px 0 0">
+      الصوت: تسجيلات بشرية من <a href="https://commons.wikimedia.org/wiki/Category:German_pronunciation" target="_blank" rel="noopener">Wikimedia Commons</a>، رخصة CC BY-SA — الأسماء والمؤلفين فـ
+      <a href="audio-words-credits.js" target="_blank" rel="noopener">ملف الاعتمادات</a>.
+    </p>
     <div id="studyEmpty" class="panel" style="display:none">
       <h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg> لا كلمات هنا!</h2>
       <p id="studyEmptyText"></p>
@@ -551,6 +555,7 @@ ol.tight li{margin-bottom:4px}
 <script src="vocab-b1-14.js"></script>
 <script src="vocab-b1-15.js"></script>
 <script src="vocab-supplement.js"></script>
+<script src="audio-words-credits.js"></script>
 <script src="vocab-a1-01.js"></script>
 <script src="vocab-a2-01.js"></script>
 <script src="exam-data.js"></script>
@@ -1295,10 +1300,72 @@ function playEmbedded(key, level, fallbackText) {
     if (p && typeof p.catch === 'function') p.catch(function () {});
   } catch (e) { speak(fallbackText); }
 }
+/* ================= نطق الكلمات: تسجيل بشري من Wikimedia Commons =================
+   الأولوية: تسجيل بشري (audio-words-*.js، كيتحمّل عند الطلب) → التسجيل القديم
+   (Google TTS) → نطق المتصفح. ملفات الصوت ماشي فالـ precache. */
+var wordAudioChunkPromises = {};
+var wordAudioIndexPromise = null;
+function ensureWordAudioIndex() {
+  if (window.WORD_AUDIO_INDEX) return Promise.resolve(true);
+  if (!wordAudioIndexPromise) {
+    wordAudioIndexPromise = new Promise(function (resolve) {
+      try {
+        const s = document.createElement('script');
+        s.src = 'audio-words-index.js';
+        s.onload = function () { resolve(true); };
+        s.onerror = function () { resolve(false); };
+        document.head.appendChild(s);
+      } catch (e) { resolve(false); }
+    });
+  }
+  return wordAudioIndexPromise;
+}
+function loadWordAudio(id) {
+  return ensureWordAudioIndex().then(function () {
+    if (window.WORD_AUDIO && window.WORD_AUDIO[id]) return window.WORD_AUDIO[id];
+    const file = window.WORD_AUDIO_INDEX && window.WORD_AUDIO_INDEX[id];
+    if (!file) return null;
+    if (!wordAudioChunkPromises[file]) {
+      wordAudioChunkPromises[file] = new Promise(function (resolve) {
+        try {
+          const s = document.createElement('script');
+          s.src = file;
+          s.onload = function () { resolve(true); };
+          s.onerror = function () { resolve(false); };
+          document.head.appendChild(s);
+        } catch (e) { resolve(false); }
+      });
+    }
+    return wordAudioChunkPromises[file].then(function () {
+      return (window.WORD_AUDIO || {})[id] || null;
+    });
+  }).catch(function () { return null; });
+}
+function playDataUri(uri, fallbackText) {
+  window.__lastAudioSrc = uri.slice(0, 22); // test hook
+  try {
+    if (currentAudio) { try { currentAudio.pause(); } catch (e) {} }
+    const a = new Audio(uri);
+    currentAudio = a;
+    const p = a.play();
+    if (p && p.catch) p.catch(function () { if (fallbackText) speak(fallbackText); });
+  } catch (e) { if (fallbackText) speak(fallbackText); }
+}
 function playAudioKey(key, fallbackText, levelOverride) {
   window.__lastAudio = key; // test hook: last audio key requested (e.g. 'w12', 'e12')
   const id = parseInt(key.slice(1), 10);
   const level = levelOverride || levelForId(id);
+  if (key.charAt(0) === 'w') {
+    if (window.WORD_AUDIO && window.WORD_AUDIO[id]) { playDataUri(window.WORD_AUDIO[id], fallbackText); return; }
+    loadWordAudio(id).then(function (uri) {
+      if (uri) playDataUri(uri, fallbackText);
+      else playLegacyAudio(key, fallbackText, level);
+    });
+    return;
+  }
+  playLegacyAudio(key, fallbackText, level);
+}
+function playLegacyAudio(key, fallbackText, level) {
   /* المستويات اللي ما عندهاش ملف صوت (مثلا الملحق) كيمشيو ديريكت للنطق البديل */
   if (!AUDIO_CHUNK_FILE[level]) { speak(fallbackText); return; }
   if (audioChunkLoaded[level] || window[AUDIO_CHUNK_GLOBAL[level]]) { playEmbedded(key, level, fallbackText); return; }
