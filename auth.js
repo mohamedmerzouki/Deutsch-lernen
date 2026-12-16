@@ -130,11 +130,11 @@ window.FIREBASE_CONFIG = null;
   function ensureFirebase() {
     if (firebaseReady) return Promise.resolve(true);
     if (!window.FIREBASE_CONFIG) {
-      setStatus('تسجيل الدخول مازال ما تفعلّش — غادي يتفعل من بعد ما يكمل إعداد Firebase. الدخول كضيف خدام عادي بلا مشكل.');
+      setStatus('تسجيل الدخول مازال ما تفعلّش — سوف يتفعل من بعد ما يكمل إعداد Firebase. الدخول كضيف موظف عادي بلا مشكل.');
       return Promise.resolve(false);
     }
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-      setStatus('ماكايناش إنترنت دابا — تسجيل الدخول يحتاج الإنترنت. تقدر تكمل كضيف، وتقدمك محفوظ في هاتفك.');
+      setStatus('لا يوجد إنترنت الآن — تسجيل الدخول يحتاج الإنترنت. يمكنك المتابعة كضيف، وتقدمك محفوظ في هاتفك.');
       return Promise.resolve(false);
     }
     return loadSdk().then(function () {
@@ -147,11 +147,11 @@ window.FIREBASE_CONFIG = null;
         return window.firebase.auth().getRedirectResult().catch(function () { /* لا نتيجة: عادي */ })
           .then(function () { return true; });
       } catch (e) {
-        setStatus('تعذّر تشغيل تسجيل الدخول دابا — جرّب من بعد. الدخول كضيف خدام عادي.');
+        setStatus('تعذّر تشغيل تسجيل الدخول الآن — جرّب من بعد. الدخول كضيف موظف عادي.');
         return false;
       }
     }).catch(function () {
-      setStatus('ما قدرناش نحمّلوا خدمة تسجيل الدخول (مشكل في الإنترنت أو الخادم) — جرّب من بعد. الدخول كضيف خدام عادي.');
+      setStatus('ما قدرناش نحمّلوا خدمة تسجيل الدخول (مشكل في الإنترنت أو الخادم) — جرّب من بعد. الدخول كضيف موظف عادي.');
       return false;
     });
   }
@@ -186,11 +186,11 @@ window.FIREBASE_CONFIG = null;
   function signInWithProvider(providerName) {
     /* بدون إعداد Firebase: لا نحاول شيئا، فقط رسالة واضحة */
     if (!window.FIREBASE_CONFIG) {
-      setStatus('تسجيل الدخول مازال ما تفعلّش — غادي يتفعل من بعد ما يكمل إعداد Firebase. الدخول كضيف خدام عادي بلا مشكل.');
+      setStatus('تسجيل الدخول مازال ما تفعلّش — سوف يتفعل من بعد ما يكمل إعداد Firebase. الدخول كضيف موظف عادي بلا مشكل.');
       return Promise.resolve(null);
     }
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-      setStatus('ماكايناش إنترنت دابا — تسجيل الدخول يحتاج الإنترنت. تقدر تكمل كضيف، وتقدمك محفوظ في هاتفك.');
+      setStatus('لا يوجد إنترنت الآن — تسجيل الدخول يحتاج الإنترنت. يمكنك المتابعة كضيف، وتقدمك محفوظ في هاتفك.');
       return Promise.resolve(null);
     }
     return ensureFirebase().then(function (ready) {
@@ -205,7 +205,7 @@ window.FIREBASE_CONFIG = null;
         if (providerName === 'google') { provider.addScope('profile'); provider.addScope('email'); }
         if (providerName === 'facebook') { provider.addScope('email'); provider.addScope('public_profile'); }
       } catch (e) {
-        setStatus('تعذّر تشغيل تسجيل الدخول دابا — جرّب من بعد. الدخول كضيف خدام عادي.');
+        setStatus('تعذّر تشغيل تسجيل الدخول الآن — جرّب من بعد. الدخول كضيف موظف عادي.');
         return null;
       }
       setStatus('جارٍ فتح نافذة تسجيل الدخول...');
@@ -235,7 +235,7 @@ window.FIREBASE_CONFIG = null;
           try {
             return auth.signInWithRedirect(provider).then(function () { return null; });
           } catch (e2) {
-            setStatus('تعذّر فتح تسجيل الدخول — جرّب من بعد. الدخول كضيف خدام عادي.');
+            setStatus('تعذّر فتح تسجيل الدخول — جرّب من بعد. الدخول كضيف موظف عادي.');
             return null;
           }
         }
@@ -244,14 +244,14 @@ window.FIREBASE_CONFIG = null;
           return null;
         }
         if (code === 'auth/network-request-failed') {
-          setStatus('مشكل في الإنترنت — ما قدرناش نكملوا تسجيل الدخول. جرّب من بعد. الدخول كضيف خدام عادي.');
+          setStatus('مشكل في الإنترنت — ما قدرناش نكملوا تسجيل الدخول. جرّب من بعد. الدخول كضيف موظف عادي.');
           return null;
         }
-        setStatus('تعذّر تسجيل الدخول دابا — جرّب من بعد. الدخول كضيف خدام عادي.');
+        setStatus('تعذّر تسجيل الدخول الآن — جرّب من بعد. الدخول كضيف موظف عادي.');
         return null;
       });
     }).catch(function () {
-      setStatus('تعذّر تسجيل الدخول دابا — جرّب من بعد. الدخول كضيف خدام عادي.');
+      setStatus('تعذّر تسجيل الدخول الآن — جرّب من بعد. الدخول كضيف موظف عادي.');
       return null;
     });
   }
@@ -291,13 +291,13 @@ window.FIREBASE_CONFIG = null;
         html += '<button class="btn btn-outline" data-auth-action="signout">تسجيل الخروج</button>';
       } else {
         html += '<p>أنت تدخل كضيف — تقدمك محفوظ في هاتفك فقط.</p>';
-        /* بدون إعداد Firebase، أزرار الدخول ما كتدير والو: كنخفيوهم حتى يتفعّل الإعداد. */
+        /* بدون إعداد Firebase، أزرار الدخول لا تفعل شيئاً: نخفيها حتى يتفعّل الإعداد. */
         if (window.FIREBASE_CONFIG) {
           html += '<button class="btn btn-gold" data-auth-action="google">تسجيل الدخول بـ Google</button>';
           html += '<button class="btn btn-navy" data-auth-action="facebook">تسجيل الدخول بـ Facebook</button>';
           html += '<p class="muted">اختياري — الدخول كضيف يعمل دائما حتى دون إنترنت.</p>';
         } else {
-          html += '<p class="muted">تسجيل الدخول بـ Google/Facebook مازال ما تفعّلش — غادي يتفعل من بعد ما يكمل إعداد Firebase. الدخول كضيف خدام عادي، وتقدمك محفوظ في هاتفك.</p>';
+          html += '<p class="muted">تسجيل الدخول بـ Google/Facebook مازال ما تفعّلش — سوف يتفعل من بعد ما يكمل إعداد Firebase. الدخول كضيف موظف عادي، وتقدمك محفوظ في هاتفك.</p>';
         }
       }
       html += '</div>';

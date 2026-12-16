@@ -1,12 +1,12 @@
 /* Service worker — German flashcards PWA.
-   كيشدّ قشرة التطبيق (HTML/JS/الصور) باش يخدم أوفلاين من بعد أول زيارة.
+   كيشدّ قشرة التطبيق (HTML/JS/الصور) لكي يخدم أوفلاين من بعد أول زيارة.
 
-   الصوت ماشي فالتثبيت: ملفات الصوت base64 (audio-data-a1/a2/b1.js,
+   الصوت ليس فالتثبيت: ملفات الصوت base64 (audio-data-a1/a2/b1.js,
    audio-data-b1exam.js, exam-audio.js, stories-audio.js) مجموعها ~15 ميغا، وكانت
-   كتتحمّل كاملة فوقت تثبيت الـ service worker. دابا كتتحمّل غير ملي كيتطلبها
+   كتتحمّل كاملة فوقت تثبيت الـ service worker. الآن كتتحمّل غير عندما كيتطلبها
    التطبيق (أول تشغيل للصوت)، ومن بعد كتبقى فالكاش — يعني أوفلاين باقي خدام،
    ولكن بلا ما نجرّو 15 ميغا على كل واحد كيدخل. */
-const CACHE_NAME = 'deutsch-karten-v42';
+const CACHE_NAME = 'deutsch-karten-v43';
 const ASSETS = [
   './',
   './index.html',
@@ -62,7 +62,7 @@ const ASSETS = [
 ];
 
 /* التثبيت كيحمّل كل أصل بوحدو: إلا طاح أصل واحد (شبكة، 404) ما كيوقفش التثبيت
-   كامل بحال ما كان كيدير addAll. */
+   كامل بحال ما كان يفعل addAll. */
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {

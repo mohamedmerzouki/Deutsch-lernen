@@ -99,7 +99,7 @@ window.VOCAB_B1_RAW = (window.VOCAB_B1_RAW || []).concat([
   ["Dokument","das","وثيقة","Bitte bringen Sie alle Dokumente mit.","من فضلكم أحضروا كل الوثائق.","الطلب والعقد","B1","die Dokumente"],
   ["Bestätigung","die","تأكيد","Ich warte auf die Bestätigung der Firma.","أنتظر تأكيد الشركة.","التواصل","B1","die Bestätigungen"],
   ["Bedingung","die","شرط","Eine Bedingung ist der Führerschein.","من الشروط رخصة السياقة.","الطلب والعقد","B1","die Bedingungen"],
-  ["Bedarf", "der", "حاجة", "Wir haben Bedarf an neuen Leuten.", "عندنا حاجة إلى أشخاص جدد.", "العمل", "B1", "die Bedarfe"],
+  ["Bedarf", "der", "شيء", "Wir haben Bedarf an neuen Leuten.", "عندنا شيء إلى أشخاص جدد.", "العمل", "B1", "die Bedarfe"],
   ["Bedeutung","die","معنى / أهمية","Die Bedeutung dieses Wortes kenne ich nicht.","لا أعرف معنى هذه الكلمة.","الدراسة والتعليم","B1","die Bedeutungen"],
   ["Bericht","der","تقرير","Der Bericht über den Unfall ist fertig.","تقرير الحادث جاهز.","العمل","B1","die Berichte"],
   ["Beratung","die","استشارة","Die Beratung ist kostenlos.","الاستشارة مجانية.","العمل","B1","die Beratungen"],
