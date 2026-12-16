@@ -83,7 +83,7 @@ window.VOCAB_B1_RAW = (window.VOCAB_B1_RAW || []).concat([
   ["erforderlich","","مطلوب","Für diese Stelle sind Deutschkenntnisse erforderlich.","هذه الوظيفة تتطلب معرفة بالألمانية.","العمل","B1",""],
   ["frei","","متاح / حر","Am Freitag habe ich frei.","يوم الجمعة عندي عطلة.","العمل","B1",""],
   ["Bescheid","der","إشعار / قرار","Ich habe noch keinen Bescheid bekommen.","لم أتلق أي إشعار بعد.","الطلب والعقد","B1","die Bescheide"],
-  ["Beleg","der","وصل / إثبات","Legen Sie den Beleg bitte in den Ordner.","ضعوا الإثبات في الملف من فضلكم.","الطلب والعقد","B1","die Belege"]
+  ["Beleg","der","وصل / إثبات","Legen Sie den Beleg bitte in den Ordner.","ضعوا الإثبات في الملف من فضلكم.","الطلب والعقد","B1","die Belege"],
   ["Fach","das","مادة / تخصص","Mein Fach ist Elektrotechnik.","تخصصي هو الكهرباء التقنية.","التكوين","B1","die Fächer"],
   ["Fachmann","der","مختص","Für die Reparatur brauchen wir einen Fachmann.","للإصلاح نحتاج مختصا.","العمل","B1","die Fachleute"],
   ["Fachfrau","die","مختصة","Die Fachfrau erklärt uns die Maschine.","المختصة تشرح لنا الآلة.","العمل","B1","die Fachfrauen"],

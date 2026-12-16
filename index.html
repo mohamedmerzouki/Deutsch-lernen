@@ -71,6 +71,7 @@ main{max-width:640px;margin:0 auto;padding:14px 12px 110px}
 .de-word .art{color:var(--gold);font-size:26px}
 .de-word small{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:4px}
 .ar-word{font-size:30px;font-weight:800;color:var(--navy)}
+.plural{margin-top:6px;font-size:14px;color:var(--muted)}
 .example{margin-top:14px;font-size:15px;background:#f4f1e8;border-radius:12px;padding:10px 12px;width:100%}
 .example .ex-de{font-weight:700}
 .example .ex-ar{color:var(--muted);font-size:14px}
@@ -333,6 +334,7 @@ ol.tight li{margin-bottom:4px}
       <button class="pill" data-deck="A2">A2</button>
       <button class="pill" data-deck="B1">B1</button>
       <button class="pill" data-deck="B1-EXAM">B1 – كلمات الامتحان</button>
+      <button class="pill" data-deck="B1-ZUSATZ">B1 – إضافي</button>
       <button class="pill" data-deck="all">الكل</button>
       <button class="pill gold" data-deck="fav">⭐ المفضلة</button>
     </div>
@@ -366,6 +368,7 @@ ol.tight li{margin-bottom:4px}
         <button class="pill" data-quiz="A2">A2</button>
         <button class="pill" data-quiz="B1">B1</button>
         <button class="pill" data-quiz="B1-EXAM">B1-EXAM</button>
+        <button class="pill" data-quiz="B1-ZUSATZ">B1-ZUSATZ</button>
       </div>
       <p class="muted" id="quizModeDesc">أسئلة في الاتجاهين: كلمة ألمانية ← معناها بالعربية، ومعنى عربي ← الكلمة الألمانية. كل جواب صحيح = 10 نقاط XP.</p>
       <button class="btn btn-gold" id="btnStartQuiz">▶️ ابدأ الاختبار</button>
@@ -485,6 +488,22 @@ ol.tight li{margin-bottom:4px}
 <script src="placement.js"></script>
 <script src="stories-data.js"></script>
 <script src="exam-words-data.js"></script>
+<script src="vocab-b1-01.js"></script>
+<script src="vocab-b1-02.js"></script>
+<script src="vocab-b1-03.js"></script>
+<script src="vocab-b1-04.js"></script>
+<script src="vocab-b1-05.js"></script>
+<script src="vocab-b1-06.js"></script>
+<script src="vocab-b1-07.js"></script>
+<script src="vocab-b1-08.js"></script>
+<script src="vocab-b1-09.js"></script>
+<script src="vocab-b1-10.js"></script>
+<script src="vocab-b1-11.js"></script>
+<script src="vocab-b1-12.js"></script>
+<script src="vocab-b1-13.js"></script>
+<script src="vocab-b1-14.js"></script>
+<script src="vocab-b1-15.js"></script>
+<script src="vocab-supplement.js"></script>
 <script src="exam-data.js"></script>
 <script src="exam-hoeren-data.js"></script>
 <script src="exam-lesen-full-data.js"></script>
@@ -814,8 +833,15 @@ const RAW = [
    فتصبح ids 300-449 بمستوى "B1-EXAM" (الكلمات الأصلية 0-299 لا تتغير). */
 RAW.push.apply(RAW, window.EXAM_WORDS_RAW || []);
 
+/* كلمات B1 من لائحة Goethe/ÖSD (vocab-b1-01..15 + الملحق): كتلحق من بعد،
+   فـ ids 450+ ولّاو جداد، والمعطيات القديمة (0-449) ما تحركاتش — المفاتيح
+   ديال تقدم المستخدم كتبقى مربوطة بنفس الكلمات. */
+RAW.push.apply(RAW, (window.VOCAB_B1_RAW || []).filter(function (r) {
+  return Array.isArray(r) && r.length >= 7; /* سطر خايب ما يوقّفش التطبيق كامل */
+}));
+
 const WORDS = RAW.map(function (r, i) {
-  return { id: i, de: r[0], art: r[1], ar: r[2], ex: r[3], exAr: r[4], cat: r[5], lvl: r[6] };
+  return { id: i, de: r[0], art: r[1], ar: r[2], ex: r[3], exAr: r[4], cat: r[5], lvl: r[6], plural: r[7] || '' };
 });
 
 /* ================= Storage & SRS ================= */
@@ -1149,20 +1175,22 @@ function playEmbedded(key, level, fallbackText) {
     if (p && typeof p.catch === 'function') p.catch(function () {});
   } catch (e) { speak(fallbackText); }
 }
-function playAudioKey(key, fallbackText) {
+function playAudioKey(key, fallbackText, levelOverride) {
   window.__lastAudio = key; // test hook: last audio key requested (e.g. 'w12', 'e12')
   const id = parseInt(key.slice(1), 10);
-  const level = levelForId(id);
+  const level = levelOverride || levelForId(id);
+  /* المستويات اللي ما عندهاش ملف صوت (مثلا الملحق) كيمشيو ديريكت للنطق البديل */
+  if (!AUDIO_CHUNK_FILE[level]) { speak(fallbackText); return; }
   if (audioChunkLoaded[level] || window[AUDIO_CHUNK_GLOBAL[level]]) { playEmbedded(key, level, fallbackText); return; }
   ensureAudioChunk(level).then(function () { playEmbedded(key, level, fallbackText); });
 }
 function playWordAudio(id) {
   const w = WORDS[id];
-  playAudioKey('w' + id, deFull(w));
+  playAudioKey('w' + id, deFull(w), w && w.lvl);
 }
 function playExampleAudio(id) {
   const w = WORDS[id];
-  playAudioKey('e' + id, w.ex);
+  playAudioKey('e' + id, w.ex, w && w.lvl);
 }
 /* Lazy-load the stories audio chunk (base64 MP3s) only when the stories view
    is opened, so the first page load stays fast. */
@@ -1707,6 +1735,7 @@ function renderCard() {
         '<div class="face back">' +
           '<span class="lvl">' + w.lvl + '</span><span class="cat">' + esc(w.cat) + '</span>' +
           '<div class="ar-word">' + esc(w.ar) + '</div>' +
+          (w.plural && w.plural !== '-' ? '<div class="plural">الجمع: <b dir="ltr">' + esc(w.plural) + '</b></div>' : '') +
           '<div class="example"><div class="ex-de" dir="ltr">' + esc(w.ex) + '</div><div class="ex-ar">' + esc(w.exAr) + '</div>' +
           '<button class="ex-speak" id="speakExBtn">🔊 اسمع الجملة</button></div>' +
           '<button class="speak" id="speakBtn2" title="اسمع النطق">🔊</button>' +
