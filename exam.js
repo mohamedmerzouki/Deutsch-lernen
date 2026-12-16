@@ -425,6 +425,12 @@
     var score = Math.round((correct / total) * 100);
     state.scores[section] = score;
     state.checked[section] = true;
+    /* لوحة المهارات: القراءة والاستماع من هنا */
+    if (window.Skills) {
+      var skillOf = (section === 'lesen' || section === 'lesenFull') ? 'reading'
+        : ((section === 'hoeren' || section === 'hoerenTts') ? 'listening' : null);
+      if (skillOf) window.Skills.log(skillOf, correct, total);
+    }
     state.detail[section] = 'أجبت صحيحاً على ' + correct + ' من ' + total + ' سؤالاً.' +
       (section === 'hoeren' ? ' النصوص المكتوبة ظهرت أعلاه للمراجعة.' : '') +
       (section === 'lesenFull' ? ' شرح كل سؤال كاين تحت الجزء ديالو.' : '') +
@@ -831,6 +837,7 @@
     if (t.total === 0) return;
     var score = Math.round((t.done / t.total) * 100);
     state.scores.schreiben = score;
+    if (window.Skills) window.Skills.log('writing', t.done, t.total);
     awardXP('schreiben');
     showSectionScore(container, 'schreiben', 'الكتابة');
   }
@@ -909,6 +916,7 @@
     if (t.total === 0) return;
     var score = Math.round((t.done / t.total) * 100);
     state.scores.sprechen = score;
+    if (window.Skills) window.Skills.log('speaking', t.done, t.total);
     awardXP('sprechen');
     showSectionScore(container, 'sprechen', 'التحدث');
   }
