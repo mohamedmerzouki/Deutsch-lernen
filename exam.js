@@ -37,7 +37,7 @@ function ltrNum(s) { return '<span dir="ltr" style="display:inline-block;white-s
   var LESE_MIN = 33;   /* 65 دقيقة لـ 30 سؤالاً ← 33 دقيقة لـ 15 سؤالاً */
   var HOER_MIN = 20;   /* حوالي 40 دقيقة لـ 30 سؤالاً ← 20 دقيقة لـ 15 سؤالاً */
   var LESE_FULL_MIN = 65; /* امتحان القراءة الكامل: نفس ورقة ÖSD */
-  var HOER_TTS_MIN = 30;  /* Hören بالصوت التلقائي: 3 أجزاء، 30 دقيقة */
+  var HOER_TTS_MIN = 40;  /* Hören بالصوت التلقائي: 4 أجزاء، 30 سؤالاً، ~40 دقيقة */
 
   /* عناصر التقييم الذاتي لقسم Sprechen (3 لكل جزء) */
   var SPRECH_SELFCHECK = [
@@ -232,7 +232,7 @@ function ltrNum(s) { return '<span dir="ltr" style="display:inline-block;white-s
       return { de: 'Lesen', ar: 'القراءة — امتحان كامل', min: LESE_FULL_MIN, desc: '5 أجزاء • 30 سؤالاً (نفس شكل ورقة ÖSD)' };
     }
     if (key === 'hoerenTts') {
-      return { de: 'Hören', ar: 'الاستماع — امتحان كامل', min: HOER_TTS_MIN, desc: '3 أجزاء • 15 سؤالاً (صوت Google TTS — آلي)' };
+      return { de: 'Hören', ar: 'الاستماع — امتحان كامل', min: HOER_TTS_MIN, desc: '4 أجزاء • 30 سؤالاً (صوت Google TTS — آلي)' };
     }
     if (key === 'hoeren') {
       var h = window.EXAM_HOEREN || {};
@@ -626,7 +626,7 @@ function ltrNum(s) { return '<span dir="ltr" style="display:inline-block;white-s
     container.innerHTML =
       '<div class="panel"><h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/><path d="M8 14h8"/><path d="M8 17h5"/></svg> امتحان B1 التجريبي</h2>' +
       '<p class="muted">صيغة ÖSD Zertifikat B1 — كل قسم من 100 نقطة والنجاح 60 نقطة. افتح قسماً واحداً في كل مرة، وكل قسم مكتمل = 20 نقطة XP.</p>' +
-      '<p class="ex-note"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> «القراءة — امتحان كامل» = 5 أجزاء و30 سؤالاً في 65 دقيقة، بنفس شكل ورقة ÖSD. 🎧 «الاستماع — امتحان كامل» = 3 أجزاء و15 سؤالاً في 30 دقيقة بصوت Google Translate TTS (آلي، ماشي تسجيل رسمي) على نصوص كتبناها. الأقسام اللي مكتوب عليها «تدريب سريع» هي نسخ أقصر بنفس النوعيات. كلشي مكتوب عندنا للتدريب، ماشي ورقة رسمية من ÖSD.</p>' +
+      '<p class="ex-note"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> «القراءة — امتحان كامل» = 5 أجزاء و30 سؤالاً في 65 دقيقة، بنفس شكل ورقة ÖSD. 🎧 «الاستماع — امتحان كامل» = 4 أجزاء و30 سؤالاً في 40 دقيقة بصوت Google Translate TTS (آلي، ماشي تسجيل رسمي) على نصوص كتبناها. الأقسام اللي مكتوب عليها «تدريب سريع» هي نسخ أقصر بنفس النوعيات. كلشي مكتوب عندنا للتدريب، ماشي ورقة رسمية من ÖSD.</p>' +
       '<div class="ex-grid">' + cards + echtCard() + eigenCard() + '</div>' +
       '<div class="btn-row" style="margin-top:14px">' +
       '<button class="btn btn-navy" data-action="results"' + (doneCount === 0 ? ' disabled' : '') + '>📊 عرض النتائج ' + ltrNum('(' + doneCount + ' / ' + keys.length + ')') + '</button>' +
@@ -1021,7 +1021,7 @@ function ltrNum(s) { return '<span dir="ltr" style="display:inline-block;white-s
       noVoiceNote = '… كنشوفو واش كاين صوت ألماني فالمتصفح.';
     }
     var html = '<div class="panel"><h2>🎧 Hören — امتحان كامل</h2>' +
-      '<p class="muted">⏱ ' + minutes + ' دقيقة • 3 أجزاء • 15 سؤالاً • النجاح 60 / 100</p>' +
+      '<p class="muted">⏱ ' + minutes + ' دقيقة • ' + ltrNum(String((d.parts || []).length)) + ' أجزاء • ' + ltrNum(String(total)) + ' سؤالاً • النجاح 60 / 100</p>' +
       '<p class="ex-note">الصوت هنا آلي: تسجيل Google Translate TTS (ماشي تسجيل رسمي ديال ÖSD)، والنطق ديال المتصفح (SpeechSynthesis) كيتستعمل غير كاحتياط إلا ما تحمّلش الملف. باش تسمع أصوات بشرية حقيقية، دخل لقسم «استماع حقيقي — أصوات رسمية».</p>' +
       (noVoiceNote ? '<p class="ex-note" id="exTtsVoiceNote" style="font-weight:700;color:#c0392b">' + safeEsc(noVoiceNote) + '</p>' : '<p class="ex-note" id="exTtsVoiceNote"></p>') +
       '<div class="ex-timer" id="exTimer-hoerenTts">' + fmtTime(timerRemaining('hoerenTts')) + '</div>' +
@@ -1389,7 +1389,7 @@ function ltrNum(s) { return '<span dir="ltr" style="display:inline-block;white-s
     }
     if (action === 'check-hoeren-tts') {
       stopTts();
-      checkSection(container, 'hoerenTts', 15);
+      checkSection(container, 'hoerenTts', (hoerenTtsData().totalItems || 30));
       renderHoerenTts(container);
       return;
     }
