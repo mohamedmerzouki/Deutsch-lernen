@@ -163,6 +163,34 @@ ol.tight li{margin-bottom:4px}
 .today-ic{font-size:20px;flex:0 0 auto}
 .today-t{font-weight:800;font-size:15px;color:var(--navy)}
 .today-s{font-size:12px;color:var(--muted)}
+/* scenarios */
+.sc-pack{display:block;width:100%;text-align:start;background:#fffdf4;border:2px solid #d4a017;border-radius:14px;padding:12px 14px;margin-top:10px;font-family:inherit;cursor:pointer;color:var(--ink)}
+.sc-pack:active{background:#fff7dd}
+.sc-pack-t{display:block;font-weight:800;font-size:17px;color:var(--navy)}
+.sc-pack-d{display:block;font-size:13px;color:var(--muted)}
+.sc-pack-g{display:block;font-size:14px;margin-top:6px}
+.sc-pack-m{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.sc-turn{border-bottom:1px solid #ece7d8;padding:8px 0}
+.sc-turn:last-child{border-bottom:0}
+.sc-who{font-size:12px;font-weight:800;color:var(--gold);margin-bottom:2px}
+.sc-de{font-size:16px;color:var(--navy);text-align:left;line-height:1.6}
+.sc-ar{font-size:14px;color:var(--muted);margin-top:2px}
+.sc-phrase{border-bottom:1px solid #ece7d8;padding:8px 0}
+.sc-phrase:last-child{border-bottom:0}
+.sc-note{font-size:13px;color:#8a5a00;background:#fff7dd;border-radius:8px;padding:6px 8px;margin-top:4px}
+.sc-ex-item{border-top:1px solid #ece7d8;padding-top:12px;margin-top:12px}
+.sc-ex-q{font-weight:700;color:var(--navy);margin:0 0 4px}
+.sc-ex-ar{font-size:14px;color:var(--muted);margin:0 0 8px}
+.sc-gap{display:flex;gap:8px;align-items:center}
+.sc-gap .type-input{flex:1}
+.sc-gap .btn{margin-top:0;width:auto;white-space:nowrap}
+.sc-fb{border-radius:12px;padding:10px 12px;margin-top:10px}
+.sc-fb.ok{background:var(--green-bg);border:1px solid var(--green)}
+.sc-fb.bad{background:var(--red-bg);border:1px solid var(--red)}
+.sc-verdict{font-weight:800;margin:0 0 6px}
+.sc-why{margin:6px 0;font-size:14px}
+.sc-rule{font-size:13px;font-weight:700;color:var(--navy);background:#f4f1e8;border-radius:8px;padding:4px 8px;margin:6px 0}
+.sc-ex{font-size:14px;margin:6px 0 0}
 @media (max-width:380px){.de-word{font-size:28px}.ar-word{font-size:26px}}
 </style>
 </head>
@@ -231,6 +259,12 @@ ol.tight li{margin-bottom:4px}
       <h2>🧭 اختبار تحديد المستوى</h2>
       <p class="muted" id="placementStatus">12 سؤالا تحدد مستواك: A1 أو A2 أو B1 — وبعدها نبدأ من المستوى المناسب لك.</p>
       <button class="btn btn-gold" id="btnPlacement">▶️ ابدأ اختبار تحديد المستوى</button>
+    </div>
+
+    <div class="panel">
+      <h2>🗣️ مواقف من الحياة الحقيقية</h2>
+      <p class="muted">مقابلة عمل، فندق، طبيب، مطار، والجيران — حوار كامل بالترجمة، جمل جاهزة، وتمارين بشرح لكل جواب.</p>
+      <button class="btn btn-gold" id="btnScenarios">🗣️ افتح المواقف (B1)</button>
     </div>
 
     <div class="panel">
@@ -391,6 +425,11 @@ ol.tight li{margin-bottom:4px}
   </section>
 
   <!-- ============ GAMES ============ -->
+  <section id="view-scenarios" class="view">
+    <div id="scenariosArea"></div>
+    <button class="btn btn-outline" id="btnScenariosHome">🏠 رجوع للرئيسية</button>
+  </section>
+
   <section id="view-games" class="view">
     <div id="gamesArea"></div>
     <button class="btn btn-outline" id="btnGamesHome">🏠 رجوع للرئيسية</button>
@@ -424,6 +463,7 @@ ol.tight li{margin-bottom:4px}
 <nav class="bottomnav">
   <button data-view="home" class="active"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span>الرئيسية</span></button>
   <button data-view="study"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="12" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-2"/></svg></span><span>البطاقات</span></button>
+  <button data-view="scenarios"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H8l-5 3 1.5-5A8 8 0 1 1 21 12z"/></svg></span><span>المواقف</span></button>
   <button data-view="quiz"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M14 6l4 4"/></svg></span><span>الاختبار</span></button>
   <button data-view="exam"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></span><span>الامتحان</span></button>
   <button data-view="progress"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-6M10 20V5M16 20v-9M22 20H2"/></svg></span><span>التقدم</span></button>
@@ -442,6 +482,8 @@ ol.tight li{margin-bottom:4px}
 <script src="exam-hoeren-data.js"></script>
 <script src="exam-lesen-full-data.js"></script>
 <script src="exam-hoeren-tts-data.js"></script>
+<script src="scenarios-b1/scenarios-b1-data.js"></script>
+<script src="scenarios.js"></script>
 <script src="exam.js"></script>
 <script src="grammar-data-a1.js"></script>
 <script src="grammar-data-a2.js"></script>
@@ -1153,6 +1195,7 @@ function showView(name, opts) {
     if (typeof window.Exam !== 'undefined' && window.Exam.render) { try { window.Exam.render(el('examArea')); } catch (e) {} }
   }
   if (name === 'grammar' && typeof window.Grammar !== 'undefined' && window.Grammar.render) { try { window.Grammar.render(el('grammarArea')); } catch (e) {} }
+  if (name === 'scenarios' && typeof window.Scenarios !== 'undefined' && window.Scenarios.render) { try { window.Scenarios.render(el('scenariosArea')); } catch (e) {} }
   try { window.scrollTo(0, 0); } catch (e) {}
   /* Android back button: each view change gets a history entry, so back returns
      to the previous screen instead of closing the app. */
@@ -1734,6 +1777,8 @@ el('btnNew').addEventListener('click', function () {
 el('btnStudyNew').addEventListener('click', function () { el('btnNew').click(); });
 el('btnStudyHome').addEventListener('click', function () { showView('home'); });
 el('btnQuizHome').addEventListener('click', function () { showView('quiz'); });
+el('btnScenarios').addEventListener('click', function () { showView('scenarios'); });
+el('btnScenariosHome').addEventListener('click', function () { showView('home'); });
 el('btnPlacement').addEventListener('click', function () { showView('placement'); });
 el('btnGames').addEventListener('click', function () { showView('games'); });
 el('btnStories').addEventListener('click', function () { showView('stories'); });
