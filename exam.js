@@ -284,7 +284,7 @@ function ltrNum(s) { return '<span dir="ltr" style="display:inline-block;white-s
     { t: 'B1-Übungssatz Erwachsene', min: '39:13' },
     { t: 'B1-Modellsatz Jugendliche', min: '36:38' }
   ];
-  var ECHT_GOETHE_PAGE = 'https://www.goethe.de/ins/de/de/prf/prf/gzb1/ueb.html';
+  var ECHT_GOETHE_PAGE = 'https://www.goethe.de/ins/de/de/prf/gzb1/ueb.html';
   var ECHT_OSD_PAGE = 'https://osd.at/downloads/';
 
   function echtCard() {
@@ -324,7 +324,7 @@ function ltrNum(s) { return '<span dir="ltr" style="display:inline-block;white-s
       '<ul style="padding-inline-start:20px;margin:8px 0">' + goethe + '</ul>' +
       '<div class="btn-row"><a class="btn btn-gold" style="text-decoration:none" href="' + ECHT_GOETHE_PAGE + '" target="_blank" rel="noopener">🎧 افتح صفحة Goethe</a></div>' +
       '<h3 style="margin-top:18px">ÖSD — الموديلسات الرسمي</h3>' +
-      '<p class="muted">الصوت الرسمي ديال ÖSD ما عندوش رابط مباشر: كيجي غير داخل ملف ZIP مع الـ PDF (4 تسجيلات، حوالي 29 ميغا). حمّلو من صفحة التحميلات ديالهم.</p>' +
+      '<p class="muted">الصوت الرسمي ديال ÖSD ما عندوش رابط مباشر: كيجي داخل ملف ZIP مع الـ PDF فصفحة التحميلات ديالهم (ZB1: حوالي 27 ميغا، ZDÖ B1: حوالي 46 ميغا). حمّلو من تمّ.</p>' +
       '<div class="btn-row"><a class="btn btn-outline" style="text-decoration:none" href="' + ECHT_OSD_PAGE + '" target="_blank" rel="noopener">📥 تحميلات ÖSD</a></div>' +
       '<p class="ex-note" style="margin-top:14px">علاش ما كاينش صوت ÖSD هنا؟ حيت ما كاينش رابط صوت مباشر، وحقوق النشر ما كتسمحش لينا نرفعو ملفاتهم عندنا. الفرق كبير: هنا كتسمع بشر بلهجات وسرعات مختلفة، وديك هي الحاجة اللي كتحتاجها فـ الامتحان الحقيقي.</p>' +
       '<p class="ex-note">ملاحظة بصراحة: قسم «الاستماع» داخل الامتحان التجريبي كيستعمل صوت Google TTS، ماشي تسجيل رسمي. هاد القسم هو البديل الحقيقي.</p>' +
