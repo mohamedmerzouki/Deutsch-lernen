@@ -26,6 +26,13 @@
   var examAudioLoading = false;
   var timerId = null;
 
+  /* الامتحان مختصر: نصف أسئلة امتحان ÖSD الحقيقي، فالمدة نصف مدة القسم الحقيقي.
+     ÖSD Zertifikat B1: Lesen = 5 أجزاء و30 سؤالاً في 65 دقيقة، Hören = 4 أجزاء
+     و30 سؤالاً في حوالي 40 دقيقة. هنا 15 سؤالاً في كل قسم. */
+  var LESE_MIN = 33;   /* 65 دقيقة لـ 30 سؤالاً ← 33 دقيقة لـ 15 سؤالاً */
+  var HOER_MIN = 20;   /* حوالي 40 دقيقة لـ 30 سؤالاً ← 20 دقيقة لـ 15 سؤالاً */
+  var LESE_FULL_MIN = 65; /* امتحان القراءة الكامل: نفس ورقة ÖSD */
+
   /* عناصر التقييم الذاتي لقسم Sprechen (3 لكل جزء) */
   var SPRECH_SELFCHECK = [
     'تحدثتُ بصوت عالٍ طوال مدة المؤقت (أو قريباً منها).',
@@ -36,11 +43,11 @@
   function freshState() {
     return {
       section: null,
-      answers: { lesen: {}, hoeren: {} },
-      checked: { lesen: false, hoeren: false },
+      answers: { lesen: {}, hoeren: {}, lesenFull: {} },
+      checked: { lesen: false, hoeren: false, lesenFull: false },
       detail: {},        // section -> سطر تفصيلي يُعرض مع النتيجة (مثل عدد الإجابات الصحيحة)
-      scores: { lesen: null, hoeren: null, schreiben: null, sprechen: null },
-      xpGiven: { lesen: false, hoeren: false, schreiben: false, sprechen: false },
+      scores: { lesen: null, hoeren: null, lesenFull: null, schreiben: null, sprechen: null },
+      xpGiven: { lesen: false, hoeren: false, lesenFull: false, schreiben: false, sprechen: false },
       playsUsed: {},      // partId -> عدد مرات التشغيل المستعملة
       trainMode: {},      // partId -> true عند انتهاء مرات التشغيل (استماع حر للتدريب)
       schreibText: {},    // taskId -> نص المتعلم
@@ -112,7 +119,16 @@
       '.ex-tips li{margin:6px 0}' +
       '.ex-res-row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ece7d8;padding:10px 0;font-size:16px}' +
       '.ex-res-row b{color:#0f2a4a}' +
-      '.ex-note{font-size:14px;color:#5b6b7c;text-align:center}';
+      '.ex-note{font-size:14px;color:#5b6b7c;text-align:center}' +
+      '.ex-select{width:100%;border:2px solid #0f2a4a;border-radius:12px;padding:10px 12px;font-size:15px;font-family:inherit;background:#fff;color:#0f2a4a;direction:ltr;text-align:left}' +
+      '.ex-ads{display:flex;flex-direction:column;gap:8px;margin:10px 0}' +
+      '.ex-ad{background:#fff;border:1px solid #e3ddcc;border-radius:10px;padding:8px 10px;font-size:14px;color:#0f2a4a;line-height:1.55}' +
+      '.ex-used{color:#c0392b;font-weight:800}' +
+      '.ex-example{background:#e3f2e9;border:1px solid #1e7d4f;border-radius:10px;padding:10px;margin:10px 0;font-size:14px;color:#0f2a4a;line-height:1.6}' +
+      '.ex-review{margin:12px 0;border-top:2px solid #ece7d8;padding-top:10px}' +
+      '.ex-review h4{margin:8px 0;color:#0f2a4a}' +
+      '.ex-rev{font-size:14px;color:#0f2a4a;margin:6px 0;line-height:1.6}' +
+      '.ex-rev span{color:#5b6b7c}';
     if (document.head) document.head.appendChild(s);
   }
 
@@ -189,16 +205,24 @@
   }
 
   /* ================= القائمة الرئيسية ================= */
+  function lesenFullData() {
+    return (typeof window !== 'undefined' && window.EXAM_LESEN_FULL) || { parts: [], totalItems: 30, durationMin: 65 };
+  }
   function sectionMeta(key) {
     var d = window.EXAM_DATA || {};
+    if (key === 'lesenFull') {
+      return { de: 'Lesen', ar: 'القراءة — امتحان كامل', min: LESE_FULL_MIN, desc: '5 أجزاء • 30 سؤالاً (نفس شكل ورقة ÖSD)' };
+    }
     if (key === 'hoeren') {
       var h = window.EXAM_HOEREN || {};
-      return { de: 'Hören', ar: 'الاستماع', min: h.timeMin || 40, desc: '3 أجزاء • 15 سؤالاً' };
+      return { de: 'Hören', ar: 'الاستماع', min: HOER_MIN, desc: '3 أجزاء • 15 سؤالاً (مختصر: الحقيقي 30 سؤالاً)' };
     }
     var s = d[key] || {};
     var count = key === 'lesen' ? 15 : (key === 'schreiben' ? 3 : 3);
     var unit = key === 'lesen' ? 'سؤالاً' : (key === 'schreiben' ? 'مهام كتابة' : 'أجزاء تحدث');
-    return { de: s.title || key, ar: s.titleAr || key, min: s.durationMin || 0, desc: count + ' ' + unit };
+    var min = key === 'lesen' ? LESE_MIN : (s.durationMin || 0);
+    var desc = count + ' ' + unit + (key === 'lesen' ? ' (تدريب سريع: الحقيقي 30 سؤالاً)' : '');
+    return { de: s.title || key, ar: s.titleAr || key, min: min, desc: desc };
   }
   function sectionStatus(key) {
     var sc = state.scores[key];
@@ -210,7 +234,9 @@
     stopTimer();
     stopAudio();
     state.section = null;
-    var keys = ['lesen', 'hoeren', 'schreiben', 'sprechen'];
+    var keys = ['lesenFull', 'lesen', 'hoeren', 'schreiben', 'sprechen'].filter(function (k) {
+      return k !== 'lesenFull' || !!window.EXAM_LESEN_FULL;
+    });
     var cards = keys.map(function (k) {
       var m = sectionMeta(k);
       return '<div class="ex-card">' +
@@ -224,10 +250,11 @@
     var doneCount = keys.filter(function (k) { return state.scores[k] !== null && state.scores[k] !== undefined; }).length;
     container.innerHTML =
       '<div class="panel"><h2>📝 امتحان B1 التجريبي</h2>' +
-      '<p class="muted">صيغة ÖSD Zertifikat B1 — 4 أقسام، كل قسم من 100 نقطة والنجاح 60 نقطة. افتح قسماً واحداً في كل مرة، وكل قسم مكتمل = 20 نقطة XP.</p>' +
+      '<p class="muted">صيغة ÖSD Zertifikat B1 — كل قسم من 100 نقطة والنجاح 60 نقطة. افتح قسماً واحداً في كل مرة، وكل قسم مكتمل = 20 نقطة XP.</p>' +
+      '<p class="ex-note">📖 «القراءة — امتحان كامل» = 5 أجزاء و30 سؤالاً في 65 دقيقة، بنفس شكل ورقة ÖSD (مكتوبة عندنا للتدريب، ماشي ورقة رسمية). 📖 «القراءة — تدريب سريع» = 3 نصوص و15 سؤالاً في 33 دقيقة. 🎧 Hören هنا مختصر: 15 سؤالاً بدل 30.</p>' +
       '<div class="ex-grid">' + cards + '</div>' +
       '<div class="btn-row" style="margin-top:14px">' +
-      '<button class="btn btn-navy" data-action="results"' + (doneCount === 0 ? ' disabled' : '') + '>📊 عرض النتائج (' + doneCount + ' / 4)</button>' +
+      '<button class="btn btn-navy" data-action="results"' + (doneCount === 0 ? ' disabled' : '') + '>📊 عرض النتائج (' + doneCount + ' / ' + keys.length + ')</button>' +
       '<button class="btn btn-outline" data-action="reset">🔄 إعادة الامتحان من جديد</button>' +
       '</div>' +
       '<p class="ex-note">القراءة والاستماع بتصحيح تلقائي. الكتابة والتحدث بتقييم ذاتي مع نماذج إجابة.</p>' +
@@ -274,7 +301,8 @@
     state.section = key;
     stopTimer();
     stopAudio();
-    if (key === 'lesen') renderLesen(container);
+    if (key === 'lesenFull') renderLesenFull(container);
+    else if (key === 'lesen') renderLesen(container);
     else if (key === 'hoeren') renderHoeren(container);
     else if (key === 'schreiben') renderSchreiben(container);
     else if (key === 'sprechen') renderSprechen(container);
@@ -312,7 +340,13 @@
   function renderLesen(container) {
     var d = (window.EXAM_DATA && window.EXAM_DATA.lesen) || { parts: [] };
     var html = '<div class="panel"><h2>📖 Lesen — القراءة</h2>' +
-      '<p class="muted">⏱️ 65 دقيقة • 15 سؤالاً • النجاح 60 / 100 — ' + safeEsc(d.instructionsAr || '') + '</p>';
+      '<p class="muted">⏱️ ' + LESE_MIN + ' دقيقة • 15 سؤالاً • النجاح 60 / 100 — ' + safeEsc(d.instructionsAr || '') + '</p>' +
+      '<p class="ex-note">نسخة مختصرة: 15 سؤالاً بدل 30، والمدة ' + LESE_MIN + ' دقيقة بدل 65.</p>' +
+      '<div class="ex-timer" id="exTimer-lesen">' + fmtTime(timerRemaining('lesen')) + '</div>' +
+      '<div class="btn-row">' +
+      '<button class="btn btn-gold" data-action="timer-start" data-part="lesen" data-min="' + LESE_MIN + '">▶️ ابدأ المؤقت (' + LESE_MIN + ' دقيقة)</button>' +
+      '<button class="btn btn-outline" data-action="timer-reset" data-part="lesen">🔄 صفّر المؤقت</button>' +
+      '</div>';
     d.parts.forEach(function (part, pi) {
       html += '<h3 style="color:#0f2a4a;margin-top:18px">' + safeEsc(part.titleAr || part.title) + '</h3>' +
         '<div class="ex-text">' + nl2br(part.text) + '</div>';
@@ -336,22 +370,39 @@
     }
     return q.answer === chosen;
   }
+  function sectionQuestionList(section) {
+    var out = [];
+    if (section === 'lesenFull') {
+      (lesenFullData().parts || []).forEach(function (p) {
+        (p.questions || []).forEach(function (q) { out.push({ q: q, id: p.id + '-' + q.n, part: p }); });
+      });
+    } else if (section === 'lesen') {
+      ((window.EXAM_DATA && window.EXAM_DATA.lesen && window.EXAM_DATA.lesen.parts) || []).forEach(function (p) {
+        p.questions.forEach(function (q, i) { out.push({ q: q, id: p.id + '-' + i }); });
+      });
+    } else {
+      ((window.EXAM_HOEREN && window.EXAM_HOEREN.parts) || []).forEach(function (p) {
+        p.questions.forEach(function (q, i) { out.push({ q: q, id: p.id + '-' + i }); });
+      });
+    }
+    return out;
+  }
   function checkSection(container, section, total) {
     var correct = 0;
     var answered = 0;
-    var qs = section === 'lesen'
-      ? (window.EXAM_DATA.lesen.parts.reduce(function (a, p) { return a.concat(p.questions.map(function (q, i) { return { q: q, id: p.id + '-' + i }; })); }, []))
-      : (window.EXAM_HOEREN.parts.reduce(function (a, p) { return a.concat(p.questions.map(function (q, i) { return { q: q, id: p.id + '-' + i }; })); }, []));
+    var qs = sectionQuestionList(section);
     qs.forEach(function (item) {
       var c = state.answers[section][item.id];
-      if (c !== null && c !== undefined) answered++;
-      if (isCorrect(item.q, c)) correct++;
+      if (c !== null && c !== undefined && c !== '') answered++;
+      var ok = (section === 'lesenFull') ? fullCorrect(item.q, c) : isCorrect(item.q, c);
+      if (ok) correct++;
     });
     var score = Math.round((correct / total) * 100);
     state.scores[section] = score;
     state.checked[section] = true;
     state.detail[section] = 'أجبت صحيحاً على ' + correct + ' من ' + total + ' سؤالاً.' +
-      (section === 'hoeren' ? ' النصوص المكتوبة ظهرت أعلاه للمراجعة.' : '');
+      (section === 'hoeren' ? ' النصوص المكتوبة ظهرت أعلاه للمراجعة.' : '') +
+      (section === 'lesenFull' ? ' شرح كل سؤال كاين تحت الجزء ديالو.' : '');
     awardXP(section);
     return { correct: correct, total: total, answered: answered, score: score };
   }
@@ -366,11 +417,138 @@
       '<p class="ex-advice">' + safeEsc(adv) + '</p>';
   }
 
+  /* ================= Lesen كامل (شكل ورقة ÖSD) ================= */
+  function fullCorrect(q, chosen) {
+    if (chosen === null || chosen === undefined || chosen === '') return false;
+    if (q.answer === true || q.answer === false) return q.answer === (chosen === 0);
+    return q.answer === chosen;
+  }
+  function fullAnswerText(q, part) {
+    if (q.answer === true) return 'Richtig';
+    if (q.answer === false) return 'Falsch';
+    if (part && part.type === 'select') return q.answer === '0' ? '0 (keine Anzeige passt)' : String(q.answer).toUpperCase();
+    return (q.opts && q.opts[q.answer] !== undefined) ? q.opts[q.answer] : String(q.answer);
+  }
+  function fullAdOptions(part) {
+    var opts = (part.ads || []).map(function (a) { return { key: a.key, label: a.key + ') ' + a.text }; });
+    opts.push({ key: '0', label: '0) keine Anzeige passt' });
+    return opts;
+  }
+  function fullQuestionHtml(part, q, section) {
+    var checked = state.checked[section];
+    var qid = part.id + '-' + q.n;
+    var chosen = state.answers[section][qid];
+    var html = '';
+    if (q.text) html += '<div class="ex-text">' + nl2br(q.text) + '</div>';
+    html += '<p class="ex-q">' + q.n + '. <span dir="ltr">' + safeEsc(q.q) + '</span></p>';
+    if (q.qAr) html += '<p class="ex-qar">' + safeEsc(q.qAr) + '</p>';
+    if (part.type === 'select') {
+      var optsS = fullAdOptions(part);
+      html += '<select class="ex-select" data-select-qid="' + qid + '" data-section="' + section + '"' + (checked ? ' disabled' : '') + '>';
+      html += '<option value="">— اختر إعلانة —</option>';
+      optsS.forEach(function (o) {
+        var sel = (chosen === o.key) ? ' selected' : '';
+        html += '<option value="' + safeEsc(o.key) + '"' + sel + '>' + safeEsc(o.label) + '</option>';
+      });
+      return html + '</select>';
+    }
+    var opts = part.type === 'tf' ? ['Richtig', 'Falsch'] : (q.opts || []);
+    html += '<div class="ex-opts">';
+    for (var i = 0; i < opts.length; i++) {
+      var cls = 'ex-opt';
+      if (chosen === i) cls += ' sel';
+      if (checked) {
+        if (fullCorrect(q, i)) cls += ' ok';
+        else if (chosen === i) cls += ' bad';
+      }
+      html += '<button class="' + cls + '" dir="ltr"' + (checked ? ' disabled' : '') +
+        ' data-action="answer" data-qid="' + qid + '" data-opt="' + i + '" data-section="' + section + '">' +
+        safeEsc(opts[i]) + '</button>';
+    }
+    return html + '</div>';
+  }
+  function fullReviewHtml(part) {
+    var rows = (part.questions || []).map(function (q) {
+      return '<div class="ex-rev"><b>' + q.n + '.</b> <span dir="ltr">' + safeEsc(fullAnswerText(q, part)) + '</span>' +
+        (q.why ? '<br><span>' + safeEsc(q.why) + '</span>' : '') + '</div>';
+    }).join('');
+    return '<div class="ex-review"><h4>✅ التصحيح: الجواب الصحيح وشرحه</h4>' + rows + '</div>';
+  }
+  function renderLesenFull(container) {
+    var d = lesenFullData();
+    var total = d.totalItems || 30;
+    var minutes = d.durationMin || LESE_FULL_MIN;
+    var answered = Object.keys(state.answers.lesenFull || {}).length;
+    var html = '<div class="panel"><h2>📖 Lesen — امتحان كامل</h2>' +
+      '<p class="muted">⏱️ ' + minutes + ' دقيقة • 5 أجزاء • 30 سؤالاً • النجاح 60 / 100 (18 سؤالاً صحيحاً)</p>' +
+      '<p class="ex-note">هادي نسخة تدريبية مكتوبة عندنا على نفس شكل ورقة ÖSD Zertifikat B1 (5 أجزاء و30 سؤالاً في 65 دقيقة) — ماشي ورقة رسمية من ÖSD.</p>' +
+      '<div class="ex-timer" id="exTimer-lesenFull">' + fmtTime(timerRemaining('lesenFull')) + '</div>' +
+      '<div class="btn-row">' +
+      '<button class="btn btn-gold" data-action="timer-start" data-part="lesenFull" data-min="' + minutes + '">▶️ ابدأ المؤقت (' + minutes + ' دقيقة)</button>' +
+      '<button class="btn btn-outline" data-action="timer-reset" data-part="lesenFull">🔄 صفّر المؤقت</button>' +
+      '</div>' +
+      '<p class="ex-wc" id="exFullCount">أجبت على ' + answered + ' من ' + total + ' سؤالاً</p>';
+    (d.parts || []).forEach(function (part) {
+      html += '<h3 style="color:#0f2a4a;margin-top:22px">' + safeEsc(part.title) + '</h3>' +
+        (part.titleAr ? '<p class="ex-note" style="text-align:right">' + safeEsc(part.titleAr) + '</p>' : '') +
+        '<p class="muted"><span dir="ltr">' + safeEsc(part.instructions || '') + '</span><br>' + safeEsc(part.instructionsAr || '') + '</p>';
+      if (part.intro) html += '<div class="ex-text">' + nl2br(part.intro) + '</div>';
+      if (part.text) html += '<div class="ex-text">' + nl2br(part.text) + '</div>';
+      if (part.ads) {
+        html += '<div class="ex-ads">' + part.ads.map(function (a) {
+          var used = part.exampleAdKey === a.key;
+          return '<div class="ex-ad" dir="ltr"><b>' + safeEsc(a.key) + ')</b> ' + safeEsc(a.text) +
+            (used ? ' <span class="ex-used" dir="rtl">(مثال — مستعملة)</span>' : '') + '</div>';
+        }).join('') + '</div>';
+      }
+      if (part.example) {
+        html += '<div class="ex-example"><b>مثال محلول:</b> <span dir="ltr">' + safeEsc(part.example.q) + '</span> — <b>' +
+          safeEsc(String(part.example.answer).toUpperCase()) + '</b><br>' + safeEsc(part.example.qAr || '') + '</div>';
+      }
+      (part.questions || []).forEach(function (q) {
+        html += fullQuestionHtml(part, q, 'lesenFull');
+      });
+      if (state.checked.lesenFull) html += fullReviewHtml(part);
+    });
+    html += '<div id="exResult"></div>' +
+      (state.checked.lesenFull ? '' : '<button class="btn btn-gold" data-action="check-lesen-full" style="margin-top:14px">✅ صحّح إجاباتي</button>') +
+      backButton() + '</div>';
+    container.innerHTML = html;
+    if (state.checked.lesenFull) showSectionScore(container, 'lesenFull', 'القراءة (امتحان كامل)');
+    bindCommon(container);
+    /* عدّاد الإجابات: كيتحدث بعد كل جواب (زر أو قائمة) */
+    var updateCount = function () {
+      var wc = container.querySelector('#exFullCount');
+      if (wc) wc.textContent = 'أجبت على ' + Object.keys(state.answers.lesenFull || {}).length + ' من ' + total + ' سؤالاً';
+    };
+    var prevClick = container.onclick;
+    container.onclick = function (ev) { if (prevClick) prevClick(ev); updateCount(); };
+    /* أسئلة الإعلانات كتختار من قائمة، ماشي بزر */
+    container.onchange = function (ev) {
+      var t = ev.target || ev.srcElement;
+      if (!t || !t.getAttribute) return;
+      var qid = t.getAttribute('data-select-qid');
+      if (!qid) return;
+      var section = t.getAttribute('data-section');
+      if (state.checked[section]) return;
+      var v = t.value;
+      if (v === '') delete state.answers[section][qid];
+      else state.answers[section][qid] = v;
+      updateCount();
+    };
+  }
+
   /* ================= Hören ================= */
   function renderHoeren(container) {
     var h = window.EXAM_HOEREN || { parts: [] };
     var html = '<div class="panel"><h2>🎧 Hören — الاستماع</h2>' +
-      '<p class="muted">⏱️ ' + (h.timeMin || 40) + ' دقيقة • 15 سؤالاً • النجاح 60 / 100 — استمع إلى كل جزء ثم أجب عن أسئلته. بعد التصحيح يُعرض النص المكتوب للمراجعة.</p>';
+      '<p class="muted">⏱️ ' + HOER_MIN + ' دقيقة • 15 سؤالاً • النجاح 60 / 100 — استمع إلى كل جزء ثم أجب عن أسئلته. بعد التصحيح يُعرض النص المكتوب للمراجعة.</p>' +
+      '<p class="ex-note">نسخة مختصرة: 15 سؤالاً بدل 30، والمدة ' + HOER_MIN + ' دقيقة بدل حوالي 40.</p>' +
+      '<div class="ex-timer" id="exTimer-hoeren">' + fmtTime(timerRemaining('hoeren')) + '</div>' +
+      '<div class="btn-row">' +
+      '<button class="btn btn-gold" data-action="timer-start" data-part="hoeren" data-min="' + HOER_MIN + '">▶️ ابدأ المؤقت (' + HOER_MIN + ' دقيقة)</button>' +
+      '<button class="btn btn-outline" data-action="timer-reset" data-part="hoeren">🔄 صفّر المؤقت</button>' +
+      '</div>';
     h.parts.forEach(function (part, pi) {
       var used = state.playsUsed[part.id] || 0;
       var limit = part.plays || 0;
@@ -556,6 +734,18 @@
     awardXP('sprechen');
     showSectionScore(container, 'sprechen', 'التحدث');
   }
+  /* ثواني المؤقت الافتراضية: Lesen/Hören بالمدة المختصرة، وأجزاء Sprechen من بياناتها. */
+  function timerSecondsFor(partId) {
+    if (partId === 'lesenFull') return LESE_FULL_MIN * 60;
+    if (partId === 'lesen') return LESE_MIN * 60;
+    if (partId === 'hoeren') return HOER_MIN * 60;
+    var parts = (window.EXAM_DATA && window.EXAM_DATA.sprechen && window.EXAM_DATA.sprechen.parts) || [];
+    var p = parts.filter(function (x) { return x.id === partId; })[0];
+    return p ? p.durationMin * 60 : 0;
+  }
+  function timerRemaining(partId) {
+    return state.timer.partId === partId ? state.timer.remaining : timerSecondsFor(partId);
+  }
   function startTimer(container, partId, min) {
     stopTimer();
     state.timer = { partId: partId, remaining: min * 60, total: min * 60, running: true };
@@ -575,7 +765,7 @@
   /* ================= النتائج ================= */
   function adviceFor(section, score) {
     var good = score >= PASS;
-    if (section === 'lesen') return good
+    if (section === 'lesenFull' || section === 'lesen') return good
       ? 'ممتاز! قراءتك قوية — واصل التدريب على النصوص الطويلة وحافظ على مستواك.'
       : 'راجع مفردات B1-EXAM واقرأ النص ببطء قبل الإجابة، ثم أعد قسم القراءة من جديد.';
     if (section === 'hoeren') return good
@@ -591,8 +781,8 @@
   function renderResults(container) {
     stopTimer();
     stopAudio();
-    var keys = ['lesen', 'hoeren', 'schreiben', 'sprechen'];
-    var names = { lesen: 'القراءة (Lesen)', hoeren: 'الاستماع (Hören)', schreiben: 'الكتابة (Schreiben)', sprechen: 'التحدث (Sprechen)' };
+    var keys = ['lesenFull', 'lesen', 'hoeren', 'schreiben', 'sprechen'];
+    var names = { lesenFull: 'القراءة — امتحان كامل (Lesen)', lesen: 'القراءة — تدريب سريع (Lesen)', hoeren: 'الاستماع (Hören)', schreiben: 'الكتابة (Schreiben)', sprechen: 'التحدث (Sprechen)' };
     var done = 0, sum = 0, allPass = true;
     var rows = keys.map(function (k) {
       var sc = state.scores[k];
@@ -607,11 +797,11 @@
         '<span style="font-weight:800;color:' + (sc >= PASS ? '#1e7d4f' : '#c0392b') + '">' + sc + ' / 100 ' + (sc >= PASS ? '✅' : '❌') + '</span></div>';
     }).join('');
     var avg = done ? Math.round(sum / done) : 0;
-    var verdict = done === 4
+    var verdict = done === keys.length
       ? (allPass
-        ? '🎉 مبروك! نجحت في الامتحان التجريبي كاملاً — أنت جاهز تقريباً لامتحان B1 الحقيقي. واصل المراجعة قبل فبراير.'
-        : 'أكملت الأقسام الأربعة لكن بعضها تحت 60 — راجع النصائح أعلاه وأعد الأقسام الضعيفة.')
-      : 'أكملت ' + done + ' من 4 أقسام — أكمل باقي الأقسام لترى نتيجتك الكاملة.';
+        ? '🎉 مبروك! نجحت في كل أقسام الامتحان التجريبي — أنت جاهز تقريباً لامتحان B1 الحقيقي. واصل المراجعة قبل فبراير.'
+        : 'أكملت كل الأقسام لكن بعضها تحت 60 — راجع النصائح أعلاه وأعد الأقسام الضعيفة.')
+      : 'أكملت ' + done + ' من ' + keys.length + ' أقسام — أكمل باقي الأقسام لترى نتيجتك الكاملة.';
     container.innerHTML =
       '<div class="panel"><h2>📊 نتائج الامتحان التجريبي B1</h2>' +
       rows +
@@ -636,6 +826,11 @@
       for (var i = 0; i < btns.length; i++) {
         btns[i].classList.toggle('sel', btns[i] === t);
       }
+      return;
+    }
+    if (action === 'check-lesen-full') {
+      checkSection(container, 'lesenFull', 30);
+      renderLesenFull(container);
       return;
     }
     if (action === 'check-lesen') {
@@ -685,9 +880,8 @@
     if (action === 'timer-reset') {
       stopTimer();
       var pId = t.getAttribute('data-part');
-      var part3 = (window.EXAM_DATA.sprechen.parts.filter(function (p) { return p.id === pId; }))[0];
       var d = container.querySelector('#exTimer-' + pId);
-      if (d && part3) d.textContent = fmtTime(part3.durationMin * 60);
+      if (d) d.textContent = fmtTime(timerSecondsFor(pId));
       state.timer = { partId: null, remaining: 0, total: 0, running: false };
       return;
     }
