@@ -42,6 +42,8 @@
     return false;
   }
   function recordAnswer(packId, exId, ok) {
+    /* المحرّك الموحّد: التمرين عندو قوة وتاريخ استحقاق بحال الكلمات */
+    if (window.Srs) window.Srs.record('ex:' + packId + ':' + exId, ok);
     var r = results();
     if (!r[packId]) r[packId] = { answered: {}, correct: 0 };
     if (r[packId].answered[exId] === undefined) {
