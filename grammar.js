@@ -16,6 +16,8 @@
    حتى تبقى بعد إغلاق التطبيق وإعادة فتحه. */
 (function () {
   'use strict';
+/* ltrNum — يحمي الأرقام والنسب داخل جملة عربية من قلب الاتجاه */
+function ltrNum(s) { return '<span dir="ltr" style="display:inline-block">' + s + '</span>'; }
 
   var STYLE_ID = 'grammar-style';
   var XP_PER_TOPIC = 10;
@@ -254,7 +256,7 @@
     var res = container.querySelector('#grResult');
     if (res) {
       var allOk = correct === total;
-      res.innerHTML = '<div class="gr-score">نتيجتك: <span class="' + (allOk ? 'pass' : 'fail') + '">' + correct + ' / ' + total + '</span></div>' +
+      res.innerHTML = '<div class="gr-score">نتيجتك: <span class="' + (allOk ? 'pass' : 'fail') + '">' + ltrNum(correct + ' / ' + total) + '</span></div>' +
         '<p class="gr-note">' +
         (allOk ? '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg> ممتاز! أجبت عن كل الأسئلة صحيحاً.' : 'راجع الشرح والأمثلة أعلاه، ثم أعد التدريب من جديد.') +
         (gotXP ? ' <b>+10 XP <svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></b>' : ' (نقاط XP لهذا الموضوع أُخذت من قبل)') +

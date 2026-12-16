@@ -6,6 +6,8 @@
    -------------------------------------------------------------------------- */
 (function () {
   'use strict';
+/* ltrNum — يحمي الأرقام والنسب داخل جملة عربية من قلب الاتجاه */
+function ltrNum(s) { return '<span dir="ltr" style="display:inline-block">' + s + '</span>'; }
 
   var TITLES = { grammar: 'القواعد', vocabulary: 'المفردات', listening: 'الاستماع', speaking: 'التحدث', reading: 'القراءة', writing: 'الكتابة' };
   var HINTS = {
@@ -55,7 +57,7 @@
 
     var stand = s.standing ? s.standing.ar : '—';
     var standCls = s.standing ? s.standing.key : '';
-    var accTxt = s.recentAcc === null ? '—' : pct(s.recentAcc) + '%';
+    var accTxt = s.recentAcc === null ? '—' : ltrNum(pct(s.recentAcc) + '%');
 
     var dirHtml;
     if (s.thin) {
@@ -74,7 +76,7 @@
       '<div class="dash-row"><span class="dash-acc">' + accTxt + '</span><span class="dash-stand ' + standCls + '">' + esc(stand) + '</span></div>' +
       bar(s.recentAcc) +
       dirHtml +
-      '<p class="dash-meta">آخر ' + resultsWord(s.attempts) + ' • ' + s.correct + '/' + s.answered + ' جواب صحيح من البداية</p>' +
+      '<p class="dash-meta">آخر ' + resultsWord(s.attempts) + ' • ' + ltrNum(s.correct + '/' + s.answered) + ' جواب صحيح من البداية</p>' +
       '</div>';
   }
 
