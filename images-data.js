@@ -13,7 +13,7 @@
  * failed load, e.g. when offline) as a graceful fallback: show the card
  * without an image. Do not block the card on the image loading.
  *
- * Coverage: 191 of 2584 words (125 originally + 66 added 2026-12-16).
+ * Coverage: 222 of 2584 words (125 originally + 97 added 2026-12-16).
  *
  * Audit 2026-12-10: all 125 pictures were visually checked against the
  * word meaning AND a modernity rule (modern colour photos only — no
@@ -222,7 +222,39 @@ window.WORD_IMAGES = {
   1315: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/KlinikumAachen.jpg/500px-KlinikumAachen.jpg", // Krankenhaus
   1679: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Cour_Napol%C3%A9on_at_night_-_Louvre.jpg/500px-Cour_Napol%C3%A9on_at_night_-_Louvre.jpg", // Museum
   1676: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Ptuj%2C_city_cinema.jpg/500px-Ptuj%2C_city_cinema.jpg", // Kino
-  1483: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Very_friendly_MPS_officers_in_London.jpg/500px-Very_friendly_MPS_officers_in_London.jpg", // Polizist
+  1483: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Very_friendly_MPS_officers_in_London.jpg/500px-Very_friendly_MPS_officers_in_London.jpg", // Polizist,
+  /* ---- إضافات 2026-12-16 (A1/A2): صور متحقق منها بالعين ---- */
+  2492: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Garlic_bulbs_and_cloves.jpg/500px-Garlic_bulbs_and_cloves.jpg", // Knoblauch
+  2493: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Cucumis_sativus20090812_496.jpg/500px-Cucumis_sativus20090812_496.jpg", // Gurke
+  2494: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Tomatoes-on-the-bush.jpg/500px-Tomatoes-on-the-bush.jpg", // Tomate
+  2496: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/NCI_butter.jpg/500px-NCI_butter.jpg", // Butter
+  2498: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Joghurt.jpg/500px-Joghurt.jpg", // Joghurt
+  2499: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Vegetable_beef_barley_soup.jpg/500px-Vegetable_beef_barley_soup.jpg", // Suppe
+  2500: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Lemon.jpg/500px-Lemon.jpg", // Zitrone
+  2503: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Schuhbuerste_%28fcm%29.jpg/500px-Schuhbuerste_%28fcm%29.jpg", // Bürste
+  2504: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Pfeffer-Gew%C3%BCrz.jpg/500px-Pfeffer-Gew%C3%BCrz.jpg", // Pfeffer
+  2508: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Tellerset_Anmut_Platinum%2C_V%26B_%282%29.jpg/500px-Tellerset_Anmut_Platinum%2C_V%26B_%282%29.jpg", // Teller
+  2509: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Kaffeetasse_halbhoch_Golddekor_05%2C_KPM.jpg/500px-Kaffeetasse_halbhoch_Golddekor_05%2C_KPM.jpg", // Tasse
+  2512: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Pfanne_%28Antihaftbeschichtung%29.jpg/500px-Pfanne_%28Antihaftbeschichtung%29.jpg", // Pfanne
+  2513: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Open_refrigerator_with_food_at_night.jpg/500px-Open_refrigerator_with_food_at_night.jpg", // Kühlschrank
+  2520: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Mirror-vase.jpg/500px-Mirror-vase.jpg", // Spiegel
+  2521: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Zusammengelegte_Handt%C3%BCcher.jpg/500px-Zusammengelegte_Handt%C3%BCcher.jpg", // Handtuch
+  2522: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Bars_of_pure_Marseille_and_Aleppo_soap%2C_2024.jpg/500px-Bars_of_pure_Marseille_and_Aleppo_soap%2C_2024.jpg", // Seife
+  2523: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/IMG_Z%C3%A4hneputzen.jpg/500px-IMG_Z%C3%A4hneputzen.jpg", // Zahnbürste
+  2525: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/WalletMpegMan.jpg/500px-WalletMpegMan.jpg", // Geldbeutel
+  2526: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Regenschirme.JPG/500px-Regenschirme.JPG", // Regenschirm
+  2527: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Half_rim_glasses.JPG/500px-Half_rim_glasses.JPG", // Brille
+  2530: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Handschuhe_%28fcm%29.jpg/500px-Handschuhe_%28fcm%29.jpg", // Handschuhe
+  2531: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Suit_1865-70.jpg/500px-Suit_1865-70.jpg", // Anzug
+  2533: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Timbuk2_custom-made_messenger_bag_%E2%80%9EDeeDog%E2%80%9C.JPG/500px-Timbuk2_custom-made_messenger_bag_%E2%80%9EDeeDog%E2%80%9C.JPG", // Tasche
+  2539: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Tabletten.JPG/500px-Tabletten.JPG", // Tablette
+  2542: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/KlinikumAachen.jpg/500px-KlinikumAachen.jpg", // Krankenhaus
+  2553: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Stuhlschienenoberbau.jpg/500px-Stuhlschienenoberbau.jpg", // Gleis
+  2556: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/WJT2005_Luggage.jpg/500px-WJT2005_Luggage.jpg", // Gepäck
+  2557: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Reisegep%C3%A4ck.JPG/500px-Reisegep%C3%A4ck.JPG", // Koffer
+  2565: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/A_modest_neighborhood_restaurant_%28Sharon_Hahn_Darlin%29.jpg/500px-A_modest_neighborhood_restaurant_%28Sharon_Hahn_Darlin%29.jpg", // Speisekarte
+  2579: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Mantelb%C3%B6gen.JPG/500px-Mantelb%C3%B6gen.JPG", // Formular
+  2580: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Stechinelli_Capellini_Francesco_Maria_Unterschrift_Siegel_Sig_3_H_VIII_A_4790_%28Stadtarchiv_Braunschweig%29.jpg/500px-Stechinelli_Capellini_Francesco_Maria_Unterschrift_Siegel_Sig_3_H_VIII_A_4790_%28Stadtarchiv_Braunschweig%29.jpg", // Unterschrift
 };
 
 window.wordImageFor = function (id) {
