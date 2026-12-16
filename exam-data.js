@@ -323,6 +323,7 @@ window.EXAM_DATA = {
         prompt: 'Ihre Freundin Lena hat Ihnen geschrieben. Antworten Sie ihr. Schreiben Sie eine E-Mail (ca. 80 Wörter) und gehen Sie auf diese Punkte ein:\n- Bedanken Sie sich für ihre Nachricht.\n- Laden Sie Lena zu Ihrem Geburtstag ein (Tag, Uhrzeit, Ort).\n- Schreiben Sie, was Sie auf der Party machen möchten.\n- Bitten Sie Lena um eine Antwort bis Freitag.',
         promptAr: 'صديقتك لينا كتبت لك. ردّ عليها ببريد إلكتروني (حوالي 80 كلمة) وتطرّق إلى هذه النقاط: اشكرها على رسالتها، ادعُها إلى عيد ميلادك (اليوم، الساعة، المكان)، اكتب ماذا ستفعلون في الحفلة، واطلب منها الرد قبل يوم الجمعة.',
         minWords: 80,
+        maxWords: 120,
         modelAnswer: 'Liebe Lena,\n\nvielen Dank für deine letzte Nachricht! Ich freue mich sehr, dass es dir gut geht.\n\nIch schreibe dir, weil ich bald Geburtstag habe. Am Samstag, den 14. März, feiere ich meinen 24. Geburtstag bei mir zu Hause. Die Party beginnt um 19 Uhr. Es kommen auch unsere Freunde aus dem Deutschkurs. Wir werden zusammen essen, Musik hören und viel Spaß haben. Ich hoffe, du kannst kommen! Bitte bring nichts mit, nur gute Laune. Kannst du mir bis Freitag Bescheid geben, ob du Zeit hast?\n\nIch freue mich auf dich!\n\nViele Grüße\nMohamed',
         checklist: [
           'استعملتُ التحية المناسبة (Liebe Lena,) والختام (Viele Grüße) — بدون أخطاء في الاسم.',
@@ -340,6 +341,7 @@ window.EXAM_DATA = {
         prompt: 'Sie möchten einen Deutschkurs auf dem Niveau B1 machen. Schreiben Sie eine formelle E-Mail an eine Sprachschule (ca. 80 Wörter) und gehen Sie auf diese Punkte ein:\n- Stellen Sie sich kurz vor und schreiben Sie, was Sie möchten.\n- Fragen Sie nach den Kurstagen und dem Preis.\n- Fragen Sie, ob man ein Lehrbuch kaufen muss und ob es einen Einstufungstest gibt.\n- Schreiben Sie, warum der Kurs für Sie wichtig ist.',
         promptAr: 'تريد الالتحاق بدورة ألمانية مستوى B1. اكتب بريداً رسمياً إلى مدرسة لغة (حوالي 80 كلمة) وتطرّق إلى: قدّم نفسك باختصار واكتب ماذا تريد، اسأل عن أيام الكورس والثمن، اسأل هل يجب شراء كتاب وهل يوجد اختبار تحديد مستوى، واكتب لماذا الكورس مهم بالنسبة لك.',
         minWords: 80,
+        maxWords: 120,
         modelAnswer: 'Sehr geehrte Damen und Herren,\n\nich interessiere mich für Ihren Deutschkurs auf dem Niveau B1. Ich habe im Internet gelesen, dass im September ein neuer Kurs beginnt.\n\nIch habe ein paar Fragen: An welchen Tagen findet der Kurs statt und wie viel kostet er? Muss ich ein Lehrbuch kaufen? Gibt es auch einen Einstufungstest vor dem Kurs?\n\nIch lerne seit zwei Jahren Deutsch und möchte im Februar die Prüfung ÖSD Zertifikat B1 machen. Deshalb ist ein guter Kurs für mich sehr wichtig.\n\nÜber eine Antwort würde ich mich sehr freuen.\n\nMit freundlichen Grüßen\nMohamed El Merzouki',
         checklist: [
           'استعملتُ التحية الرسمية (Sehr geehrte Damen und Herren,) والختام (Mit freundlichen Grüßen).',
@@ -357,6 +359,7 @@ window.EXAM_DATA = {
         prompt: 'In einem Internetforum diskutieren die Teilnehmer über das Thema „Arbeiten im Homeoffice“. Schreiben Sie einen Forenbeitrag (ca. 80 Wörter) und gehen Sie auf diese Punkte ein:\n- Schreiben Sie Ihre Meinung zum Homeoffice.\n- Nennen Sie einen Vorteil und einen Nachteil.\n- Schreiben Sie, was für Sie die beste Lösung ist.',
         promptAr: 'في منتدى على الإنترنت يناقش المشاركون موضوع «العمل من المنزل». اكتب منشور رأي (حوالي 80 كلمة) وتطرّق إلى: رأيك في العمل من المنزل، ميزة واحدة وعيب واحد، وما هو الحل الأفضل بالنسبة لك.',
         minWords: 80,
+        maxWords: 120,
         modelAnswer: 'Meiner Meinung nach ist Homeoffice eine gute Sache, aber nicht für jeden Beruf. Ein großer Vorteil ist, dass man keine Zeit im Verkehr verliert und zu Hause konzentrierter arbeiten kann. Außerdem spart man Geld für Benzin oder Fahrkarten.\n\nAndererseits fehlt im Homeoffice der direkte Kontakt zu den Kollegen. Man kann nicht so schnell eine Frage stellen, und manche Menschen fühlen sich zu Hause einsam.\n\nIch denke, eine Mischung ist am besten: zwei oder drei Tage zu Hause und den Rest im Büro. So hat man die Vorteile von beiden Seiten.',
         checklist: [
           'عبّرتُ عن رأيي بوضوح من البداية (Meiner Meinung nach / Ich denke).',
@@ -387,6 +390,13 @@ window.EXAM_DATA = {
         prompt: 'Stellen Sie sich kurz vor und beantworten Sie diese Fragen:\n1. Wie heißen Sie und woher kommen Sie?\n2. Wo wohnen Sie zurzeit und was machen Sie beruflich?\n3. Was machen Sie in Ihrer Freizeit?\n4. Warum lernen Sie Deutsch?',
         promptAr: 'قدّم نفسك باختصار وأجب عن هذه الأسئلة: 1) ما اسمك ومن أين أنت؟ 2) أين تسكن حالياً وماذا تعمل؟ 3) ماذا تفعل في وقت فراغك؟ 4) لماذا تتعلم الألمانية؟',
         modelAnswer: 'Hallo, mein Name ist Mohamed El Merzouki. Ich bin 24 Jahre alt und komme aus Tanger in Marokko. Ich wohne zurzeit in Tanger, aber ich möchte bald nach Deutschland gehen. Dort möchte ich eine Ausbildung in der Systemgastronomie machen. Ich habe schon anderthalb Jahre bei McDonald’s gearbeitet. In meiner Freizeit lerne ich Deutsch und treffe mich gern mit Freunden. Am Wochenende spiele ich oft Fußball oder gehe ins Café. Deutsch lerne ich, weil ich in Deutschland arbeiten und leben möchte.',
+        phrases: [
+          'Ich heiße … und komme aus …',
+          'Ich wohne seit … in …',
+          'Ich arbeite als … / Ich mache eine Ausbildung als …',
+          'In meiner Freizeit … / Am Wochenende …',
+          'Ich lerne Deutsch, weil ich … möchte.'
+        ],
         tips: [
           'تكلّم بجمل كاملة، لا بكلمات منفردة (مثلاً: «Ich komme aus Tanger» وليس فقط «Tanger»).',
           'تدرّب بصوت عالٍ، وليس في رأسك فقط — النطق يحتاج إلى تمرين فعلي.',
@@ -403,6 +413,13 @@ window.EXAM_DATA = {
         prompt: 'Stellen Sie sich dieses Foto vor: Eine Familie ist an einem sonnigen Sommertag in einem Park. Ein Vater und eine Mutter sitzen auf einer Decke und essen zusammen. Neben ihnen spielen zwei Kinder mit einem Ball. Im Hintergrund sieht man große Bäume und andere Menschen, die spazieren gehen. Beschreiben Sie das Foto und sprechen Sie über diese Punkte:\n- Was sehen Sie auf dem Foto?\n- Wie ist die Stimmung?\n- Was denken Sie: Warum ist die gemeinsame Zeit mit der Familie wichtig?',
         promptAr: 'تخيّل هذه الصورة: عائلة في يوم صيفي مشمس في حديقة. أب وأم جالسان على بطانية ويأكلان معاً. بجانبهما طفلان يلعبان بالكرة. في الخلفية أشجار كبيرة وأناس آخرون يتنزهون. صِف الصورة وتحدث عن: ماذا ترى في الصورة؟ كيف هو الجو العام؟ ولماذا برأيك وقت العائلة المشترك مهم؟',
         modelAnswer: 'Auf dem Foto sehe ich eine Familie in einem Park. Es ist ein sonniger Tag im Sommer. Ein Vater und eine Mutter sitzen auf einer Decke und essen zusammen. Neben ihnen spielen zwei Kinder mit einem Ball. Im Hintergrund sieht man große Bäume und andere Menschen, die spazieren gehen. Die Familie sieht glücklich und entspannt aus. Ich finde das Foto schön, weil es zeigt, wie wichtig die gemeinsame Zeit mit der Familie ist. Auch in Marokko gehen viele Familien am Wochenende in den Park oder ans Meer.',
+        phrases: [
+          'Auf dem Bild sehe ich …',
+          'Im Vordergrund / Im Hintergrund …',
+          'Die Person links / rechts …',
+          'Es sieht so aus, als ob …',
+          'Das Bild erinnert mich an …'
+        ],
         tips: [
           'ابدأ بما تراه: «Auf dem Foto sehe ich …» ثم «Im Vordergrund / Im Hintergrund …».',
           'صِف الأشخاص والمكان والجو، ولا تكتفِ بسرد الأشياء.',
@@ -419,6 +436,13 @@ window.EXAM_DATA = {
         prompt: 'Sie möchten mit einem Kollegen aus dem Deutschkurs eine Geburtstagsparty für eine Freundin organisieren. Planen Sie die Party gemeinsam und sprechen Sie über diese Punkte:\n- Wann und wo soll die Party stattfinden?\n- Wen möchten Sie einladen?\n- Was brauchen Sie (Essen, Getränke, Dekoration)?\n- Wer macht was?',
         promptAr: 'تريد مع زميل في دورة الألمانية تنظيم حفلة عيد ميلاد لصديقة. خططا للحفلة معاً وتحدثا عن: متى وأين ستقام الحفلة؟ من تريدان دعوته؟ ماذا تحتاجان (أكل، مشروبات، زينة)؟ ومن سيفعل ماذا؟',
         modelAnswer: 'Ich schlage vor, dass wir die Party am Samstagabend feiern. Wir können sie in unserer Wohnung machen, weil das gemütlich und nicht so teuer ist. Zuerst müssen wir eine Gästeliste schreiben und die Freunde einladen. Dann kaufen wir Essen und Getränke ein. Ich kann einen Kuchen backen, und du kannst Musik vorbereiten. Außerdem brauchen wir noch Dekoration. Was hältst du davon, wenn wir auch Spiele machen? Ich denke, die Party wird sehr schön. Bist du damit einverstanden? Dann fangen wir morgen mit den Vorbereitungen an.',
+        phrases: [
+          'Was hältst du davon, wenn wir …?',
+          'Gute Idee, aber ich finde, wir sollten lieber …',
+          'Einverstanden. Dann machen wir das so.',
+          'Könnten wir uns um … Uhr treffen?',
+          'Sollen wir noch jemanden einladen?'
+        ],
         tips: [
           'اقترح بصيغ B1: «Ich schlage vor, dass …» و «Wie wäre es, wenn wir …?».',
           'وافق أو اعترض بأدب: «Das finde ich gut» / «Das ist eine gute Idee, aber …».',
