@@ -6,7 +6,7 @@
    كتتحمّل كاملة فوقت تثبيت الـ service worker. دابا كتتحمّل غير ملي كيتطلبها
    التطبيق (أول تشغيل للصوت)، ومن بعد كتبقى فالكاش — يعني أوفلاين باقي خدام،
    ولكن بلا ما نجرّو 15 ميغا على كل واحد كيدخل. */
-const CACHE_NAME = 'deutsch-karten-v25';
+const CACHE_NAME = 'deutsch-karten-v26';
 const ASSETS = [
   './',
   './index.html',

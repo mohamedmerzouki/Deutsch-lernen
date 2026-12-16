@@ -45,6 +45,19 @@ function ltrNum(s) { return window.H.ltrNum(s); }
     'استعملتُ جملاً كاملة، لا كلمات منفردة.',
     'قارنتُ كلامي مع نموذج الإجابة ولاحظتُ ما يمكنني تحسينه.'
   ];
+  /* التقسيم الرسمي ديال ÖSD Zertifikat B1 (Durchführungsbestimmungen، Stand Oktober 2023):
+     SCHREIBEN: Teil 1 = 40، Teil 2 = 40، Teil 3 = 20 — المجموع 100.
+     SPRECHEN:  Teil 1 = 28، Teil 2 = 40، Teil 3 = 16، + Aussprache 16 — المجموع 100.
+     النجاح فكل وحدة: 60 من 100. النقط كتقرّب للفوق (Kommawerte werden aufgerundet). */
+  var SCHREIBEN_POINTS = { schreiben1: 40, schreiben2: 40, schreiben3: 20 };
+  var SPRECHEN_POINTS = { sprechen1: 28, sprechen2: 40, sprechen3: 16 };
+  var AUSSPRACHE_POINTS = 16;
+  var AUSSPRACHE_CHECKS = [
+    'نطقي واضح ومفهوم من أول مرة.',
+    'الأصوات الصعبة (ch، ü، ö، r) خرجو مقبولين.',
+    'النبر والإيقاع ديال الجملة مزيانين.',
+    'ما وقفتش بزاف كنقلّب على الكلمات.'
+  ];
 
   function freshState() {
     return {
@@ -1128,12 +1141,13 @@ function ltrNum(s) { return window.H.ltrNum(s); }
     var d = (window.EXAM_DATA && window.EXAM_DATA.schreiben) || { tasks: [] };
     var html = '<div class="panel"><h2>✍ Schreiben — الكتابة</h2>' +
       '<p class="muted">⏱ 60 دقيقة • 3 مهام • النجاح 60 / 100 — ' + safeEsc(d.instructionsAr || '') + '</p>' +
-      '<p class="ex-note">⚠ نقاط الكتابة ذاتية: قارن نصك مع نموذج الإجابة وحدّد في لائحة التحقق ما حققته فعلاً — هذا ليس تصحيحاً تلقائياً.</p>';
+      '<p class="ex-note">التقسيم الرسمي ديال ÖSD ZB1: الجزء 1 = 40 نقطة، الجزء 2 = 40، الجزء 3 = 20. المجموع 100 والنجاح 60.</p>' +
+      '<p class="ex-note">⚠ نقاط الكتابة ذاتية: قارن نصك مع نموذج الإجابة وحدّد في لائحة التحقق ما حققته فعلاً — هذا ليس تصحيحاً تلقائياً، ولكن الحساب كيمشي بالتقسيم الرسمي.</p>';
     d.tasks.forEach(function (task, ti) {
       var checks = state.schreibChecks[task.id] || [];
       var showModel = !!state.schreibModel[task.id];
       var txt = state.schreibText[task.id] || '';
-      html += '<h3 style="color:#0f2a4a;margin-top:18px">' + safeEsc(task.titleAr || task.title) + '</h3>' +
+      html += '<h3 style="color:#0f2a4a;margin-top:18px">' + safeEsc(task.titleAr || task.title) + ' <span class="muted">(' + (SCHREIBEN_POINTS[task.id] || 0) + ' نقطة)</span></h3>' +
         '<div class="ex-text">' + nl2br(task.prompt) + '</div>' +
         (task.promptAr ? '<p class="muted">' + safeEsc(task.promptAr) + '</p>' : '') +
         '<textarea class="ex-area" data-task="' + task.id + '" placeholder="اكتب نصك هنا بالألمانية...">' + safeEsc(txt) + '</textarea>' +
@@ -1174,27 +1188,37 @@ function ltrNum(s) { return window.H.ltrNum(s); }
       }
     };
   }
+  /* النقط كتحسب بالتقسيم الرسمي 40/40/20: كل مهمة كتعطي نسبة من عناصر التحقق
+     ديالها × وزنها الرسمي، والمجموع كيتقرّب للفوق بحال ما كيديرو المصححين. */
   function schreibenTotals() {
-    var total = 0, done = 0;
-    (window.EXAM_DATA.schreiben.tasks || []).forEach(function (task) {
+    var total = 0, done = 0, score = 0;
+    var rows = [];
+    (window.EXAM_DATA.schreiben.tasks || []).forEach(function (task, i) {
       var checks = state.schreibChecks[task.id] || [];
-      task.checklist.forEach(function (_, ci) {
-        total++;
-        if (checks[ci]) done++;
-      });
+      var tDone = 0, tTotal = (task.checklist || []).length;
+      (task.checklist || []).forEach(function (_, ci) { if (checks[ci]) tDone++; });
+      total += tTotal; done += tDone;
+      var pts = SCHREIBEN_POINTS[task.id] || 0;
+      var got = tTotal ? (tDone / tTotal) * pts : 0;
+      score += got;
+      rows.push({ id: task.id, n: i + 1, done: tDone, total: tTotal, points: pts, got: got });
     });
-    return { total: total, done: done };
+    return { total: total, done: done, score: Math.ceil(score), rows: rows };
   }
   function updateSchreibenPreview(container) {
     var p = container.querySelector('#exSchreibScore');
     if (!p) return;
     var t = schreibenTotals();
-    p.textContent = t.total ? ('عناصر محدَّدة: ' + t.done + ' من ' + t.total + ' — النقاط الحالية: ' + Math.round((t.done / t.total) * 100) + ' / 100') : '';
+    if (!t.total) { p.textContent = ''; return; }
+    var parts = t.rows.map(function (r) {
+      return 'الجزء ' + r.n + ': ' + r.done + '/' + r.total + ' → ' + Math.round(r.got) + ' من ' + r.points;
+    }).join(' · ');
+    p.textContent = parts + ' — المجموع: ' + t.score + ' / 100 (التقسيم الرسمي 40/40/20)';
   }
   function checkSchreiben(container) {
     var t = schreibenTotals();
     if (t.total === 0) return;
-    var score = Math.round((t.done / t.total) * 100);
+    var score = t.score;
     state.scores.schreiben = score;
     if (window.Skills) window.Skills.log('writing', t.done, t.total);
     awardXP('schreiben');
@@ -1206,13 +1230,14 @@ function ltrNum(s) { return window.H.ltrNum(s); }
     var d = (window.EXAM_DATA && window.EXAM_DATA.sprechen) || { parts: [] };
     var html = '<div class="panel"><h2>🗣 Sprechen — التحدث</h2>' +
       '<p class="muted">⏱ ' + (d.durationMin || 15) + ' دقيقة • 3 أجزاء • النجاح 60 / 100 — ' + safeEsc(d.instructionsAr || '') + '</p>' +
-      '<p class="ex-note">⚠ نقاط التحدث ذاتية: تدرّب بالمؤقت، ثم قارن كلامك مع نموذج الإجابة وحدّد في التقييم الذاتي ما حققته — هذا ليس تصحيحاً تلقائياً.</p>';
+      '<p class="ex-note">التقسيم الرسمي ديال ÖSD ZB1: الجزء 1 = 28 نقطة، الجزء 2 = 40، الجزء 3 = 16، والنطق (Aussprache) = 16. المجموع 100 والنجاح 60.</p>' +
+      '<p class="ex-note">⚠ نقاط التحدث ذاتية: تدرّب بالمؤقت، ثم قارن كلامك مع نموذج الإجابة وحدّد في التقييم الذاتي ما حققته — هذا ليس تصحيحاً تلقائياً، ولكن الحساب كيمشي بالتقسيم الرسمي.</p>';
     d.parts.forEach(function (part, pi) {
       var showModel = !!state.sprechModel[part.id];
       var checks = state.sprechChecks[part.id] || [];
       var isTimerPart = state.timer.partId === part.id;
       var rem = isTimerPart ? state.timer.remaining : part.durationMin * 60;
-      html += '<h3 style="color:#0f2a4a;margin-top:18px">' + safeEsc(part.titleAr || part.title) + '</h3>' +
+      html += '<h3 style="color:#0f2a4a;margin-top:18px">' + safeEsc(part.titleAr || part.title) + ' <span class="muted">(' + (SPRECHEN_POINTS[part.id] || 0) + ' نقطة)</span></h3>' +
         '<p class="muted">' + safeEsc(part.instructions || '') + '</p>' +
         '<div class="ex-text">' + nl2br(part.prompt) + '</div>' +
         (part.promptAr ? '<p class="muted">' + safeEsc(part.promptAr) + '</p>' : '') +
@@ -1234,6 +1259,12 @@ function ltrNum(s) { return window.H.ltrNum(s); }
         html += '<label class="ex-check"><input type="checkbox" data-sprech="' + part.id + '" data-check="' + ci + '"' + (checks[ci] ? ' checked' : '') + '> <span>' + safeEsc(item) + '</span></label>';
       });
     });
+    var ausChecks = state.sprechChecks['aussprache'] || [];
+    html += '<h3 style="color:#0f2a4a;margin-top:22px">Aussprache — النطق <span class="muted">(' + AUSSPRACHE_POINTS + ' نقطة)</span></h3>' +
+      '<p class="muted">تقييم النطق عندو 16 نقطة مستقلة فالتقسيم الرسمي. سجّل راسك فالتيليفون وسمع، ولا خلي شي حد يسمعك، ومن بعد حدّد.</p>';
+    AUSSPRACHE_CHECKS.forEach(function (item, ci) {
+      html += '<label class="ex-check"><input type="checkbox" data-sprech="aussprache" data-check="' + ci + '"' + (ausChecks[ci] ? ' checked' : '') + '> <span>' + safeEsc(item) + '</span></label>';
+    });
     html += '<div id="exResult"></div>' +
       '<p class="ex-wc" id="exSprechScore"></p>' +
       '<button class="btn btn-gold" data-action="check-sprechen" style="margin-top:10px"><svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg> احسب نقاطي</button>' +
@@ -1253,27 +1284,44 @@ function ltrNum(s) { return window.H.ltrNum(s); }
       }
     };
   }
+  /* التقسيم الرسمي: Teil 1 = 28، Teil 2 = 40، Teil 3 = 16، + Aussprache 16. */
   function sprechenTotals() {
-    var total = 0, done = 0;
-    (window.EXAM_DATA.sprechen.parts || []).forEach(function (part) {
+    var total = 0, done = 0, score = 0;
+    var rows = [];
+    (window.EXAM_DATA.sprechen.parts || []).forEach(function (part, i) {
       var checks = state.sprechChecks[part.id] || [];
-      SPRECH_SELFCHECK.forEach(function (_, ci) {
-        total++;
-        if (checks[ci]) done++;
-      });
+      var tDone = 0, tTotal = SPRECH_SELFCHECK.length;
+      SPRECH_SELFCHECK.forEach(function (_, ci) { if (checks[ci]) tDone++; });
+      total += tTotal; done += tDone;
+      var pts = SPRECHEN_POINTS[part.id] || 0;
+      var got = tTotal ? (tDone / tTotal) * pts : 0;
+      score += got;
+      rows.push({ id: part.id, n: i + 1, done: tDone, total: tTotal, points: pts, got: got });
     });
-    return { total: total, done: done };
+    var ach = state.sprechChecks['aussprache'] || [];
+    var aDone = 0, aTotal = AUSSPRACHE_CHECKS.length;
+    AUSSPRACHE_CHECKS.forEach(function (_, ci) { if (ach[ci]) aDone++; });
+    total += aTotal; done += aDone;
+    var aGot = aTotal ? (aDone / aTotal) * AUSSPRACHE_POINTS : 0;
+    score += aGot;
+    rows.push({ id: 'aussprache', n: 'A', done: aDone, total: aTotal, points: AUSSPRACHE_POINTS, got: aGot });
+    return { total: total, done: done, score: Math.ceil(score), rows: rows };
   }
   function updateSprechenPreview(container) {
     var p = container.querySelector('#exSprechScore');
     if (!p) return;
     var t = sprechenTotals();
-    p.textContent = t.total ? ('عناصر محدَّدة: ' + t.done + ' من ' + t.total + ' — النقاط الحالية: ' + Math.round((t.done / t.total) * 100) + ' / 100') : '';
+    if (!t.total) { p.textContent = ''; return; }
+    var parts = t.rows.map(function (r) {
+      var label = r.id === 'aussprache' ? 'Aussprache' : ('الجزء ' + r.n);
+      return label + ': ' + r.done + '/' + r.total + ' → ' + Math.round(r.got) + ' من ' + r.points;
+    }).join(' · ');
+    p.textContent = parts + ' — المجموع: ' + t.score + ' / 100 (التقسيم الرسمي 28/40/16 + 16 للنطق)';
   }
   function checkSprechen(container) {
     var t = sprechenTotals();
     if (t.total === 0) return;
-    var score = Math.round((t.done / t.total) * 100);
+    var score = t.score;
     state.scores.sprechen = score;
     if (window.Skills) window.Skills.log('speaking', t.done, t.total);
     awardXP('sprechen');
