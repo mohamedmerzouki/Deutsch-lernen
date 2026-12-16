@@ -340,6 +340,268 @@ function ltrNum(s) { return '<span dir="ltr" style="display:inline-block;white-s
     container.onchange = null;
   }
 
+  /* ================= تشغيل تسجيل رسمي من هاتفك (ملف محلي، ما كيتصيفطش) ================= */
+  /* الملف كيتخزّن فـ IndexedDB ديال الهاتف/المتصفح. ما كاين حتى طلب شبكة فهاد القسم. */
+  var EIGEN_DB = 'deutsch-eigen-audio';
+  var EIGEN_STORE = 'files';
+  var EIGEN_KEY = 'hoeren';
+  var EIGEN_MAX_MB = 120;
+  var EIGEN_TOTAL = 40 * 60;
+  var eigenLeft = EIGEN_TOTAL;
+  var eigenTicker = null;
+  var eigenUrl = null;
+
+  function eigenCard() {
+    return '<div class="ex-card">' +
+      '<div class="ex-de">Hören · dein Gerät</div>' +
+      '<h3>شغّل تسجيل رسمي من هاتفك</h3>' +
+      '<div class="ex-meta"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg> ملف من هاتفك • ما كيتصيفطش لأي بلاصة • مؤقّت 40:00</div>' +
+      '<div class="ex-status">بلا نقط</div>' +
+      '<button class="btn btn-navy" data-action="open" data-section="eigen">▶ افتح</button>' +
+      '</div>';
+  }
+
+  function eigenFmt(s) {
+    if (s < 0) s = 0;
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  function eigenMb(bytes) {
+    return (Math.round((bytes / (1024 * 1024)) * 10) / 10) + ' ميغا';
+  }
+  function eigenDb() {
+    return new Promise(function (resolve, reject) {
+      if (typeof indexedDB === 'undefined' || !indexedDB) { reject(new Error('blocked')); return; }
+      var req;
+      try { req = indexedDB.open(EIGEN_DB, 1); } catch (e) { reject(new Error('blocked')); return; }
+      req.onupgradeneeded = function () {
+        try { req.result.createObjectStore(EIGEN_STORE); } catch (e) {}
+      };
+      req.onerror = function () { reject(new Error('blocked')); };
+      req.onblocked = function () { reject(new Error('blocked')); };
+      req.onsuccess = function () { resolve(req.result); };
+    });
+  }
+  function eigenGet() {
+    return eigenDb().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction(EIGEN_STORE, 'readonly');
+        var r = tx.objectStore(EIGEN_STORE).get(EIGEN_KEY);
+        r.onsuccess = function () { resolve(r.result || null); };
+        r.onerror = function () { reject(new Error('read')); };
+      });
+    });
+  }
+  function eigenPut(rec) {
+    return eigenDb().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction(EIGEN_STORE, 'readwrite');
+        tx.objectStore(EIGEN_STORE).put(rec, EIGEN_KEY);
+        tx.oncomplete = function () { resolve(true); };
+        tx.onerror = function () { reject(new Error('write')); };
+        tx.onabort = function () { reject(new Error('write')); };
+      });
+    });
+  }
+  function eigenDel() {
+    return eigenDb().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction(EIGEN_STORE, 'readwrite');
+        tx.objectStore(EIGEN_STORE).delete(EIGEN_KEY);
+        tx.oncomplete = function () { resolve(true); };
+        tx.onerror = function () { reject(new Error('write')); };
+      });
+    });
+  }
+  function eigenProbe(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var a = document.createElement('audio');
+      var settled = false;
+      var guard = setTimeout(function () {
+        if (settled) return;
+        settled = true; URL.revokeObjectURL(url); reject(new Error('timeout'));
+      }, 12000);
+      a.preload = 'metadata';
+      a.onloadedmetadata = function () {
+        if (settled) return;
+        settled = true; clearTimeout(guard); resolve({ url: url, dur: a.duration });
+      };
+      a.onerror = function () {
+        if (settled) return;
+        settled = true; clearTimeout(guard); URL.revokeObjectURL(url); reject(new Error('decode'));
+      };
+      a.src = url;
+    });
+  }
+
+  function renderEigen(container) {
+    stopTimer();
+    stopAudio();
+    stopTts();
+    eigenStopTick();
+    if (eigenUrl) { try { URL.revokeObjectURL(eigenUrl); } catch (e) {} eigenUrl = null; }
+    eigenLeft = EIGEN_TOTAL;
+    container.innerHTML =
+      '<div class="panel"><h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg> شغّل تسجيل رسمي من هاتفك</h2>' +
+      '<p class="muted">حمّل الملف الصوتي الرسمي (MP3) من صفحة الناشر، ومن بعد اختارو من هنا. التطبيق كيشغّلو ليك بمؤقّت ديال 40:00 بحال الامتحان.</p>' +
+      '<p class="ex-note">الملف كيبقى فالهاتف ديالك: كيتخزّن محلياً فالمتصفح، ما كيتصيفطش لأي سيرفر، وما كيتحفظش فهاد الموقع.</p>' +
+      '<p class="ex-note">الأسئلة ديال داك التسجيل كاينة فالـ PDF الرسمي اللي كيجي مع الملف — حل الورقة قدامك وسمع، ومن بعد صحّح.</p>' +
+      '<div class="btn-row">' +
+      '<input id="eigen-file" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus" style="display:none">' +
+      '<button class="btn btn-gold" data-action="eigen-pick"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> اختار ملف الصوت</button>' +
+      '</div>' +
+      '<div id="eigen-msg" class="ex-note" style="display:none;margin-top:10px"></div>' +
+      '<div id="eigen-box" style="display:none;margin-top:12px">' +
+      '<div id="eigen-info" class="ex-meta"></div>' +
+      '<audio id="eigen-audio" controls preload="metadata" dir="ltr" style="width:100%;margin-top:8px;display:block"></audio>' +
+      '<div style="display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap">' +
+      '<div id="eigen-clock" dir="ltr" style="font-variant-numeric:tabular-nums;font-size:26px;font-weight:700;letter-spacing:1px">' + eigenFmt(EIGEN_TOTAL) + '</div>' +
+      '<button class="btn btn-navy" data-action="eigen-start" id="eigen-start">▶ ابدأ المؤقّت</button>' +
+      '<button class="btn btn-outline" data-action="eigen-reset">↺ رجّع لـ 40:00</button>' +
+      '</div>' +
+      '<div class="btn-row" style="margin-top:12px"><button class="btn btn-outline" data-action="eigen-remove"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6 7l1 13h10l1-13"/></svg> حيّد الملف من الهاتف</button></div>' +
+      '</div>' +
+      '<div class="btn-row" style="margin-top:14px"><button class="btn btn-outline" data-action="menu">🏠 رجوع لقائمة الامتحان</button></div>' +
+      '</div>';
+
+    var msgEl = function () { return container.querySelector('#eigen-msg'); };
+    var setMsg = function (text, isErr) {
+      var el = msgEl();
+      if (!el) return;
+      el.textContent = text;
+      el.style.display = text ? 'block' : 'none';
+      el.style.color = isErr ? '#b3261e' : '';
+    };
+    var setClock = function () {
+      var el = container.querySelector('#eigen-clock');
+      if (el) el.textContent = eigenFmt(eigenLeft);
+    };
+    var showPlayer = function (name, size, url, remember) {
+      var box = container.querySelector('#eigen-box');
+      var info = container.querySelector('#eigen-info');
+      var audio = container.querySelector('#eigen-audio');
+      if (!box || !info || !audio) return;
+      if (eigenUrl) { try { URL.revokeObjectURL(eigenUrl); } catch (e) {} }
+      eigenUrl = url;
+      audio.src = url;
+      info.textContent = name + ' • ' + eigenMb(size) + (remember ? ' • محفوظ فالهاتف' : ' • غير هاد المرة');
+      box.style.display = 'block';
+    };
+
+    eigenGet().then(function (rec) {
+      if (rec && rec.blob && container.querySelector('#eigen-box')) {
+        showPlayer(rec.name || 'تسجيل', rec.size || rec.blob.size || 0, URL.createObjectURL(rec.blob), true);
+      }
+    }).catch(function () {
+      setMsg('التخزين المحلي مسدود فهاد المتصفح. يمكنك تشغّل الملف، ولكن ما غاديش يبقى من بعد ما تسدّ الصفحة.', true);
+    });
+
+    container.onclick = function (ev) {
+      var t = ev.target || ev.srcElement;
+      while (t && t !== container && !t.getAttribute) t = t.parentNode;
+      if (!t || t === container) return;
+      var action = t.getAttribute && t.getAttribute('data-action');
+      var input = container.querySelector('#eigen-file');
+      var audio = container.querySelector('#eigen-audio');
+      if (action === 'menu') { eigenStopTick(); renderMenu(container); return; }
+      if (action === 'eigen-pick') { if (input) input.click(); return; }
+      if (action === 'eigen-start') {
+        if (!audio) return;
+        if (eigenTicker) {
+          eigenStopTick();
+          try { audio.pause(); } catch (e) {}
+          t.textContent = '▶ كمّل المؤقّت';
+          return;
+        }
+        if (eigenLeft <= 0) { setMsg('المؤقّت وصل لـ 00:00. رجّعو لـ 40:00 باش تعاود.', true); return; }
+        try { audio.play(); } catch (e) {}
+        t.textContent = '⏸ وقّف المؤقّت';
+        eigenTicker = setInterval(function () {
+          eigenLeft = eigenLeft - 1;
+          setClock();
+          if (eigenLeft <= 0) {
+            eigenStopTick();
+            var b = container.querySelector('#eigen-start');
+            if (b) b.textContent = '▶ ابدأ المؤقّت';
+            try { audio.pause(); } catch (e) {}
+            setMsg('سالا الوقت: 40:00. إلا كنت باقي كتسمع، رجّع المؤقّت.', false);
+          }
+        }, 1000);
+        return;
+      }
+      if (action === 'eigen-reset') {
+        eigenStopTick();
+        eigenLeft = EIGEN_TOTAL;
+        setClock();
+        setMsg('', false);
+        var sb = container.querySelector('#eigen-start');
+        if (sb) sb.textContent = '▶ ابدأ المؤقّت';
+        if (audio) { try { audio.pause(); audio.currentTime = 0; } catch (e) {} }
+        return;
+      }
+      if (action === 'eigen-remove') {
+        eigenStopTick();
+        if (audio) { try { audio.pause(); } catch (e) {} }
+        eigenDel().then(function () {
+          var box = container.querySelector('#eigen-box');
+          if (box) box.style.display = 'none';
+          if (eigenUrl) { try { URL.revokeObjectURL(eigenUrl); } catch (e) {} eigenUrl = null; }
+          eigenLeft = EIGEN_TOTAL;
+          setClock();
+          setMsg('تحيّد الملف من هاد الهاتف.', false);
+        }).catch(function () {
+          setMsg('ما قدرناش نحيّدو من التخزين. عاود جرّب من بعد ما تعاود تحمّل الصفحة.', true);
+        });
+        return;
+      }
+    };
+
+    var fileInput = container.querySelector('#eigen-file');
+    if (fileInput) {
+      fileInput.onchange = function () {
+        var file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+        setMsg('', false);
+        if (file.size > EIGEN_MAX_MB * 1024 * 1024) {
+          setMsg('الملف كبير بزاف (' + eigenMb(file.size) + '). الحد الأقصى ' + EIGEN_MAX_MB + ' ميغا.', true);
+          fileInput.value = '';
+          return;
+        }
+        eigenProbe(file).then(function (probe) {
+          var audio = container.querySelector('#eigen-audio');
+          if (!audio) return;
+          audio.src = probe.url;
+          eigenUrl = probe.url;
+          var info = container.querySelector('#eigen-info');
+          var box = container.querySelector('#eigen-box');
+          if (info) info.textContent = file.name + ' • ' + eigenMb(file.size) + ' • كيتشغّل من هاتفك';
+          if (box) box.style.display = 'block';
+          eigenPut({ name: file.name, size: file.size, type: file.type, blob: file, saved: Date.now() })
+            .then(function () {
+              if (info) info.textContent = file.name + ' • ' + eigenMb(file.size) + ' • محفوظ فالهاتف';
+              setMsg('', false);
+            })
+            .catch(function () {
+              setMsg('قدرنا نشغّلو، ولكن ما قدرناش نخبّيوه فالهاتف (التخزين ممنوع ولا عامر). إلا سدّيتي الصفحة، غادي تحتاج تختارو من جديد.', true);
+            });
+          fileInput.value = '';
+        }).catch(function (err) {
+          fileInput.value = '';
+          if (err && err.message === 'timeout') {
+            setMsg('المتصفح تأخّر بزاف فقراية الملف. جرب ملف أصغر ولا صيغة MP3.', true);
+          } else {
+            setMsg('المتصفح ما قدرش يقرا هاد الملف. تأكد أنه ملف صوتي صحيح (MP3 / M4A / WAV).', true);
+          }
+        });
+      };
+    }
+  }
+  function eigenStopTick() {
+    if (eigenTicker) { clearInterval(eigenTicker); eigenTicker = null; }
+  }
+
   function renderMenu(container) {
     stopTimer();
     stopAudio();
@@ -365,7 +627,7 @@ function ltrNum(s) { return '<span dir="ltr" style="display:inline-block;white-s
       '<div class="panel"><h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/><path d="M8 14h8"/><path d="M8 17h5"/></svg> امتحان B1 التجريبي</h2>' +
       '<p class="muted">صيغة ÖSD Zertifikat B1 — كل قسم من 100 نقطة والنجاح 60 نقطة. افتح قسماً واحداً في كل مرة، وكل قسم مكتمل = 20 نقطة XP.</p>' +
       '<p class="ex-note"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> «القراءة — امتحان كامل» = 5 أجزاء و30 سؤالاً في 65 دقيقة، بنفس شكل ورقة ÖSD. 🎧 «الاستماع — امتحان كامل» = 3 أجزاء و15 سؤالاً في 30 دقيقة بصوت Google Translate TTS (آلي، ماشي تسجيل رسمي) على نصوص كتبناها. الأقسام اللي مكتوب عليها «تدريب سريع» هي نسخ أقصر بنفس النوعيات. كلشي مكتوب عندنا للتدريب، ماشي ورقة رسمية من ÖSD.</p>' +
-      '<div class="ex-grid">' + cards + echtCard() + '</div>' +
+      '<div class="ex-grid">' + cards + echtCard() + eigenCard() + '</div>' +
       '<div class="btn-row" style="margin-top:14px">' +
       '<button class="btn btn-navy" data-action="results"' + (doneCount === 0 ? ' disabled' : '') + '>📊 عرض النتائج ' + ltrNum('(' + doneCount + ' / ' + keys.length + ')') + '</button>' +
       '<button class="btn btn-outline" data-action="reset"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.8-6.3"/><path d="M21 4v5h-5"/></svg> إعادة الامتحان من جديد</button>' +
@@ -420,6 +682,7 @@ function ltrNum(s) { return '<span dir="ltr" style="display:inline-block;white-s
     else if (key === 'lesen') renderLesen(container);
     else if (key === 'hoeren') renderHoeren(container);
     else if (key === 'echt') renderEcht(container);
+    else if (key === 'eigen') renderEigen(container);
     else if (key === 'schreiben') renderSchreiben(container);
     else if (key === 'sprechen') renderSprechen(container);
   }
