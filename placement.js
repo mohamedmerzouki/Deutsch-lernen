@@ -3,6 +3,9 @@
    يستعمل المتغيرات العامة من التطبيق: store, esc (اختياري)، saveStore (إن وُجد) */
 (function () {
   'use strict';
+/* أيقونات SVG صغيرة داخلية — الإيموجي يظهر كمربع فارغ على بعض الأجهزة */
+var ICO = (function () { var m = { eyeoff: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.2A9.7 9.7 0 0 1 12 5c5 0 9 4.6 9 7 0 .9-.6 2-1.7 3.2"/><path d="M6.7 6.7C4.6 8.1 3 10.1 3 12c0 2.4 4 7 9 7 1.6 0 3-.4 4.3-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>', eye: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.5-7 9-7 9 7 9 7-3.5 7-9 7-9-7-9-7z"/><circle cx="12" cy="12" r="3"/></svg>', globe: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z"/></svg>', check: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>', cross: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>' }; return function (n) { return m[n] || ''; }; })();
+
 
   /* كل سؤال: prompt بالألمانية، 3 خيارات بالألمانية، correct = رقم الجواب الصحيح (0-2) */
   var QUESTIONS = [
@@ -59,11 +62,11 @@
         prevHtml = '<p class="muted">آخر نتيجة لك: <b>' + escHtml(prev.level) + '</b> (' + escHtml(prev.date) + ') — A1: ' + prev.a1 + '/4، A2: ' + prev.a2 + '/4، B1: ' + prev.b1 + '/4.</p>';
       }
       container.innerHTML =
-        '<div class="panel"><h2>📝 اختبار تحديد المستوى</h2>' +
+        '<div class="panel"><h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/><path d="M8 14h8"/><path d="M8 17h5"/></svg> اختبار تحديد المستوى</h2>' +
         '<p>12 سؤالا (4 أسئلة لكل مستوى: A1 و A2 و B1) لتحديد مستواك الحالي في الألمانية.</p>' +
         prevHtml +
         '<p class="muted">الأسئلة بالألمانية، ولكل سؤال 3 خيارات وجواب واحد صحيح. خذ وقتك — لا يوجد توقيت.</p>' +
-        '<button class="btn btn-gold" data-action="start">▶️ ابدأ الاختبار</button></div>';
+        '<button class="btn btn-gold" data-action="start">▶ ابدأ الاختبار</button></div>';
     }
 
     function renderQuestion() {
@@ -72,7 +75,7 @@
         return '<button class="opt" dir="ltr" data-opt="' + i + '">' + escHtml(o) + '</button>';
       }).join('');
       container.innerHTML =
-        '<div class="panel"><h2>📝 اختبار تحديد المستوى</h2>' +
+        '<div class="panel"><h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/><path d="M8 14h8"/><path d="M8 17h5"/></svg> اختبار تحديد المستوى</h2>' +
         '<p class="muted" style="text-align:center">السؤال ' + (state.idx + 1) + ' من ' + QUESTIONS.length + ' — المستوى ' + q.lvl + '</p>' +
         '<p class="q-word" dir="ltr" style="font-size:20px">' + escHtml(q.q) + '</p>' +
         optsHtml +
@@ -88,13 +91,13 @@
       }
       if (typeof saveStore === 'function') saveStore();
       container.innerHTML =
-        '<div class="panel"><h2>🎉 نتيجتك</h2>' +
+        '<div class="panel"><h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg> نتيجتك</h2>' +
         '<p class="score-big">' + level + '</p>' +
         '<p style="text-align:center">' + escHtml(EXPLAIN[level]) + '</p>' +
         '<p style="text-align:center"><b>نتائجك حسب المستوى:</b><br>' +
         'A1: ' + s.A1 + ' / 4 &nbsp;•&nbsp; A2: ' + s.A2 + ' / 4 &nbsp;•&nbsp; B1: ' + s.B1 + ' / 4</p>' +
-        '<button class="btn btn-gold" data-action="done">🚀 ابدأ التعلم بهذا المستوى</button>' +
-        '<button class="btn btn-outline" data-action="retake">🔄 أعد الاختبار</button></div>';
+        '<button class="btn btn-gold" data-action="done"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 2.2 4.5 5.2 4.5 8.4L14.5 15h-5L7.5 11.4C7.5 8.2 9 5.2 12 3z"/><circle cx="12" cy="9" r="1.6"/><path d="M9.5 15l-2.5 6 4-2"/><path d="M14.5 15l2.5 6-4-2"/></svg> ابدأ التعلم بهذا المستوى</button>' +
+        '<button class="btn btn-outline" data-action="retake"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.8-6.3"/><path d="M21 4v5h-5"/></svg> أعد الاختبار</button></div>';
     }
 
     renderIntro();
@@ -148,16 +151,16 @@
         if (msg) {
           if (correct) {
             msg.style.color = '#1e7d4f';
-            msg.textContent = '✅ صحيح! برافو عليك';
+            msg.innerHTML = ICO('check') + 'صحيح! برافو عليك';
           } else {
             msg.style.color = '#c0392b';
-            msg.textContent = '❌ الجواب الصحيح هو: ' + q.opts[q.correct];
+            msg.innerHTML = ICO('cross') + 'الجواب الصحيح هو: ' + q.opts[q.correct];
           }
         }
         var next = container.querySelector ? container.querySelector('#plNext') : null;
         if (next) {
           next.innerHTML = '<button class="btn btn-navy" data-action="next">' +
-            (state.idx + 1 >= QUESTIONS.length ? '🏁 عرض النتيجة' : 'التالي ⏭️') + '</button>';
+            (state.idx + 1 >= QUESTIONS.length ? '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v18"/><path d="M5 4h11l-1.6 3.2L16 10.5H5z"/></svg> عرض النتيجة' : 'التالي ⏭') + '</button>';
         }
         return;
       }

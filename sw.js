@@ -2,7 +2,7 @@
    Caches the app shell (including the lazy audio-data chunks) so the app works
    fully offline after the first visit, including audio.
    Audio is embedded as base64 in audio-data-a1/a2/b1.js — there are no MP3 files. */
-const CACHE_NAME = 'deutsch-karten-v15';
+const CACHE_NAME = 'deutsch-karten-v16';
 const ASSETS = [
   './',
   './index.html',
