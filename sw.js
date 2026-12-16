@@ -1,8 +1,12 @@
 /* Service worker — German flashcards PWA.
-   Caches the app shell (including the lazy audio-data chunks) so the app works
-   fully offline after the first visit, including audio.
-   Audio is embedded as base64 in audio-data-a1/a2/b1.js — there are no MP3 files. */
-const CACHE_NAME = 'deutsch-karten-v24';
+   كيشدّ قشرة التطبيق (HTML/JS/الصور) باش يخدم أوفلاين من بعد أول زيارة.
+
+   الصوت ماشي فالتثبيت: ملفات الصوت base64 (audio-data-a1/a2/b1.js,
+   audio-data-b1exam.js, exam-audio.js, stories-audio.js) مجموعها ~15 ميغا، وكانت
+   كتتحمّل كاملة فوقت تثبيت الـ service worker. دابا كتتحمّل غير ملي كيتطلبها
+   التطبيق (أول تشغيل للصوت)، ومن بعد كتبقى فالكاش — يعني أوفلاين باقي خدام،
+   ولكن بلا ما نجرّو 15 ميغا على كل واحد كيدخل. */
+const CACHE_NAME = 'deutsch-karten-v25';
 const ASSETS = [
   './',
   './index.html',
@@ -10,19 +14,19 @@ const ASSETS = [
   './icon.svg',
   './helpers.js',
   './apple-touch-icon.png',
-  './audio-data-a1.js',
-  './audio-data-a2.js',
-  './audio-data-b1.js',
+  
+  
+  
   './images-data.js',
   './games.js',
   './placement.js',
   './stories-data.js',
-  './stories-audio.js',
+  
   './exam-words-data.js',
   './exam-data.js',
   './exam-hoeren-data.js',
-  './exam-audio.js',
-  './audio-data-b1exam.js',
+  
+  
   './exam-lesen-full-data.js',
   './exam-hoeren-tts-data.js',
   './scenarios-b1/scenarios-b1-data.js',
@@ -54,11 +58,13 @@ const ASSETS = [
   './auth.js'
 ];
 
+/* التثبيت كيحمّل كل أصل بوحدو: إلا طاح أصل واحد (شبكة، 404) ما كيوقفش التثبيت
+   كامل بحال ما كان كيدير addAll. */
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(ASSETS))
-      .then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) => {
+      return Promise.all(ASSETS.map((url) => cache.add(url).catch(() => null)));
+    }).then(() => self.skipWaiting())
   );
 });
 
