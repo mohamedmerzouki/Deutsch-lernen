@@ -19,6 +19,8 @@
   'use strict';
 /* أيقونات SVG صغيرة داخلية — الإيموجي يظهر كمربع فارغ على بعض الأجهزة */
 var ICO = (function () { var m = { eyeoff: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.2A9.7 9.7 0 0 1 12 5c5 0 9 4.6 9 7 0 .9-.6 2-1.7 3.2"/><path d="M6.7 6.7C4.6 8.1 3 10.1 3 12c0 2.4 4 7 9 7 1.6 0 3-.4 4.3-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>', eye: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.5-7 9-7 9 7 9 7-3.5 7-9 7-9-7-9-7z"/><circle cx="12" cy="12" r="3"/></svg>', globe: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z"/></svg>', check: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>', cross: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>' }; return function (n) { return m[n] || ''; }; })();
+/* ltrNum — يحمي الأرقام والنسب داخل جملة عربية من قلب الاتجاه */
+function ltrNum(s) { return '<span dir="ltr" style="display:inline-block">' + s + '</span>'; }
 
 
   var STYLE_ID = 'exam-style';
@@ -276,7 +278,7 @@ var ICO = (function () { var m = { eyeoff: '<svg class="ico" viewBox="0 0 24 24"
       '<p class="ex-note"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> «القراءة — امتحان كامل» = 5 أجزاء و30 سؤالاً في 65 دقيقة، بنفس شكل ورقة ÖSD. 🎧 «الاستماع — امتحان كامل» = 3 أجزاء و15 سؤالاً في 30 دقيقة بصوت المتصفح الألماني على نصوص كتبناها. الأقسام اللي مكتوب عليها «تدريب سريع» هي نسخ أقصر بنفس النوعيات. كلشي مكتوب عندنا للتدريب، ماشي ورقة رسمية من ÖSD.</p>' +
       '<div class="ex-grid">' + cards + '</div>' +
       '<div class="btn-row" style="margin-top:14px">' +
-      '<button class="btn btn-navy" data-action="results"' + (doneCount === 0 ? ' disabled' : '') + '>📊 عرض النتائج (' + doneCount + ' / ' + keys.length + ')</button>' +
+      '<button class="btn btn-navy" data-action="results"' + (doneCount === 0 ? ' disabled' : '') + '>📊 عرض النتائج ' + ltrNum('(' + doneCount + ' / ' + keys.length + ')') + '</button>' +
       '<button class="btn btn-outline" data-action="reset"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.8-6.3"/><path d="M21 4v5h-5"/></svg> إعادة الامتحان من جديد</button>' +
       '</div>' +
       '<p class="ex-note">القراءة والاستماع بتصحيح تلقائي. الكتابة والتحدث بتقييم ذاتي مع نماذج إجابة.</p>' +
@@ -766,7 +768,7 @@ var ICO = (function () { var m = { eyeoff: '<svg class="ico" viewBox="0 0 24 24"
     else if (n < min) hint = ' — باقي ' + (min - n) + ' كلمة على الأقل';
     else if (n > max) hint = ' — زايد ' + (n - max) + ' كلمة، اختصر';
     else hint = ' <svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg> داخل المجال';
-    return 'الكلمات: ' + n + ' (المطلوب ' + min + '–' + max + ')' + hint;
+    return 'الكلمات: ' + ltrNum(n) + ' (المطلوب ' + ltrNum(min + '–' + max) + ')' + hint;
   }
   function renderSchreiben(container) {
     var d = (window.EXAM_DATA && window.EXAM_DATA.schreiben) || { tasks: [] };
@@ -804,7 +806,7 @@ var ICO = (function () { var m = { eyeoff: '<svg class="ico" viewBox="0 0 24 24"
         state.schreibText[taskId] = t.value;
         var wc = container.querySelector('#exWc-' + taskId);
         var task = (window.EXAM_DATA.schreiben.tasks.filter(function (x) { return x.id === taskId; }))[0];
-        if (wc && task) wc.textContent = wordCountLabel(t.value, task);
+        if (wc && task) wc.innerHTML = wordCountLabel(t.value, task);
       }
     };
     container.onchange = function (ev) {
@@ -984,7 +986,7 @@ var ICO = (function () { var m = { eyeoff: '<svg class="ico" viewBox="0 0 24 24"
       sum += sc;
       if (sc < PASS) allPass = false;
       return '<div class="ex-res-row"><span><b>' + names[k] + '</b><br><span style="font-size:14px;color:#5b6b7c">' + safeEsc(adviceFor(k, sc)) + '</span></span>' +
-        '<span style="font-weight:800;color:' + (sc >= PASS ? '#1e7d4f' : '#c0392b') + '">' + sc + ' / 100 ' + (sc >= PASS ? '<svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg>' : '<svg class="i-no" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>') + '</span></div>';
+        '<span style="font-weight:800;color:' + (sc >= PASS ? '#1e7d4f' : '#c0392b') + '">' + ltrNum(sc + ' / 100') + ' ' + (sc >= PASS ? '<svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg>' : '<svg class="i-no" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>') + '</span></div>';
     }).join('');
     var avg = done ? Math.round(sum / done) : 0;
     var verdict = done === keys.length
@@ -995,7 +997,7 @@ var ICO = (function () { var m = { eyeoff: '<svg class="ico" viewBox="0 0 24 24"
     container.innerHTML =
       '<div class="panel"><h2>📊 نتائج الامتحان التجريبي B1</h2>' +
       rows +
-      '<div class="ex-score">المعدل العام: ' + avg + ' / 100</div>' +
+      '<div class="ex-score">المعدل العام: ' + ltrNum(avg + ' / 100') + '</div>' +
       '<p class="ex-advice">' + verdict + '</p>' +
       '<div class="btn-row" style="margin-top:14px">' +
       '<button class="btn btn-gold" data-action="menu">🏠 رجوع لقائمة الامتحان</button>' +

@@ -5,6 +5,8 @@
   'use strict';
 /* أيقونات SVG صغيرة داخلية — الإيموجي يظهر كمربع فارغ على بعض الأجهزة */
 var ICO = (function () { var m = { eyeoff: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.2A9.7 9.7 0 0 1 12 5c5 0 9 4.6 9 7 0 .9-.6 2-1.7 3.2"/><path d="M6.7 6.7C4.6 8.1 3 10.1 3 12c0 2.4 4 7 9 7 1.6 0 3-.4 4.3-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>', eye: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.5-7 9-7 9 7 9 7-3.5 7-9 7-9-7-9-7z"/><circle cx="12" cy="12" r="3"/></svg>', globe: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z"/></svg>', check: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>', cross: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>' }; return function (n) { return m[n] || ''; }; })();
+/* ltrNum — يحمي الأرقام والنسب داخل جملة عربية من قلب الاتجاه */
+function ltrNum(s) { return '<span dir="ltr" style="display:inline-block">' + s + '</span>'; }
 
 
   var STYLE_ID = 'games-style';
@@ -90,7 +92,7 @@ var ICO = (function () { var m = { eyeoff: '<svg class="ico" viewBox="0 0 24 24"
 
     container.innerHTML =
       '<div class="panel"><h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 0 0-5 2 3 3 0 0 0-2 4 3 3 0 0 0 1 5 3 3 0 0 0 6 1z"/><path d="M12 5a3 3 0 0 1 5 2 3 3 0 0 1 2 4 3 3 0 0 1-1 5 3 3 0 0 1-6 1z"/></svg> لعبة الذاكرة</h2>' +
-      '<p class="gm-score"><span id="gmMoves">المحاولات: 0</span> &nbsp;•&nbsp; <span id="gmTime">الوقت: 0:00</span> &nbsp;•&nbsp; <span id="gmPairs">الأزواج: 0 / 8</span></p>' +
+      '<p class="gm-score"><span id="gmMoves">المحاولات: 0</span> &nbsp;•&nbsp; <span id="gmTime">الوقت: 0:00</span> &nbsp;•&nbsp; <span id="gmPairs">الأزواج: ' + ltrNum('0 / 8') + '</span></p>' +
       '<div class="gm-grid">' + cards.map(cardHtml).join('') + '</div>' +
       '<div class="gm-msg" id="gmMsg"></div>' +
       '<div class="btn-row" style="margin-top:10px">' +
@@ -133,7 +135,7 @@ var ICO = (function () { var m = { eyeoff: '<svg class="ico" viewBox="0 0 24 24"
           b.classList.add('matched');
           addXP(5);
           var pr = container.querySelector('#gmPairs');
-          if (pr) pr.textContent = 'الأزواج: ' + state.matched + ' / 8';
+          if (pr) pr.innerHTML = 'الأزواج: ' + ltrNum(state.matched + ' / 8');
           if (state.matched === 8) {
             state.done = true;
             stopTimer();
@@ -228,7 +230,7 @@ var ICO = (function () { var m = { eyeoff: '<svg class="ico" viewBox="0 0 24 24"
         stopTimer();
         container.innerHTML =
           '<div class="panel"><h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg> انتهت اللعبة!</h2>' +
-          '<p class="score-big">' + state.score + ' / ' + words.length + '</p>' +
+          '<p class="score-big">' + ltrNum(state.score + ' / ' + words.length) + '</p>' +
           '<p style="text-align:center">أجبت صحيحا على ' + state.score + ' من ' + words.length + ' كلمة — كسبت ' + (state.score * 10) + ' نقطة XP!</p>' +
           '<button class="btn btn-gold" data-action="unscramble-new"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.8-6.3"/><path d="M21 4v5h-5"/></svg> العب مرة أخرى</button>' +
           '<button class="btn btn-outline" data-action="menu">🏠 القائمة</button></div>';
