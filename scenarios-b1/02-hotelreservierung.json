@@ -1,0 +1,490 @@
+{
+  "id": "02-hotelreservierung",
+  "order": 2,
+  "level": "B1",
+  "title": {
+    "de": "Hotelreservierung und Check-in",
+    "ar": "حجز فندق وتسجيل الوصول"
+  },
+  "goal": {
+    "de": "Ein Zimmer buchen, die Reservierung bestätigen und einchecken",
+    "ar": "حجز غرفة وتأكيد الحجز وتسجيل الوصول"
+  },
+  "setting": {
+    "de": "An der Rezeption im Hotel Sonnenhof, später Abend",
+    "ar": "في مكتب استقبال فندق زوننهوف، في ساعة متأخرة من المساء"
+  },
+  "roles": [
+    {
+      "key": "gast",
+      "de": "Gast",
+      "ar": "الضيف"
+    },
+    {
+      "key": "rezeption",
+      "de": "Frau Novak, Rezeption",
+      "ar": "السيدة نوفاك، الاستقبال"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "rezeption",
+      "de": "Guten Abend, willkommen im Hotel Sonnenhof. Wie kann ich Ihnen helfen?",
+      "ar": "مساء الخير، مرحبًا بك في فندق زوننهوف. كيف يمكنني مساعدتك؟"
+    },
+    {
+      "speaker": "gast",
+      "de": "Guten Abend. Ich habe ein Zimmer für drei Nächte reserviert. Mein Name ist El Amrani.",
+      "ar": "مساء الخير. حجزت غرفة لثلاث ليالٍ. اسمي المرزوقي."
+    },
+    {
+      "speaker": "rezeption",
+      "de": "Einen Moment bitte ... Ja, ich habe Ihre Reservierung. Ein Einzelzimmer mit Frühstück, vom zwölften bis zum fünfzehnten Mai, richtig?",
+      "ar": "لحظة من فضلك... نعم، عندي حجزك. غرفة فردية مع الفطور، من الثاني عشر إلى الخامس عشر من مايو، صحيح؟"
+    },
+    {
+      "speaker": "gast",
+      "de": "Fast. Ich würde gern eine Nacht länger bleiben, bis zum sechzehnten. Ist das möglich?",
+      "ar": "تقريبًا. أريد أن أبقى ليلة إضافية، إلى السادس عشر. هل هذا ممكن؟"
+    },
+    {
+      "speaker": "rezeption",
+      "de": "Ich schaue nach ... Ja, das Zimmer ist am fünfzehnten noch frei. Der Preis bleibt gleich, 89 Euro pro Nacht.",
+      "ar": "سأتحقق... نعم، الغرفة ما زالت متاحة في الخامس عشر. السعر يبقى نفسه، 89 يورو في الليلة."
+    },
+    {
+      "speaker": "gast",
+      "de": "Das ist gut. Ist das Frühstück im Preis inbegriffen?",
+      "ar": "هذا جيد. هل الفطور مشمول في السعر؟"
+    },
+    {
+      "speaker": "rezeption",
+      "de": "Ja, das Frühstück ist inklusive, von sieben bis zehn Uhr im Erdgeschoss. Das WLAN-Passwort steht auf der Karte an der Rezeption.",
+      "ar": "نعم، الفطور مشمول، من السابعة إلى العاشرة في الطابق الأرضي. كلمة سر الإنترنت مكتوبة على البطاقة عند الاستقبال."
+    },
+    {
+      "speaker": "gast",
+      "de": "Danke. Ich muss morgen früh um acht Uhr auf der Messe sein. Kann ich schon um halb sieben frühstücken?",
+      "ar": "شكرًا. يجب أن أكون غدًا في الثامنة صباحًا في المعرض. هل يمكنني أن أفطر في السادسة والنصف؟"
+    },
+    {
+      "speaker": "rezeption",
+      "de": "Das Frühstück beginnt leider erst um sieben. Aber ich kann Ihnen ein Lunchpaket vorbereiten.",
+      "ar": "للأسف الفطور يبدأ في السابعة فقط. لكن يمكنني أن أجهّز لك وجبة خفيفة تأخذها معك."
+    },
+    {
+      "speaker": "gast",
+      "de": "Das wäre sehr nett. Kann ich mit Karte bezahlen?",
+      "ar": "هذا لطف كبير. هل يمكنني الدفع بالبطاقة؟"
+    },
+    {
+      "speaker": "rezeption",
+      "de": "Natürlich. Hier ist Ihr Schlüssel, Zimmer 304 im dritten Stock. Der Aufzug ist gleich links.",
+      "ar": "طبعًا. هذا مفتاحك، الغرفة 304 في الطابق الثالث. المصعد على اليسار مباشرة."
+    },
+    {
+      "speaker": "gast",
+      "de": "Vielen Dank. Und bis wann muss ich am Abreisetag auschecken?",
+      "ar": "شكرًا جزيلًا. ومتى آخر موعد لإخلاء الغرفة يوم المغادرة؟"
+    },
+    {
+      "speaker": "rezeption",
+      "de": "Bis elf Uhr. Wenn Sie länger brauchen, sagen Sie bitte an der Rezeption Bescheid.",
+      "ar": "قبل الحادية عشرة. وإذا احتجت وقتًا أطول، أخبرنا عند الاستقبال."
+    },
+    {
+      "speaker": "gast",
+      "de": "Alles klar. Gute Nacht und vielen Dank.",
+      "ar": "كل شيء واضح. تصبحين على خير وشكرًا جزيلًا."
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Ich habe ein Zimmer für drei Nächte reserviert.",
+      "ar": "حجزت غرفة لثلاث ليالٍ."
+    },
+    {
+      "de": "Die Reservierung ist auf den Namen El Amrani.",
+      "ar": "الحجز باسم المرزوقي."
+    },
+    {
+      "de": "Ich möchte meine Reservierung bestätigen.",
+      "ar": "أريد تأكيد حجزي."
+    },
+    {
+      "de": "Haben Sie noch ein Zimmer frei?",
+      "ar": "هل ما زالت عندكم غرفة متاحة؟"
+    },
+    {
+      "de": "Was kostet die Nacht?",
+      "ar": "كم سعر الليلة؟"
+    },
+    {
+      "de": "Ist das Frühstück im Preis inbegriffen?",
+      "ar": "هل الفطور مشمول في السعر؟"
+    },
+    {
+      "de": "Ich würde gern eine Nacht länger bleiben.",
+      "ar": "أريد أن أبقى ليلة إضافية."
+    },
+    {
+      "de": "Ich hätte gern ein ruhiges Zimmer.",
+      "ar": "أريد غرفة هادئة."
+    },
+    {
+      "de": "Gibt es WLAN im Zimmer?",
+      "ar": "هل يوجد إنترنت في الغرفة؟"
+    },
+    {
+      "de": "Wo ist der Aufzug?",
+      "ar": "أين المصعد؟"
+    },
+    {
+      "de": "Kann ich mit Karte bezahlen?",
+      "ar": "هل يمكنني الدفع بالبطاقة؟"
+    },
+    {
+      "de": "Wann ist der Check-out?",
+      "ar": "متى موعد إخلاء الغرفة؟"
+    },
+    {
+      "de": "Können Sie mir ein Lunchpaket vorbereiten?",
+      "ar": "هل يمكنكم تجهيز وجبة آخذها معي؟"
+    },
+    {
+      "de": "Können Sie mir ein Taxi rufen?",
+      "ar": "هل يمكنكم استدعاء سيارة أجرة لي؟"
+    },
+    {
+      "de": "Hier ist mein Ausweis.",
+      "ar": "هذه بطاقة هويتي."
+    },
+    {
+      "de": "Ich muss leider eine Nacht stornieren.",
+      "ar": "للأسف يجب أن ألغي ليلة واحدة."
+    },
+    {
+      "de": "Vielen Dank, das ist sehr nett.",
+      "ar": "شكرًا جزيلًا، هذا لطف كبير."
+    },
+    {
+      "de": "Gute Nacht und vielen Dank.",
+      "ar": "تصبح على خير وشكرًا جزيلًا."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ho-01",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Ich habe ein Zimmer ___ drei Nächte reserviert.",
+        "ar": "حجزت غرفة لثلاث ليالٍ."
+      },
+      "options": [
+        "für",
+        "auf",
+        "um",
+        "in"
+      ],
+      "answer_index": 0,
+      "answer": "für",
+      "explanation_ar": "للتعبير عن مدة محددة نستعمل für + حالة النصب: ein Zimmer für drei Nächte. حرف auf لا يُستعمل مع المدة الزمنية.",
+      "rule": "reservieren für + Akkusativ (Zeitraum)",
+      "example": {
+        "de": "Ich habe einen Tisch für vier Personen reserviert.",
+        "ar": "حجزت طاولة لأربعة أشخاص."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "ho-02",
+      "type": "gap_fill",
+      "skill": "vocabulary",
+      "sentence": {
+        "de": "Ist das Frühstück im Preis ___?",
+        "ar": "هل الفطور مشمول في السعر؟"
+      },
+      "answer": "inbegriffen",
+      "explanation_ar": "التعبير الثابت هو im Preis inbegriffen sein، أي «مشمول في السعر». كلمة inklusive تعطي نفس المعنى لكنها لا تُستعمل في هذا التركيب بالضبط.",
+      "rule": "im Preis inbegriffen sein",
+      "example": {
+        "de": "Die Kurtaxe ist im Preis inbegriffen.",
+        "ar": "ضريبة الإقامة مشمولة في السعر."
+      },
+      "alt_answers": [
+        "enthalten"
+      ]
+    },
+    {
+      "id": "ho-03",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Das Zimmer ist ___ zwölften bis zum fünfzehnten Mai reserviert.",
+        "ar": "الغرفة محجوزة من الثاني عشر إلى الخامس عشر من مايو."
+      },
+      "options": [
+        "vom",
+        "von",
+        "ab",
+        "aus"
+      ],
+      "answer_index": 0,
+      "answer": "vom",
+      "explanation_ar": "عند تحديد فترة بالتواريخ نستعمل vom (von + dem) ... bis zum: vom zwölften bis zum fünfzehnten Mai. لأن von تحتاج حالة الجر، و dem هي أداة الجر.",
+      "rule": "von ... bis: vom 12. bis zum 15. Mai",
+      "example": {
+        "de": "Der Kurs läuft vom dritten bis zum zwanzigsten Juni.",
+        "ar": "الدورة تمتد من الثالث إلى العشرين من يونيو."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "ho-04",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Ich würde gern eine Nacht länger ___.",
+        "ar": "أريد أن أبقى ليلة إضافية."
+      },
+      "options": [
+        "bleiben",
+        "bleibe",
+        "geblieben",
+        "bleiben würde"
+      ],
+      "answer_index": 0,
+      "answer": "bleiben",
+      "explanation_ar": "بعد würde يأتي المصدر في نهاية الجملة: würde ... bleiben. لا نصرف الفعل بعد würde، ولا نضيف würde مرتين.",
+      "rule": "würde + Infinitiv am Satzende",
+      "example": {
+        "de": "Ich würde gern mitkommen.",
+        "ar": "أريد أن آتي معكم."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "ho-05",
+      "type": "gap_fill",
+      "skill": "grammar",
+      "sentence": {
+        "de": "Ich muss morgen früh ___ acht Uhr auf der Messe sein.",
+        "ar": "يجب أن أكون غدًا في الثامنة صباحًا في المعرض."
+      },
+      "answer": "um",
+      "explanation_ar": "الساعة الزمنية تأخذ حرف um: um acht Uhr, um halb sieben. أما in فتعني «بعد مدة»: in zehn Minuten (بعد عشر دقائق).",
+      "rule": "Uhrzeit mit um",
+      "example": {
+        "de": "Der Zug fährt um sieben Uhr ab.",
+        "ar": "ينطلق القطار في الساعة السابعة."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "ho-06",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Wann muss ich am Samstag ___?",
+        "ar": "متى يجب أن أُخلي الغرفة يوم السبت؟"
+      },
+      "options": [
+        "auschecken",
+        "einchecken",
+        "anchecken",
+        "verchecken"
+      ],
+      "answer_index": 0,
+      "answer": "auschecken",
+      "explanation_ar": "auschecken تعني مغادرة الفندق، و einchecken تعني تسجيل الوصول. الفعل منفصل في الجملة الرئيسية: Ich checke um elf Uhr aus.",
+      "rule": "trennbare Verben: aus|checken",
+      "example": {
+        "de": "Wir checken morgen früh aus.",
+        "ar": "نُخلي الغرفة غدًا صباحًا."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "ho-07",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Kann ich ___ Karte bezahlen?",
+        "ar": "هل يمكنني الدفع بالبطاقة؟"
+      },
+      "options": [
+        "mit",
+        "bei",
+        "von",
+        "durch"
+      ],
+      "answer_index": 0,
+      "answer": "mit",
+      "explanation_ar": "الفعل bezahlen يأتي مع mit + حالة الجر للتعبير عن وسيلة الدفع: mit Karte, mit Bargeld.",
+      "rule": "bezahlen mit + Dativ",
+      "example": {
+        "de": "Kann ich mit Bargeld bezahlen?",
+        "ar": "هل يمكنني الدفع نقدًا؟"
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "ho-08",
+      "type": "gap_fill",
+      "skill": "grammar",
+      "sentence": {
+        "de": "Das Frühstück gibt es ___ sieben bis zehn Uhr.",
+        "ar": "الفطور متوفر من السابعة إلى العاشرة."
+      },
+      "answer": "von",
+      "explanation_ar": "للتعبير عن بداية ونهاية فترة نستعمل von ... bis: von sieben bis zehn Uhr. von تحتاج حالة الجر، لكن الساعات هنا بدون أداة.",
+      "rule": "von ... bis (Zeitraum)",
+      "example": {
+        "de": "Die Rezeption ist von sechs bis zweiundzwanzig Uhr besetzt.",
+        "ar": "الاستقبال مفتوح من السادسة إلى الثانية والعشرين."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "ho-09",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Ich brauche ein ruhiges Zimmer, ___ gut schlafen zu können.",
+        "ar": "أحتاج غرفة هادئة لكي أنام جيدًا."
+      },
+      "options": [
+        "um",
+        "damit",
+        "dass",
+        "weil"
+      ],
+      "answer_index": 0,
+      "answer": "um",
+      "explanation_ar": "للتعبير عن الهدف مع نفس الفاعل نستعمل um ... zu + المصدر: um gut schlafen zu können. أما damit فتُستعمل عندما يختلف الفاعل في الجملتين.",
+      "rule": "um ... zu + Infinitiv (Ziel)",
+      "example": {
+        "de": "Ich stehe früh auf, um den Bus zu bekommen.",
+        "ar": "أستيقظ مبكرًا لألحق بالحافلة."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "ho-10",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Gibt es ___ der Nähe eine Haltestelle?",
+        "ar": "هل توجد محطة قريبة؟"
+      },
+      "options": [
+        "in",
+        "an",
+        "bei",
+        "auf"
+      ],
+      "answer_index": 0,
+      "answer": "in",
+      "explanation_ar": "التعبير الثابت هو in der Nähe (قريب من)، وفيه in تأخذ حالة الجر: in der Nähe des Hotels.",
+      "rule": "feste Wendung: in der Nähe",
+      "example": {
+        "de": "In der Nähe gibt es einen Supermarkt.",
+        "ar": "يوجد سوبرماركت بالقرب من هنا."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "ho-11",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Wenn Sie länger brauchen, ___ Sie bitte an der Rezeption Bescheid.",
+        "ar": "إذا احتجت وقتًا أطول، أخبرنا من فضلك عند الاستقبال."
+      },
+      "options": [
+        "sagen",
+        "sagt",
+        "sagst",
+        "gesagt"
+      ],
+      "answer_index": 0,
+      "answer": "sagen",
+      "explanation_ar": "صيغة الأمر مع Sie هي: الفعل + Sie. لذلك نقول Sagen Sie bitte Bescheid. لا نضيف حرف t كما في du، ولا نصرف الفعل.",
+      "rule": "Imperativ mit Sie: Verb + Sie",
+      "example": {
+        "de": "Rufen Sie mich bitte morgen an.",
+        "ar": "اتصل بي من فضلك غدًا."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "ho-12",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Können Sie ___ bitte ein Taxi rufen?",
+        "ar": "هل يمكنكم استدعاء سيارة أجرة لي؟"
+      },
+      "options": [
+        "mir",
+        "mich",
+        "ich",
+        "meiner"
+      ],
+      "answer_index": 0,
+      "answer": "mir",
+      "explanation_ar": "الفعل rufen يأخذ مفعولين: الشخص في حالة الجر (Dativ) والشيء في حالة النصب. لذلك نقول Können Sie mir ein Taxi rufen?",
+      "rule": "Dativ-Objekt: mir",
+      "example": {
+        "de": "Können Sie mir den Weg zeigen?",
+        "ar": "هل يمكنكم أن تدلوني على الطريق؟"
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "ho-13",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "___ ich ein Zimmer reserviere, frage ich nach dem Preis.",
+        "ar": "قبل أن أحجز غرفة، أسأل عن السعر."
+      },
+      "options": [
+        "Bevor",
+        "Nachdem",
+        "Während",
+        "Seitdem"
+      ],
+      "answer_index": 0,
+      "answer": "Bevor",
+      "explanation_ar": "bevor تعني «قبل أن»: الحدث في الجملة الرئيسية يقع أولًا. أما nachdem فتعني «بعد أن» ويجب أن يختلف الزمن بين الجملتين.",
+      "rule": "Nebensatz mit bevor",
+      "example": {
+        "de": "Bevor ich buche, lese ich die Bewertungen.",
+        "ar": "قبل أن أحجز، أقرأ التقييمات."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "ho-14",
+      "type": "gap_fill",
+      "skill": "grammar",
+      "sentence": {
+        "de": "Das Zimmer ___ im dritten Stock.",
+        "ar": "الغرفة تقع في الطابق الثالث."
+      },
+      "answer": "liegt",
+      "explanation_ar": "فعل الموقع هو liegen ويأتي مع حالة الجر: Das Zimmer liegt im dritten Stock. أما legen فيعني «يضع» ويحتاج مفعولًا به: Ich lege den Schlüssel auf den Tisch.",
+      "rule": "liegen (Ort) vs. legen (Bewegung)",
+      "example": {
+        "de": "Das Restaurant liegt im Erdgeschoss.",
+        "ar": "المطعم يقع في الطابق الأرضي."
+      },
+      "alt_answers": [
+        "ist",
+        "befindet sich"
+      ]
+    }
+  ]
+}

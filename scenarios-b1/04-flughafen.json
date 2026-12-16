@@ -1,0 +1,447 @@
+{
+  "id": "04-flughafen",
+  "order": 4,
+  "level": "B1",
+  "title": {
+    "de": "Am Flughafen",
+    "ar": "في المطار"
+  },
+  "goal": {
+    "de": "Einchecken, Gepäck aufgeben und den Weg zum Gate finden",
+    "ar": "تسجيل الوصول وتسليم الأمتعة وإيجاد الطريق إلى البوابة"
+  },
+  "setting": {
+    "de": "Check-in-Schalter am Flughafen, zwei Stunden vor dem Abflug",
+    "ar": "مكتب تسجيل الوصول في المطار، ساعتين قبل الإقلاع"
+  },
+  "roles": [
+    {
+      "key": "passagier",
+      "de": "Passagier",
+      "ar": "المسافر"
+    },
+    {
+      "key": "agentin",
+      "de": "Frau Roth, Check-in",
+      "ar": "السيدة روث، موظفة تسجيل الوصول"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "agentin",
+      "de": "Guten Morgen. Ihren Pass und die Buchungsbestätigung, bitte.",
+      "ar": "صباح الخير. جواز السفر وتأكيد الحجز، من فضلك."
+    },
+    {
+      "speaker": "passagier",
+      "de": "Guten Morgen. Hier sind mein Pass und mein Ticket. Ich fliege nach München.",
+      "ar": "صباح الخير. هذا جواز سفري وتذكرتي. أنا مسافر إلى ميونخ."
+    },
+    {
+      "speaker": "agentin",
+      "de": "Danke. Haben Sie Gepäck dabei?",
+      "ar": "شكرًا. هل معك أمتعة؟"
+    },
+    {
+      "speaker": "passagier",
+      "de": "Ja, einen Koffer und ein Handgepäckstück.",
+      "ar": "نعم، حقيبة كبيرة وقطعة أمتعة يدوية."
+    },
+    {
+      "speaker": "agentin",
+      "de": "Stellen Sie den Koffer bitte auf die Waage ... 26 Kilo. Sie dürfen 23 Kilo mitnehmen.",
+      "ar": "ضع الحقيبة على الميزان من فضلك... 26 كيلو. المسموح لك 23 كيلو."
+    },
+    {
+      "speaker": "passagier",
+      "de": "Oh, das wusste ich nicht. Was kostet das zusätzlich?",
+      "ar": "أوه، لم أكن أعرف ذلك. كم يكلف الزائد؟"
+    },
+    {
+      "speaker": "agentin",
+      "de": "40 Euro für die drei Kilo. Sie können auch etwas ins Handgepäck umpacken.",
+      "ar": "40 يورو مقابل الثلاثة كيلو. يمكنك أيضًا أن تنقل شيئًا إلى الأمتعة اليدوية."
+    },
+    {
+      "speaker": "passagier",
+      "de": "Dann packe ich schnell die Schuhe um. Moment bitte ... So, jetzt sind es 23 Kilo.",
+      "ar": "إذن سأنقل الحذاء بسرعة. لحظة من فضلك... هكذا، الآن صارت 23 كيلو."
+    },
+    {
+      "speaker": "agentin",
+      "de": "Perfekt. Möchten Sie einen Platz am Fenster oder am Gang?",
+      "ar": "ممتاز. هل تريد مقعدًا عند النافذة أم عند الممر؟"
+    },
+    {
+      "speaker": "passagier",
+      "de": "Am Gang, bitte. Und wann beginnt das Boarding?",
+      "ar": "عند الممر، من فضلك. ومتى يبدأ الصعود إلى الطائرة؟"
+    },
+    {
+      "speaker": "agentin",
+      "de": "Ihr Flug geht um 10:40 Uhr von Gate B12. Das Boarding beginnt um zehn Uhr.",
+      "ar": "رحلتك تنطلق في الساعة 10:40 من البوابة B12. الصعود يبدأ في الساعة العاشرة."
+    },
+    {
+      "speaker": "passagier",
+      "de": "Wie komme ich zum Gate B12?",
+      "ar": "كيف أصل إلى البوابة B12؟"
+    },
+    {
+      "speaker": "agentin",
+      "de": "Gehen Sie durch die Sicherheitskontrolle und dann die Treppe hinunter. Der Weg ist ausgeschildert. Achten Sie auf die Durchsagen, manchmal ändert sich das Gate.",
+      "ar": "اذهب عبر نقطة التفتيش الأمني ثم انزل بالدرج. الطريق مكتوب على اللوحات. انتبه إلى الإعلانات، أحيانًا تتغير البوابة."
+    },
+    {
+      "speaker": "passagier",
+      "de": "Alles klar, vielen Dank. Dann gehe ich jetzt zur Kontrolle.",
+      "ar": "كل شيء واضح، شكرًا جزيلًا. إذن سأذهب الآن إلى التفتيش."
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Hier sind mein Pass und mein Ticket.",
+      "ar": "هذا جواز سفري وتذكرتي."
+    },
+    {
+      "de": "Ich fliege nach München.",
+      "ar": "أنا مسافر إلى ميونخ."
+    },
+    {
+      "de": "Ich habe einen Koffer und ein Handgepäckstück.",
+      "ar": "معي حقيبة كبيرة وقطعة أمتعة يدوية."
+    },
+    {
+      "de": "Wie viel Gepäck darf ich mitnehmen?",
+      "ar": "كم كمية الأمتعة المسموح لي بها؟"
+    },
+    {
+      "de": "Der Koffer ist zu schwer.",
+      "ar": "الحقيبة ثقيلة جدًا."
+    },
+    {
+      "de": "Was kostet das zusätzlich?",
+      "ar": "كم يكلف ذلك إضافيًا؟"
+    },
+    {
+      "de": "Ich möchte einen Platz am Gang.",
+      "ar": "أريد مقعدًا عند الممر."
+    },
+    {
+      "de": "Wann beginnt das Boarding?",
+      "ar": "متى يبدأ الصعود إلى الطائرة؟"
+    },
+    {
+      "de": "Von welchem Gate geht der Flug?",
+      "ar": "من أي بوابة تنطلق الرحلة؟"
+    },
+    {
+      "de": "Wo ist die Sicherheitskontrolle?",
+      "ar": "أين نقطة التفتيش الأمني؟"
+    },
+    {
+      "de": "Wie komme ich zum Gate B12?",
+      "ar": "كيف أصل إلى البوابة B12؟"
+    },
+    {
+      "de": "Mein Flug hat Verspätung.",
+      "ar": "رحلتي متأخرة."
+    },
+    {
+      "de": "Ich habe meinen Anschlussflug verpasst.",
+      "ar": "فوّت رحلة الربط."
+    },
+    {
+      "de": "Wo ist die Gepäckausgabe?",
+      "ar": "أين مكان استلام الأمتعة؟"
+    },
+    {
+      "de": "Mein Koffer ist nicht angekommen.",
+      "ar": "حقيبتي لم تصل."
+    },
+    {
+      "de": "Darf ich das im Handgepäck mitnehmen?",
+      "ar": "هل يمكنني أخذ هذا في الأمتعة اليدوية؟"
+    },
+    {
+      "de": "Ich möchte online einchecken.",
+      "ar": "أريد تسجيل الوصول عبر الإنترنت."
+    },
+    {
+      "de": "Gute Reise!",
+      "ar": "رحلة سعيدة!"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "fl-01",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Ich fliege morgen ___ München.",
+        "ar": "أسافر غدًا إلى ميونخ."
+      },
+      "options": [
+        "nach",
+        "zu",
+        "in",
+        "an"
+      ],
+      "answer_index": 0,
+      "answer": "nach",
+      "explanation_ar": "مع المدن ومعظم الدول بدون أداة نستعمل nach: nach München, nach Deutschland. أما in فتأتي مع الدول التي لها أداة: in die Türkei.",
+      "rule": "Ortsangabe: nach + Stadt/Land ohne Artikel",
+      "example": {
+        "de": "Wir fliegen nach Wien.",
+        "ar": "نسافر إلى فيينا."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "fl-02",
+      "type": "gap_fill",
+      "skill": "vocabulary",
+      "sentence": {
+        "de": "Ich habe einen Koffer und ein ___ (Handgepäck).",
+        "ar": "معي حقيبة كبيرة وقطعة أمتعة يدوية."
+      },
+      "answer": "Handgepäckstück",
+      "explanation_ar": "قطعة واحدة من الأمتعة اليدوية تسمى Handgepäckstück، وجمعها Handgepäckstücke. كلمة Handgepäck وحدها تعني الأمتعة اليدوية بشكل عام.",
+      "rule": "Wortschatz: das Handgepäckstück",
+      "example": {
+        "de": "Ihr Handgepäckstück ist zu groß für die Kabine.",
+        "ar": "قطعة أمتعتك اليدوية كبيرة جدًا على المقصورة."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "fl-03",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Sie ___ 23 Kilo Gepäck mitnehmen.",
+        "ar": "المسموح لك بحمل 23 كيلو من الأمتعة."
+      },
+      "options": [
+        "dürfen",
+        "darf",
+        "dürft",
+        "gedurft"
+      ],
+      "answer_index": 0,
+      "answer": "dürfen",
+      "explanation_ar": "مع ضمير المخاطبة المهذبة Sie يأتي الفعل dürfen بدون نون إضافية: Sie dürfen. صيغة darf للمفرد الغائب، و dürft لضمير du.",
+      "rule": "Modalverb: Sie dürfen",
+      "example": {
+        "de": "Sie dürfen hier nicht rauchen.",
+        "ar": "لا يُسمح لك بالتدخين هنا."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "fl-04",
+      "type": "gap_fill",
+      "skill": "grammar",
+      "sentence": {
+        "de": "Das Flugzeug ___ um 10:40 Uhr ab.",
+        "ar": "الطائرة تقلع في الساعة 10:40."
+      },
+      "answer": "hebt",
+      "explanation_ar": "abheben تعني «تقلع»، وهي من الأفعال المنفصلة. في الجملة الرئيسية تبقى السابقة ab في النهاية: Das Flugzeug hebt ... ab.",
+      "rule": "abheben (trennbares Verb)",
+      "example": {
+        "de": "Wann hebt der nächste Flug ab?",
+        "ar": "متى تقلع الرحلة القادمة؟"
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "fl-05",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Der Flug geht ___ Gate B12.",
+        "ar": "الرحلة تنطلق من البوابة B12."
+      },
+      "options": [
+        "von",
+        "aus",
+        "nach",
+        "bei"
+      ],
+      "answer_index": 0,
+      "answer": "von",
+      "explanation_ar": "نقطة الانطلاق تُعبَّر عنها بـ von + حالة الجر: von Gate B12, von Gleis drei.",
+      "rule": "von + Dativ (Ausgangspunkt)",
+      "example": {
+        "de": "Der Zug fährt von Gleis drei ab.",
+        "ar": "القطار ينطلق من الرصيف الثالث."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "fl-06",
+      "type": "gap_fill",
+      "skill": "vocabulary",
+      "sentence": {
+        "de": "Mein Flug ___ 40 Minuten Verspätung.",
+        "ar": "رحلتي متأخرة 40 دقيقة."
+      },
+      "answer": "hat",
+      "explanation_ar": "التعبير هو Verspätung haben: Mein Flug hat Verspätung. الفاعل Flug مفرد، لذلك نستعمل hat.",
+      "rule": "Wendung: Verspätung haben",
+      "example": {
+        "de": "Der Bus hat heute zehn Minuten Verspätung.",
+        "ar": "الحافلة متأخرة اليوم عشر دقائق."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "fl-07",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Ich möchte einen Platz ___ Fenster.",
+        "ar": "أريد مقعدًا عند النافذة."
+      },
+      "options": [
+        "am",
+        "im",
+        "ans",
+        "zum"
+      ],
+      "answer_index": 0,
+      "answer": "am",
+      "explanation_ar": "الموضع في الطائرة أو القطار يُعبَّر عنه بـ am + حالة الجر: am Fenster, am Gang. أما ans فتعني «إلى النافذة» وتدل على حركة.",
+      "rule": "Ortsangabe: am Fenster / am Gang",
+      "example": {
+        "de": "Ich sitze gern am Gang.",
+        "ar": "أحب الجلوس عند الممر."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "fl-08",
+      "type": "gap_fill",
+      "skill": "vocabulary",
+      "sentence": {
+        "de": "Wo ist die ___? Ich muss durch die Kontrolle.",
+        "ar": "أين نقطة التفتيش الأمني؟ يجب أن أمر عبر التفتيش."
+      },
+      "answer": "Sicherheitskontrolle",
+      "explanation_ar": "Sicherheitskontrolle تعني «نقطة التفتيش الأمني»، وجمعها Sicherheitskontrollen. الفعل المصدري هو kontrollieren.",
+      "rule": "Wortschatz: die Sicherheitskontrolle",
+      "example": {
+        "de": "An der Sicherheitskontrolle muss ich den Laptop auspacken.",
+        "ar": "في التفتيش الأمني يجب أن أُخرج الحاسوب من الحقيبة."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "fl-09",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Mein Koffer ist nicht ___.",
+        "ar": "حقيبتي لم تصل."
+      },
+      "options": [
+        "angekommen",
+        "ankommen",
+        "angekommt",
+        "ankommt"
+      ],
+      "answer_index": 0,
+      "answer": "angekommen",
+      "explanation_ar": "kommen مع السابقة an تصبح في التصريف الثالث angekommen (an-ge-kommen). الفعل kommen قوي ويأخذ sein في الماضي: ist ... angekommen.",
+      "rule": "Perfekt: an-ge-kommen",
+      "example": {
+        "de": "Der Zug ist pünktlich angekommen.",
+        "ar": "وصل القطار في الوقت المحدد."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "fl-10",
+      "type": "gap_fill",
+      "skill": "grammar",
+      "sentence": {
+        "de": "___ ich das im Handgepäck mitnehmen?",
+        "ar": "هل يمكنني أخذ هذا في الأمتعة اليدوية؟"
+      },
+      "answer": "Darf",
+      "explanation_ar": "لطلب الإذن نستعمل dürfen: Darf ich ...? صيغة darf تأتي مع الفاعل ich في بداية السؤال.",
+      "rule": "Modalverb dürfen: Erlaubnis",
+      "example": {
+        "de": "Darf ich hier sitzen?",
+        "ar": "هل يمكنني الجلوس هنا؟"
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "fl-11",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Können Sie mir sagen, ___ ich zum Gate B12 komme?",
+        "ar": "هل يمكنكم أن تخبروني كيف أصل إلى البوابة B12؟"
+      },
+      "options": [
+        "wie",
+        "wohin",
+        "wo",
+        "dass"
+      ],
+      "answer_index": 0,
+      "answer": "wie",
+      "explanation_ar": "نسأل عن الطريقة بـ wie. أما wohin فنسأل بها عن الوجهة، و wo عن المكان نفسه: Wo ist das Gate?",
+      "rule": "indirekte Frage mit wie",
+      "example": {
+        "de": "Können Sie mir sagen, wie ich zum Bahnhof komme?",
+        "ar": "هل يمكنكم أن تخبروني كيف أصل إلى المحطة؟"
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "fl-12",
+      "type": "gap_fill",
+      "skill": "grammar",
+      "sentence": {
+        "de": "Ich habe meinen Anschlussflug ___ (verpassen).",
+        "ar": "فوّت رحلة الربط."
+      },
+      "answer": "verpasst",
+      "explanation_ar": "السابقة ver- غير منفصلة، لذلك لا نضيف ge- في التصريف الثالث: verpassen → verpasst. ونستعمل معه haben.",
+      "rule": "Perfekt ohne ge- (untrennbare Vorsilbe)",
+      "example": {
+        "de": "Wir haben den Bus verpasst.",
+        "ar": "فوّتنا الحافلة."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "fl-13",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Wie viel Gepäck darf ich ___nehmen?",
+        "ar": "كم كمية الأمتعة المسموح لي بأخذها؟"
+      },
+      "options": [
+        "mit",
+        "auf",
+        "an",
+        "ein"
+      ],
+      "answer_index": 0,
+      "answer": "mit",
+      "explanation_ar": "الفعل هو mitnehmen (يأخذ معه)، وفي السؤال يبقى المصدر ملتصقًا: mitnehmen. في الجملة الرئيسية ينفصل: Ich nehme zwei Koffer mit.",
+      "rule": "mitnehmen (trennbares Verb)",
+      "example": {
+        "de": "Ich nehme nur einen Rucksack mit.",
+        "ar": "آخذ حقيبة ظهر واحدة فقط."
+      },
+      "alt_answers": []
+    }
+  ]
+}

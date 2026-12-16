@@ -1,0 +1,462 @@
+{
+  "id": "01-vorstellungsgespraech",
+  "order": 1,
+  "level": "B1",
+  "title": {
+    "de": "Vorstellungsgespräch",
+    "ar": "مقابلة العمل"
+  },
+  "goal": {
+    "de": "Ein Bewerbungsgespräch für eine Ausbildung führen",
+    "ar": "إجراء مقابلة عمل من أجل التكوين المهني (الأوسبيلدونغ)"
+  },
+  "setting": {
+    "de": "Personalabteilung im Hotel Sonnenhof: Bewerbung um eine Ausbildung zum Koch",
+    "ar": "قسم الموارد البشرية في فندق زوننهوف: الترشح لتكوين مهني في الطبخ"
+  },
+  "roles": [
+    {
+      "key": "bewerber",
+      "de": "Yassine, Bewerber",
+      "ar": "ياسين، المترشح"
+    },
+    {
+      "key": "chef",
+      "de": "Herr Baumann, Restaurantleiter",
+      "ar": "السيد باومان، مدير المطعم"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "chef",
+      "de": "Guten Tag, Herr El Amrani. Nehmen Sie bitte Platz. Schön, dass Sie gekommen sind.",
+      "ar": "مرحبًا، السيد المرزوقي. تفضل بالجلوس. من دواعي سرورنا أنك حضرت."
+    },
+    {
+      "speaker": "bewerber",
+      "de": "Guten Tag, Herr Baumann. Vielen Dank für die Einladung. Ich freue mich, dass ich mich persönlich vorstellen darf.",
+      "ar": "مرحبًا، السيد باومان. شكرًا جزيلًا على الدعوة. يسعدني أن أقدم نفسي شخصيًا."
+    },
+    {
+      "speaker": "chef",
+      "de": "Ihre Bewerbung hat uns gut gefallen. Warum möchten Sie gerade Koch werden?",
+      "ar": "أعجبتنا بطلبك. لماذا تريد أن تصبح طاهيًا بالتحديد؟"
+    },
+    {
+      "speaker": "bewerber",
+      "de": "Ich koche seit meiner Kindheit sehr gern. In Marokko habe ich zwei Jahre in einem Restaurant gearbeitet, und jetzt möchte ich das Handwerk richtig lernen.",
+      "ar": "أحب الطبخ منذ طفولتي. عملت في المغرب سنتين في مطعم، والآن أريد أن أتعلم المهنة بشكل صحيح."
+    },
+    {
+      "speaker": "chef",
+      "de": "Gut. Welchen Schulabschluss haben Sie, und wie ist Ihr Deutsch?",
+      "ar": "جيد. ما الشهادة الدراسية التي لديك؟ وكيف مستوى لغتك الألمانية؟"
+    },
+    {
+      "speaker": "bewerber",
+      "de": "Ich habe das Baccalauréat, das ist vergleichbar mit dem Abitur. In Casablanca habe ich einen Deutschkurs bis Niveau B1 besucht und im Januar die B1-Prüfung bestanden.",
+      "ar": "لدي شهادة البكالوريا المغربية، وهي تعادل الأبيتور الألماني. تابعت دورة في اللغة الألمانية بالدار البيضاء حتى مستوى B1، ونجحت في امتحان B1 في يناير."
+    },
+    {
+      "speaker": "chef",
+      "de": "In der Küche ist es oft stressig, besonders am Wochenende. Wie gehen Sie mit Stress um?",
+      "ar": "المطبخ مرهق في كثير من الأحيان، خصوصًا في نهاية الأسبوع. كيف تتعامل مع الضغط؟"
+    },
+    {
+      "speaker": "bewerber",
+      "de": "Ich bleibe ruhig und arbeite Schritt für Schritt. Wenn ich unsicher bin, frage ich lieber einmal mehr nach.",
+      "ar": "أبقى هادئًا وأعمل خطوة بخطوة. وإذا لم أكن متأكدًا، أفضّل أن أسأل مرة أخرى بدل أن أخطئ."
+    },
+    {
+      "speaker": "chef",
+      "de": "Die Ausbildung beginnt am ersten September und dauert drei Jahre. Wären Sie bereit, auch im Frühdienst und am Wochenende zu arbeiten?",
+      "ar": "يبدأ التكوين في الأول من سبتمبر ويستمر ثلاث سنوات. هل تقبل العمل في الوردية الصباحية وفي نهاية الأسبوع أيضًا؟"
+    },
+    {
+      "speaker": "bewerber",
+      "de": "Ja, gern. Ich weiß, dass unregelmäßige Arbeitszeiten in der Gastronomie normal sind.",
+      "ar": "نعم، بكل سرور. أعرف أن أوقات العمل غير المنتظمة أمر عادي في المطاعم."
+    },
+    {
+      "speaker": "chef",
+      "de": "Und was möchten Sie nach der Ausbildung machen?",
+      "ar": "وماذا تريد أن تفعل بعد التكوين؟"
+    },
+    {
+      "speaker": "bewerber",
+      "de": "Am liebsten würde ich im Betrieb bleiben und später den Meister machen. Eine Frage hätte ich noch: Gibt es ein Zimmer im Personalwohnheim?",
+      "ar": "أفضّل أن أبقى في المؤسسة وأحصل لاحقًا على شهادة المايستر. لدي سؤال آخر: هل يوجد سكن للعاملين؟"
+    },
+    {
+      "speaker": "chef",
+      "de": "Ja, das gibt es. Herr Klein von der Personalabteilung schickt Ihnen alle Informationen. Wir melden uns bis Ende der Woche.",
+      "ar": "نعم، يوجد. السيد كلاين من قسم الموارد البشرية سيرسل لك كل المعلومات. سنتصل بك قبل نهاية الأسبوع."
+    },
+    {
+      "speaker": "bewerber",
+      "de": "Das ist gut zu wissen. Vielen Dank für das Gespräch, Herr Baumann. Ich freue mich auf Ihre Nachricht.",
+      "ar": "من الجيد معرفة ذلك. شكرًا جزيلًا على المقابلة، السيد باومان. أنتظر رسالتكم."
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Ich habe mich um die Stelle als Koch beworben.",
+      "ar": "تقدمت بطلب للحصول على وظيفة طاهٍ."
+    },
+    {
+      "de": "Ich freue mich über die Einladung zum Gespräch.",
+      "ar": "يسعدني دعوتكم للمقابلة."
+    },
+    {
+      "de": "Ich möchte mich kurz vorstellen.",
+      "ar": "أريد أن أقدم نفسي باختصار."
+    },
+    {
+      "de": "Ich habe zwei Jahre Berufserfahrung in einem Restaurant.",
+      "ar": "لدي سنتان من الخبرة المهنية في مطعم."
+    },
+    {
+      "de": "Ich habe das Baccalauréat, das ist vergleichbar mit dem Abitur.",
+      "ar": "لدي شهادة البكالوريا، وهي تعادل الأبيتور الألماني.",
+      "note_ar": "لا تقل «Ich habe das Abitur» إذا كانت شهادتك بكالوريا مغربية، لأن صاحب العمل قد يتحقق من المعادلة في قاعدة anabin. الصيغة الصحيحة هي «vergleichbar mit dem Abitur»، أي «مقارَبة بالأبيتور»."
+    },
+    {
+      "de": "Ich habe die B1-Prüfung bestanden.",
+      "ar": "نجحت في امتحان B1."
+    },
+    {
+      "de": "Ich arbeite gern im Team.",
+      "ar": "أحب العمل ضمن فريق."
+    },
+    {
+      "de": "Ich bleibe auch unter Stress ruhig.",
+      "ar": "أبقى هادئًا حتى تحت الضغط."
+    },
+    {
+      "de": "Ich bin bereit, am Wochenende zu arbeiten.",
+      "ar": "أنا مستعد للعمل في نهاية الأسبوع."
+    },
+    {
+      "de": "Ich bin flexibel und lernbereit.",
+      "ar": "أنا مرن ومستعد للتعلم."
+    },
+    {
+      "de": "Meine Stärken sind Geduld und Genauigkeit.",
+      "ar": "نقاط قوتي هي الصبر والدقة."
+    },
+    {
+      "de": "Ich möchte mich weiterbilden.",
+      "ar": "أريد أن أطوّر نفسي مهنيًا."
+    },
+    {
+      "de": "Wann beginnt die Ausbildung?",
+      "ar": "متى يبدأ التكوين؟"
+    },
+    {
+      "de": "Wie sind die Arbeitszeiten?",
+      "ar": "كيف هي أوقات العمل؟"
+    },
+    {
+      "de": "Gibt es eine Wohnmöglichkeit für Auszubildende?",
+      "ar": "هل يوجد سكن للمتدربين؟"
+    },
+    {
+      "de": "Ich hätte noch eine Frage.",
+      "ar": "لدي سؤال آخر."
+    },
+    {
+      "de": "Vielen Dank für das Gespräch.",
+      "ar": "شكرًا جزيلًا على المقابلة."
+    },
+    {
+      "de": "Ich freue mich auf Ihre Antwort.",
+      "ar": "أنتظر ردكم."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "vg-01",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Ich habe mich ___ die Stelle als Koch beworben.",
+        "ar": "تقدمت بطلب للحصول على وظيفة طاهٍ."
+      },
+      "options": [
+        "um",
+        "für",
+        "auf",
+        "an"
+      ],
+      "answer_index": 0,
+      "answer": "um",
+      "explanation_ar": "الفعل sich bewerben (يتقدم بطلب) يأتي دائمًا مع حرف الجر um وحالة النصب: sich um eine Stelle bewerben. حرف für لا يُستعمل مع هذا الفعل.",
+      "rule": "sich bewerben um + Akkusativ",
+      "example": {
+        "de": "Sie hat sich um einen Ausbildungsplatz in der Pflege beworben.",
+        "ar": "تقدمت بطلب للحصول على مقعد تكوين في مجال التمريض."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "vg-02",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Ich freue mich ___ das Gespräch am Montag.",
+        "ar": "أنتظر مقابلة يوم الاثنين بفارغ الصبر."
+      },
+      "options": [
+        "auf",
+        "über",
+        "für",
+        "von"
+      ],
+      "answer_index": 0,
+      "answer": "auf",
+      "explanation_ar": "sich freuen auf تعني انتظار شيء سيحدث في المستقبل بفرح، لذلك نستعمل auf مع المقابلة التي لم تحدث بعد. أما sich freuen über فتعني الفرح بشيء حصل الآن: Ich freue mich über die Einladung.",
+      "rule": "sich freuen auf + Akkusativ (Zukunft)",
+      "example": {
+        "de": "Wir freuen uns auf die Reise im Sommer.",
+        "ar": "ننتظر رحلة الصيف بفارغ الصبر."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "vg-03",
+      "type": "gap_fill",
+      "skill": "grammar",
+      "sentence": {
+        "de": "Ich habe die Prüfung im Januar ___ (bestehen).",
+        "ar": "نجحت في الامتحان في يناير."
+      },
+      "answer": "bestanden",
+      "explanation_ar": "في الزمن الماضي (Perfekt) نستعمل haben مع الفعل bestehen، وتصريفه الثالث هو bestanden لأنه فعل قوي. التركيب: ich habe ... bestanden.",
+      "rule": "Perfekt: haben + Partizip II (starkes Verb)",
+      "example": {
+        "de": "Er hat die Fahrprüfung beim ersten Mal bestanden.",
+        "ar": "نجح في امتحان السياقة من المرة الأولى."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "vg-04",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Am liebsten ___ ich später den Meister machen.",
+        "ar": "أفضّل أن أحصل لاحقًا على شهادة المايستر."
+      },
+      "options": [
+        "würde",
+        "werde",
+        "wurde",
+        "wird"
+      ],
+      "answer_index": 0,
+      "answer": "würde",
+      "explanation_ar": "للتعبير عن رغبة مهذبة نستعمل صيغة الشرط الثاني: würde + المصدر في نهاية الجملة. werde تعني سوف (مستقبل) و wurde تعني أصبح (ماضٍ)، ولا تعبّران عن الرغبة.",
+      "rule": "Konjunktiv II: würde + Infinitiv",
+      "example": {
+        "de": "Am liebsten würde ich in Deutschland arbeiten.",
+        "ar": "أفضّل أن أعمل في ألمانيا."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "vg-05",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Ich bin bereit, ___ Wochenende zu arbeiten.",
+        "ar": "أنا مستعد للعمل في نهاية الأسبوع."
+      },
+      "options": [
+        "am",
+        "im",
+        "an",
+        "zum"
+      ],
+      "answer_index": 0,
+      "answer": "am",
+      "explanation_ar": "أيام الأسبوع ونهاية الأسبوع تأخذ am: am Montag, am Wochenende. أما im فتُستعمل مع الشهور والفصول: im Januar, im Sommer.",
+      "rule": "Zeitangabe: am + Wochentag / am Wochenende",
+      "example": {
+        "de": "Am Samstag habe ich keine Zeit.",
+        "ar": "يوم السبت ليس لدي وقت."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "vg-06",
+      "type": "gap_fill",
+      "skill": "grammar",
+      "sentence": {
+        "de": "Die Ausbildung dauert drei Jahre. ___ der Ausbildung möchte ich im Betrieb bleiben.",
+        "ar": "التكوين يستمر ثلاث سنوات. بعد التكوين أريد أن أبقى في المؤسسة."
+      },
+      "answer": "Nach",
+      "explanation_ar": "للتعبير عن «بعد» نستعمل nach مع حالة الجر (Dativ): nach der Ausbildung. وهي عكس vor (قبل).",
+      "rule": "nach + Dativ (zeitlich)",
+      "example": {
+        "de": "Nach dem Studium sucht er eine Stelle.",
+        "ar": "بعد الدراسة يبحث عن وظيفة."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "vg-07",
+      "type": "gap_fill",
+      "skill": "grammar",
+      "sentence": {
+        "de": "Ich habe zwei Jahre in einem Restaurant ___ (arbeiten).",
+        "ar": "عملت سنتين في مطعم."
+      },
+      "answer": "gearbeitet",
+      "explanation_ar": "الأفعال الضعيفة تكوّن التصريف الثالث بـ ge + جذر الفعل + t: arbeiten → gearbeitet. ونستعمل معها haben لأن الفعل لا يدل على انتقال من مكان إلى آخر.",
+      "rule": "Perfekt: haben + ge-...-t (schwache Verben)",
+      "example": {
+        "de": "Sie hat drei Jahre in einem Hotel gearbeitet.",
+        "ar": "عملت ثلاث سنوات في فندق."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "vg-08",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "___ ich unsicher bin, frage ich lieber nach.",
+        "ar": "إذا لم أكن متأكدًا، أفضّل أن أسأل."
+      },
+      "options": [
+        "Wenn",
+        "Dass",
+        "Ob",
+        "Damit"
+      ],
+      "answer_index": 0,
+      "answer": "Wenn",
+      "explanation_ar": "wenn تعني «إذا / عندما» وتفتح جملة ثانوية يأتي الفعل في نهايتها: ... ich unsicher bin. dass و ob و damit لا تعطي معنى الشرط هنا.",
+      "rule": "Konditionalsatz mit wenn (Verb am Satzende)",
+      "example": {
+        "de": "Wenn ich Zeit habe, komme ich mit.",
+        "ar": "إذا كان عندي وقت، سآتي معك."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "vg-09",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Können Sie mir sagen, ___ die Ausbildung beginnt? – Am ersten September.",
+        "ar": "هل يمكن أن تخبرني متى يبدأ التكوين؟ – في الأول من سبتمبر."
+      },
+      "options": [
+        "wann",
+        "wenn",
+        "dass",
+        "ob"
+      ],
+      "answer_index": 0,
+      "answer": "wann",
+      "explanation_ar": "السؤال غير المباشر يحتفظ بأداة الاستفهام: wann تعني «متى». wenn تعني «إذا» ولا تُستعمل للسؤال عن الوقت، و ob تُستعمل للسؤال بنعم أو لا.",
+      "rule": "indirekte Frage mit Fragewort",
+      "example": {
+        "de": "Können Sie mir sagen, wann der Kurs anfängt?",
+        "ar": "هل يمكن أن تخبرني متى تبدأ الدورة؟"
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "vg-10",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Ich interessiere mich sehr ___ die Gastronomie.",
+        "ar": "أهتم كثيرًا بمجال المطاعم."
+      },
+      "options": [
+        "für",
+        "an",
+        "auf",
+        "um"
+      ],
+      "answer_index": 0,
+      "answer": "für",
+      "explanation_ar": "الفعل sich interessieren يأتي مع für + حالة النصب: sich für etwas interessieren. هذا مثل sich bewerben um، فكل فعل له حرف جر ثابت يجب حفظه.",
+      "rule": "sich interessieren für + Akkusativ",
+      "example": {
+        "de": "Er interessiert sich für Technik.",
+        "ar": "يهتم بالتقنية."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "vg-11",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Ich hoffe, ___ ich die Stelle bekomme.",
+        "ar": "أتمنى أن أحصل على الوظيفة."
+      },
+      "options": [
+        "dass",
+        "wer",
+        "ob",
+        "weil"
+      ],
+      "answer_index": 0,
+      "answer": "dass",
+      "explanation_ar": "بعد أفعال مثل hoffen و glauben و sagen نستعمل dass ويأتي الفعل في آخر الجملة: ..., dass ich die Stelle bekomme. أما wenn فتفيد الشرط.",
+      "rule": "dass-Satz nach hoffen / glauben / sagen",
+      "example": {
+        "de": "Ich hoffe, dass wir uns bald sehen.",
+        "ar": "أتمنى أن نلتقي قريبًا."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "vg-12",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Ich lerne ___ drei Jahren Deutsch.",
+        "ar": "أتعلم الألمانية منذ ثلاث سنوات."
+      },
+      "options": [
+        "seit",
+        "vor",
+        "für",
+        "in"
+      ],
+      "answer_index": 0,
+      "answer": "seit",
+      "explanation_ar": "seit تعني «منذ» وتُستعمل مع مدة مستمرة حتى الآن، مع حالة الجر: seit drei Jahren. أما vor فتعني «قبل» مع حدث انتهى: vor drei Jahren (قبل ثلاث سنوات).",
+      "rule": "seit + Dativ (Zeitraum bis jetzt)",
+      "example": {
+        "de": "Sie wohnt seit zwei Jahren in München.",
+        "ar": "تسكن في ميونخ منذ سنتين."
+      },
+      "alt_answers": []
+    },
+    {
+      "id": "vg-13",
+      "type": "gap_fill",
+      "skill": "grammar",
+      "sentence": {
+        "de": "Ich bin im Januar nach Deutschland ___ (fliegen).",
+        "ar": "سافرت إلى ألمانيا في يناير."
+      },
+      "answer": "geflogen",
+      "explanation_ar": "أفعال الحركة مثل fliegen و gehen و fahren تكوّن الماضي مع sein + التصريف الثالث: ich bin ... geflogen. لأن الفعل يدل على انتقال من مكان إلى آخر.",
+      "rule": "Perfekt mit sein bei Bewegungsverben",
+      "example": {
+        "de": "Wir sind letztes Jahr nach Berlin gefahren.",
+        "ar": "سافرنا إلى برلين العام الماضي."
+      },
+      "alt_answers": []
+    }
+  ]
+}
