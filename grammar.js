@@ -17,7 +17,7 @@
 (function () {
   'use strict';
 /* ltrNum — يحمي الأرقام والنسب داخل جملة عربية من قلب الاتجاه */
-function ltrNum(s) { return '<span dir="ltr" style="display:inline-block">' + s + '</span>'; }
+function ltrNum(s) { return '<span dir="ltr" style="display:inline-block;white-space:nowrap">' + s + '</span>'; }
 
   var STYLE_ID = 'grammar-style';
   var XP_PER_TOPIC = 10;
