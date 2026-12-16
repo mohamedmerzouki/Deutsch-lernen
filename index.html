@@ -479,6 +479,7 @@ ol.tight li{margin-bottom:4px}
   تعلّم الألمانية بالبطاقات • صُنع للمغاربة المقبلين على الأوسبيلدونغ 🇲🇦🇩🇪<br>
   يعمل دون إنترنت بعد أول زيارة • ausbildungmorocco.com
 </footer>
+<script src="srs.js"></script>
 <script src="images-data.js"></script>
 <script src="games.js"></script>
 <script src="placement.js"></script>
@@ -888,6 +889,14 @@ function loadStore() {
   return defaultStore();
 }
 let store = loadStore();
+/* المحرّك الجديد: كنحوّلوا التقدم القديم (deKarten.v1) ونتائج المواقف مرة وحدة،
+   باش حتى واحد ما يضيع ليه ما حفظ. */
+if (window.Srs) {
+  window.Srs.migrateWords(store.words);
+  if (window.Scenarios && typeof window.Scenarios.results === 'function') {
+    try { window.Srs.migrateExercises(window.Scenarios.results()); } catch (e) {}
+  }
+}
 /* السلسلة = أيام متتالية فيها مراجعة. إذا كان آخر يوم مراجعة ماشي اليوم ولا البارح،
    العدد المحفوظ ماشي سلسلة حالية: كنحفظوه كأفضل سلسلة، والعداد كيرجع ل0. */
 function reconcileStreak() {
@@ -910,6 +919,13 @@ function saveStore() {
   try { if (typeof window.__authSyncStore === 'function') window.__authSyncStore(); } catch (e) {}
 }
 function wstate(id) {
+  /* المحرّك هو المصدر: إلا عندو عنصر لهاد الكلمة كنقراو منو،
+     وإلا كنرجعو للمخزن القديم (باش الاستيراد والبيانات القديمة يبقاو خدامين). */
+  if (window.Srs) {
+    const s = window.Srs.strength('w:' + id);
+    const d = window.Srs.due('w:' + id);
+    if (s > 0 || d > 0) return { l: s, d: d };
+  }
   return store.words[id] || { l: 0, d: 0 };
 }
 function setState(id, st) { store.words[id] = st; saveStore(); }
@@ -1311,6 +1327,10 @@ function importProgressFile(file) {
     }
     replaceStore(incoming);
     saveStore();
+    /* المحرّك كيتبنى من جديد على أساس الملف المستورد */
+    if (window.Srs) {
+      try { window.Srs.reset(); window.Srs.migrateWords(store.words); } catch (e) {}
+    }
     reconcileStreak();
     saveStore();
     renderHome();
@@ -1615,7 +1635,15 @@ function buildQueue(mode) {
   const now = Date.now();
   let ids = [];
   if (mode === 'due') {
-    ids = WORDS.filter(function (w) { return isDue(w.id, now); }).map(function (w) { return w.id; });
+    var dueIds = WORDS.filter(function (w) { return isDue(w.id, now); }).map(function (w) { return w.id; });
+    if (window.Srs) {
+      /* ترتيب المحرّك: اللي فاتو الموعد أقدم أولاً، وبعدو الأضعف قوة —
+         الكلمات المنسية كترجع قبل، والباقي كيبقى عشوائي. */
+      ids = window.Srs.dueKeys(dueIds.map(function (i) { return 'w:' + i; }))
+        .map(function (k) { return Number(k.slice(2)); });
+      return ids.slice(0, 20);
+    }
+    ids = dueIds;
   } else if (mode === 'all') {
     ids = WORDS.map(function (w) { return w.id; });
   } else if (mode === 'fav') {
@@ -1713,15 +1741,16 @@ function grade(knew) {
   if (!session) return;
   const id = session.queue[session.pos];
   const st = wstate(id);
+  const rec = window.Srs ? window.Srs.record('w:' + id, knew) : null;
   if (knew) {
-    const nl = Math.min(st.l + 1, 5);
-    setState(id, { l: nl, d: Date.now() + INTERVALS[nl] });
+    const nl = rec ? rec.strength : Math.min(st.l + 1, 5);
+    setState(id, { l: nl, d: rec ? rec.due : Date.now() + INTERVALS[nl] });
     session.known += 1;
     session.xp += XP_PER_CORRECT;
     addXP(XP_PER_CORRECT);
     session.pos += 1;
   } else {
-    setState(id, { l: 0, d: Date.now() });
+    setState(id, { l: rec ? rec.strength : 0, d: rec ? rec.due : Date.now() });
     session.unknown += 1;
     const rq = session.requeues[id] || 0;
     if (rq < 2) {
@@ -1903,6 +1932,18 @@ function renderQuestion() {
     });
   }
 }
+/* شرح الغلط فالمفردات: الجواب الصحيح + المثال + تنبيه صادق إلا ما كانتش قاعدة مكتوبة */
+function wordWhyHtml(w) {
+  var out = '<p class="muted" style="margin:6px 0 0"><span dir="ltr"><b>' + esc(deFull(w)) + '</b></span> = ' + esc(w.ar) + '</p>';
+  if (w.ex) {
+    out += '<p class="muted" style="margin:4px 0 0"><span dir="ltr">' + esc(w.ex) + '</span><br>' + esc(w.exAr || '') + '</p>';
+  }
+  out += '<p class="muted" style="margin:6px 0 0;font-size:13px">ما كاينش شرح مكتوب لهاد الكلمة فالتطبيق — المثال فوق كيوضّح الاستعمال.</p>';
+  return out;
+}
+function recordWordAnswer(w, ok) {
+  if (window.Srs && w && typeof w.id !== 'undefined') window.Srs.record('w:' + w.id, ok);
+}
 function answerQuiz(btn) {
   const q = quiz.qs[quiz.pos];
   const chosen = btn.getAttribute('data-opt');
@@ -1912,14 +1953,14 @@ function answerQuiz(btn) {
     if (b.getAttribute('data-opt') === q.answer) b.classList.add('correct');
     else if (b === btn) b.classList.add('wrong');
   });
+  recordWordAnswer(q.w, correct);
   if (correct) {
     quiz.score += 1;
     addXP(XP_PER_CORRECT);
     el('qFeed').innerHTML = '<p style="color:var(--green);font-weight:700"><svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg> صحيح! +10 نقاط XP.</p>';
   } else {
     quiz.mistakes.push(q);
-    el('qFeed').innerHTML = '<p style="color:var(--red);font-weight:700"><svg class="i-no" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> الجواب الصحيح: <b>' + esc(q.answer) + '</b></p>' +
-      '<p class="muted"><span dir="ltr">' + esc(deFull(q.w)) + '</span> = ' + esc(q.w.ar) + '</p>';
+    el('qFeed').innerHTML = '<p style="color:var(--red);font-weight:700"><svg class="i-no" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> الجواب الصحيح: <b>' + esc(q.answer) + '</b></p>' + wordWhyHtml(q.w);
   }
   markReviewed();
   touchStreak();
@@ -1936,13 +1977,14 @@ function answerTyping() {
   const correct = typingCorrect(val, q.w);
   input.disabled = true;
   el('btnSubmitType').disabled = true;
+  recordWordAnswer(q.w, correct);
   if (correct) {
     quiz.score += 1;
     addXP(XP_PER_CORRECT);
     el('qFeed').innerHTML = '<p style="color:var(--green);font-weight:700"><svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg> صحيح! +10 نقاط XP.<br>الكلمة: <span dir="ltr"><b>' + esc(deFull(q.w)) + '</b></span></p>';
   } else {
     quiz.mistakes.push(q);
-    el('qFeed').innerHTML = '<p style="color:var(--red);font-weight:700"><svg class="i-no" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> الجواب الصحيح: <span dir="ltr"><b>' + esc(deFull(q.w)) + '</b></span> = ' + esc(q.w.ar) + '</p>';
+    el('qFeed').innerHTML = '<p style="color:var(--red);font-weight:700"><svg class="i-no" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> الجواب الصحيح: <span dir="ltr"><b>' + esc(deFull(q.w)) + '</b></span> = ' + esc(q.w.ar) + '</p>' + wordWhyHtml(q.w);
   }
   markReviewed();
   touchStreak();
