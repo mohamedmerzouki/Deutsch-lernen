@@ -1,0 +1,450 @@
+{
+  "id": "03-arztbesuch",
+  "order": 3,
+  "level": "B1",
+  "title": {
+    "de": "Beim Arzt",
+    "ar": "عند الطبيب"
+  },
+  "goal": {
+    "de": "Symptome beschreiben, einen Termin bekommen und eine Krankmeldung verstehen",
+    "ar": "وصف الأعراض والحصول على موعد وفهم شهادة المرض"
+  },
+  "setting": {
+    "de": "Praxis von Frau Dr. Weber, morgens ohne Termin",
+    "ar": "عيادة الدكتورة فيبر، في الصباح بدون موعد مسبق"
+  },
+  "roles": [
+    {
+      "key": "patient",
+      "de": "Patient",
+      "ar": "المريض"
+    },
+    {
+      "key": "mfa",
+      "de": "Frau Kern, Arzthelferin",
+      "ar": "السيدة كيرن، مساعدة الطبيبة"
+    },
+    {
+      "key": "arzt",
+      "de": "Frau Dr. Weber",
+      "ar": "الدكتورة فيبر"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "mfa",
+      "de": "Guten Morgen. Haben Sie einen Termin?",
+      "ar": "صباح الخير. هل عندك موعد؟"
+    },
+    {
+      "speaker": "patient",
+      "de": "Guten Morgen. Nein, leider nicht. Ich fühle mich seit drei Tagen sehr schlecht.",
+      "ar": "صباح الخير. لا، للأسف. أشعر بحالة سيئة جدًا منذ ثلاثة أيام."
+    },
+    {
+      "speaker": "mfa",
+      "de": "Was fehlt Ihnen denn?",
+      "ar": "ما الذي يؤلمك؟"
+    },
+    {
+      "speaker": "patient",
+      "de": "Ich habe Halsschmerzen und Fieber. Gestern waren es 38,5 Grad.",
+      "ar": "عندي ألم في الحلق وحمى. أمس كانت الحرارة 38,5 درجة."
+    },
+    {
+      "speaker": "mfa",
+      "de": "Gut. Setzen Sie sich bitte ins Wartezimmer, die Ärztin kommt gleich. Ihre Versichertenkarte brauche ich noch.",
+      "ar": "حسنًا. تفضل بالجلوس في غرفة الانتظار، الطبيبة ستأتي بعد قليل. أحتاج أيضًا بطاقة التأمين الصحي."
+    },
+    {
+      "speaker": "patient",
+      "de": "Hier bitte. Ich bin bei der AOK versichert.",
+      "ar": "تفضلي. أنا مؤمّن عند صندوق AOK."
+    },
+    {
+      "speaker": "arzt",
+      "de": "Guten Tag, Herr El Amrani. Kommen Sie bitte herein. Seit wann haben Sie die Beschwerden?",
+      "ar": "مرحبًا، السيد المرزوقي. تفضل بالدخول. منذ متى لديك هذه الأعراض؟"
+    },
+    {
+      "speaker": "patient",
+      "de": "Seit Montag. Zuerst tat nur der Hals weh, aber jetzt ist auch die Nase zu und ich huste viel.",
+      "ar": "منذ الاثنين. في البداية كان الحلق فقط يؤلمني، أما الآن فأنفي مسدود وأسعل كثيرًا."
+    },
+    {
+      "speaker": "arzt",
+      "de": "Haben Sie Allergien oder nehmen Sie Medikamente?",
+      "ar": "هل عندك حساسية أو تتناول أدوية؟"
+    },
+    {
+      "speaker": "patient",
+      "de": "Keine Allergien. Ich nehme nur manchmal Tabletten gegen Kopfschmerzen.",
+      "ar": "لا حساسية. آخذ فقط أحيانًا حبوبًا ضد الصداع."
+    },
+    {
+      "speaker": "arzt",
+      "de": "Ich höre Sie mal ab ... Sie haben eine Erkältung, die Lunge ist frei. Ich verschreibe Ihnen ein Nasenspray und etwas gegen das Fieber.",
+      "ar": "سأفحص صدرك بالسمع... عندك زكام، والرئتان سليمتان. سأصف لك بخاخًا للأنف وشيئًا ضد الحمى."
+    },
+    {
+      "speaker": "patient",
+      "de": "Muss ich zu Hause bleiben?",
+      "ar": "هل يجب أن أبقى في البيت؟"
+    },
+    {
+      "speaker": "arzt",
+      "de": "Ja, bleiben Sie drei Tage im Bett und trinken Sie viel. Ich schreibe Sie bis Freitag krank. Die Krankmeldung bekommen Sie vorne am Empfang.",
+      "ar": "نعم، ابقَ في السرير ثلاثة أيام واشرب كثيرًا. سأكتب لك شهادة مرض حتى الجمعة. تحصل عليها في الاستقبال."
+    },
+    {
+      "speaker": "patient",
+      "de": "Vielen Dank, Frau Doktor. Auf Wiedersehen.",
+      "ar": "شكرًا جزيلًا، دكتورة. إلى اللقاء."
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Ich brauche einen Termin.",
+      "ar": "أحتاج موعدًا."
+    },
+    {
+      "de": "Ich habe einen Termin um zehn Uhr.",
+      "ar": "عندي موعد في الساعة العاشرة."
+    },
+    {
+      "de": "Ich fühle mich nicht gut.",
+      "ar": "لا أشعر أنني بحال جيدة."
+    },
+    {
+      "de": "Mir ist schlecht.",
+      "ar": "أشعر بالغثيان."
+    },
+    {
+      "de": "Ich habe Fieber und Halsschmerzen.",
+      "ar": "عندي حمى وألم في الحلق."
+    },
+    {
+      "de": "Seit wann haben Sie die Beschwerden?",
+      "ar": "منذ متى لديك هذه الأعراض؟"
+    },
+    {
+      "de": "Ich habe seit drei Tagen Kopfschmerzen.",
+      "ar": "عندي صداع منذ ثلاثة أيام."
+    },
+    {
+      "de": "Hier ist meine Versichertenkarte.",
+      "ar": "هذه بطاقة التأمين الصحي."
+    },
+    {
+      "de": "Ich bin bei der AOK versichert.",
+      "ar": "أنا مؤمّن عند صندوق AOK."
+    },
+    {
+      "de": "Ich habe keine Allergien.",
+      "ar": "ليس عندي حساسية."
+    },
+    {
+      "de": "Ich nehme Tabletten gegen Kopfschmerzen.",
+      "ar": "آخذ حبوبًا ضد الصداع."
+    },
+    {
+      "de": "Tut das weh?",
+      "ar": "هل هذا يؤلم؟"
+    },
+    {
+      "de": "Der Arzt verschreibt Ihnen ein Medikament.",
+      "ar": "الطبيب يصف لك دواءً."
+    },
+    {
+      "de": "Nehmen Sie die Tabletten dreimal täglich.",
+      "ar": "تناول الحبوب ثلاث مرات يوميًا."
+    },
+    {
+      "de": "Bleiben Sie im Bett und trinken Sie viel.",
+      "ar": "ابقَ في السرير واشرب كثيرًا."
+    },
+    {
+      "de": "Ich schreibe Sie krank.",
+      "ar": "سأكتب لك شهادة مرض."
+    },
+    {
+      "de": "Ich brauche eine Krankmeldung für meinen Arbeitgeber.",
+      "ar": "أحتاج شهادة مرض لصاحب العمل."
+    },
+    {
+      "de": "Gute Besserung!",
+      "ar": "شفاءً عاجلًا!"
+    },
+    {
+      "de": "Wann soll ich wiederkommen?",
+      "ar": "متى يجب أن أعود؟"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ar-01",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Ich fühle ___ seit drei Tagen schlecht.",
+        "ar": "أشعر بحالة سيئة منذ ثلاثة أيام."
+      },
+      "options": [
+        "mich",
+        "mir",
+        "ich",
+        "sich"
+      ],
+      "answer_index": 0,
+      "answer": "mich",
+      "explanation_ar": "sich fühlen فعل انعكاسي يأخذ حالة النصب: ich fühle mich. أما mir فهي حالة الجر ولا تصلح مع هذا الفعل.",
+      "rule": "sich fühlen + Akkusativ (reflexiv)",
+      "example": {
+        "de": "Fühlst du dich besser?",
+        "ar": "هل تشعر بتحسن؟"
+      }
+    },
+    {
+      "id": "ar-02",
+      "type": "gap_fill",
+      "skill": "grammar",
+      "sentence": {
+        "de": "___ wann haben Sie die Beschwerden? – Seit Montag.",
+        "ar": "منذ متى لديك هذه الأعراض؟ – منذ الاثنين."
+      },
+      "answer": "Seit",
+      "explanation_ar": "السؤال عن بداية مدة مستمرة يكون بـ seit wann، والجواب يكون أيضًا بـ seit + حالة الجر: seit Montag, seit drei Tagen.",
+      "rule": "seit + Dativ bei Zeitraum",
+      "example": {
+        "de": "Seit wann wohnen Sie in Deutschland?",
+        "ar": "منذ متى تسكن في ألمانيا؟"
+      }
+    },
+    {
+      "id": "ar-03",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Ich bin ___ der AOK versichert.",
+        "ar": "أنا مؤمّن عند صندوق AOK."
+      },
+      "options": [
+        "bei",
+        "in",
+        "an",
+        "auf"
+      ],
+      "answer_index": 0,
+      "answer": "bei",
+      "explanation_ar": "نقول versichert bei einer Krankenkasse، أي «مؤمّن عند صندوق التأمين الصحي»، و bei تأخذ حالة الجر.",
+      "rule": "versichert sein bei + Dativ",
+      "example": {
+        "de": "Sie ist bei ihrer Mutter versichert.",
+        "ar": "هي مؤمّنة عند والدتها."
+      }
+    },
+    {
+      "id": "ar-04",
+      "type": "gap_fill",
+      "skill": "grammar",
+      "sentence": {
+        "de": "Der Arzt verschreibt mir Tabletten ___ das Fieber.",
+        "ar": "الطبيب يصف لي حبوبًا ضد الحمى."
+      },
+      "answer": "gegen",
+      "explanation_ar": "الدواء ضد شيء ما يُعبَّر عنه بـ gegen + حالة النصب: Tabletten gegen Fieber, etwas gegen Kopfschmerzen.",
+      "rule": "Medikamente gegen + Akkusativ",
+      "example": {
+        "de": "Hast du etwas gegen Husten?",
+        "ar": "هل عندك شيء ضد السعال؟"
+      }
+    },
+    {
+      "id": "ar-05",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Ich habe einen Termin ___ zehn Uhr.",
+        "ar": "عندي موعد في الساعة العاشرة."
+      },
+      "options": [
+        "um",
+        "in",
+        "an",
+        "auf"
+      ],
+      "answer_index": 0,
+      "answer": "um",
+      "explanation_ar": "الساعة الزمنية تأخذ um: um zehn Uhr. لا نستعمل in للساعة المحددة.",
+      "rule": "Uhrzeit mit um",
+      "example": {
+        "de": "Der Termin ist um halb neun.",
+        "ar": "الموعد في الثامنة والنصف."
+      }
+    },
+    {
+      "id": "ar-06",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Mir ___ schlecht. Ich glaube, ich muss mich übergeben.",
+        "ar": "أشعر بالغثيان. أظن أنني سأتقيأ."
+      },
+      "options": [
+        "ist",
+        "bin",
+        "hat",
+        "wird"
+      ],
+      "answer_index": 0,
+      "answer": "ist",
+      "explanation_ar": "التعبير الألماني للغثيان هو Mir ist schlecht أو Mir ist übel، مع ضمير الجر mir والفعل ist. لا نقول Ich bin schlecht.",
+      "rule": "unpersönliche Wendung: mir ist schlecht/übel",
+      "example": {
+        "de": "Mir ist übel, ich brauche frische Luft.",
+        "ar": "أشعر بالغثيان، أحتاج هواءً نقيًا."
+      }
+    },
+    {
+      "id": "ar-07",
+      "type": "gap_fill",
+      "skill": "grammar",
+      "sentence": {
+        "de": "Ich bleibe heute zu Hause, ___ ich Fieber habe.",
+        "ar": "أبقى في البيت اليوم لأن عندي حمى."
+      },
+      "answer": "weil",
+      "explanation_ar": "weil تعني «لأن» وتفتح جملة ثانوية يأتي الفعل في نهايتها: ..., weil ich Fieber habe. ولو استعملنا denn لوجب أن يبقى الفعل في المكان الثاني: denn ich habe Fieber.",
+      "rule": "Kausalsatz mit weil (Verb am Satzende)",
+      "example": {
+        "de": "Ich gehe nicht zur Arbeit, weil ich krank bin.",
+        "ar": "لا أذهب إلى العمل لأنني مريض."
+      }
+    },
+    {
+      "id": "ar-08",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Nehmen Sie die Tabletten dreimal ___ nach dem Essen.",
+        "ar": "تناول الحبوب ثلاث مرات يوميًا بعد الأكل."
+      },
+      "options": [
+        "täglich",
+        "Tag",
+        "Tages",
+        "tagen"
+      ],
+      "answer_index": 0,
+      "answer": "täglich",
+      "explanation_ar": "täglich ظرف يعني «يوميًا» ولا يتغير. أما Tag فهو اسم (اليوم) ولا يصلح في هذا الموضع.",
+      "rule": "Adverb täglich",
+      "example": {
+        "de": "Ich gehe täglich eine halbe Stunde spazieren.",
+        "ar": "أتمشى نصف ساعة يوميًا."
+      }
+    },
+    {
+      "id": "ar-09",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Die Ärztin sagt, ich ___ drei Tage im Bett bleiben.",
+        "ar": "الطبيبة تقول إنني يجب أن أبقى في السرير ثلاثة أيام."
+      },
+      "options": [
+        "soll",
+        "sollst",
+        "sollte ich",
+        "sollen"
+      ],
+      "answer_index": 0,
+      "answer": "soll",
+      "explanation_ar": "لنقل طلب شخص آخر نستعمل sollen: Die Ärztin sagt, ich soll ... bleiben. الفعل soll يأتي في المكان الثاني لأن الجملة بعد sagt جملة رئيسية، والفاعل ich هو المتكلم.",
+      "rule": "indirekte Aufforderung mit sollen",
+      "example": {
+        "de": "Mein Chef sagt, ich soll früher kommen.",
+        "ar": "مديري يقول إنني يجب أن آتي أبكر."
+      }
+    },
+    {
+      "id": "ar-10",
+      "type": "gap_fill",
+      "skill": "vocabulary",
+      "sentence": {
+        "de": "Ich brauche eine ___ für meinen Arbeitgeber.",
+        "ar": "أحتاج شهادة مرض لصاحب العمل."
+      },
+      "answer": "Krankmeldung",
+      "explanation_ar": "Krankmeldung هي الورقة التي تثبت المرض لصاحب العمل، وتُسمى أيضًا Arbeitsunfähigkeitsbescheinigung (AU).",
+      "rule": "Wortschatz: die Krankmeldung",
+      "example": {
+        "de": "Die Krankmeldung muss ich am ersten Tag abgeben.",
+        "ar": "يجب أن أسلّم شهادة المرض في اليوم الأول."
+      }
+    },
+    {
+      "id": "ar-11",
+      "type": "multiple_choice",
+      "skill": "vocabulary",
+      "question": {
+        "de": "Tut das ___?",
+        "ar": "هل هذا يؤلم؟"
+      },
+      "options": [
+        "weh",
+        "weht",
+        "Schmerz",
+        "wehe"
+      ],
+      "answer_index": 0,
+      "answer": "weh",
+      "explanation_ar": "التعبير هو wehtun، وفي السؤال ينفصل الفعل: Tut das weh? كلمة weh جزء من الفعل ولا تُصرّف.",
+      "rule": "Wendung: wehtun (tut weh)",
+      "example": {
+        "de": "Mein Kopf tut weh.",
+        "ar": "رأسي يؤلمني."
+      }
+    },
+    {
+      "id": "ar-12",
+      "type": "gap_fill",
+      "skill": "grammar",
+      "sentence": {
+        "de": "Ich habe mich stark ___ (erkälten).",
+        "ar": "أصبت بزكام قوي."
+      },
+      "answer": "erkältet",
+      "explanation_ar": "الأفعال التي تبدأ بسابقة غير منفصلة مثل er- أو be- أو ver- لا تأخذ ge- في التصريف الثالث: erkälten → erkältet. ونستعمل معها haben.",
+      "rule": "Perfekt ohne ge- (untrennbare Vorsilbe)",
+      "example": {
+        "de": "Sie hat sich bei dem Regen erkältet.",
+        "ar": "أصيبت بالزكام بسبب المطر."
+      }
+    },
+    {
+      "id": "ar-13",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Wann soll ich ___?",
+        "ar": "متى يجب أن أعود؟"
+      },
+      "options": [
+        "wiederkommen",
+        "wieder kommen",
+        "kommen wieder",
+        "wiedergekommen"
+      ],
+      "answer_index": 0,
+      "answer": "wiederkommen",
+      "explanation_ar": "في صيغة المصدر يبقى الفعل المنفصل ملتصقًا: wiederkommen. الانفصال يحدث فقط في الجملة الرئيسية: Ich komme morgen wieder.",
+      "rule": "trennbare Verben: Infinitiv zusammen",
+      "example": {
+        "de": "Ich muss morgen wiederkommen.",
+        "ar": "يجب أن أعود غدًا."
+      }
+    }
+  ]
+}

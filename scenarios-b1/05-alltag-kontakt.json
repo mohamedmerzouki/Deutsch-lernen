@@ -1,0 +1,472 @@
+{
+  "id": "05-alltag-kontakt",
+  "order": 5,
+  "level": "B1",
+  "title": {
+    "de": "Alltag mit Nachbarn: Telefon, Termine, Small Talk",
+    "ar": "الحياة اليومية مع الجيران: الهاتف والمواعيد والحديث العابر"
+  },
+  "goal": {
+    "de": "Am Telefon höflich sprechen, Termine abmachen und Small Talk mit Nachbarn führen",
+    "ar": "التحدث بأدب في الهاتف وترتيب المواعيد والحديث العابر مع الجيران"
+  },
+  "setting": {
+    "de": "Telefongespräch zwischen Nachbarn im selben Haus, abends",
+    "ar": "مكالمة هاتفية بين جارين في نفس العمارة، في المساء"
+  },
+  "roles": [
+    {
+      "key": "nachbar",
+      "de": "Nachbar",
+      "ar": "الجار"
+    },
+    {
+      "key": "nachbarin",
+      "de": "Frau Sahin, Nachbarin aus dem dritten Stock",
+      "ar": "السيدة شاهين، الجارة من الطابق الثالث"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "nachbarin",
+      "de": "Hallo, hier ist Sahin aus dem dritten Stock. Störe ich gerade?",
+      "ar": "مرحبًا، أنا شاهين من الطابق الثالث. هل أزعجك الآن؟"
+    },
+    {
+      "speaker": "nachbar",
+      "de": "Hallo Frau Sahin, nein, gar nicht. Ich bin gerade zu Hause.",
+      "ar": "مرحبًا السيدة شاهين، لا، أبدًا. أنا في البيت الآن."
+    },
+    {
+      "speaker": "nachbarin",
+      "de": "Gut. Ein Paket für Sie wurde bei mir abgegeben. Der Bote hat geklingelt, aber Sie waren nicht da.",
+      "ar": "جيد. تُرك عندي طرد لك. عامل التوصيل قرع الجرس لكنك لم تكن موجودًا."
+    },
+    {
+      "speaker": "nachbar",
+      "de": "Ach, danke, dass Sie Bescheid sagen. Ich hole es gleich ab. Ist es groß?",
+      "ar": "آه، شكرًا لأنك أخبرتني. سآتي لأخذه حالًا. هل هو كبير؟"
+    },
+    {
+      "speaker": "nachbarin",
+      "de": "Nein, ein kleiner Karton. Ich bin bis sechs Uhr zu Hause.",
+      "ar": "لا، علبة صغيرة. سأكون في البيت حتى السادسة."
+    },
+    {
+      "speaker": "nachbar",
+      "de": "Super, ich komme in zehn Minuten runter. Übrigens: Am Samstag machen wir im Hof ein kleines Fest. Kommen Sie auch?",
+      "ar": "رائع، سأنزل بعد عشر دقائق. بالمناسبة: يوم السبت نقيم حفلة صغيرة في الفناء. هل ستأتين أيضًا؟"
+    },
+    {
+      "speaker": "nachbarin",
+      "de": "Oh, schön. Um wie viel Uhr geht es los?",
+      "ar": "أوه، جميل. في أي ساعة تبدأ؟"
+    },
+    {
+      "speaker": "nachbar",
+      "de": "Um fünf. Jeder bringt etwas zu essen mit. Ich mache einen Salat.",
+      "ar": "في الخامسة. كل واحد يُحضر شيئًا للأكل. أنا سأحضّر سلطة."
+    },
+    {
+      "speaker": "nachbarin",
+      "de": "Ich könnte einen Kuchen backen. Soll ich noch etwas mitbringen?",
+      "ar": "يمكنني أن أخبز كعكة. هل أحضر شيئًا آخر؟"
+    },
+    {
+      "speaker": "nachbar",
+      "de": "Wenn Sie möchten, bringen Sie gern Gläser mit. Wir haben nicht genug.",
+      "ar": "إن أردتِ، أحضري أكوابًا. ليس عندنا ما يكفي."
+    },
+    {
+      "speaker": "nachbarin",
+      "de": "Mache ich. Übrigens bin ich nächste Woche von Dienstag bis Donnerstag weg. Könnten Sie vielleicht meine Blumen gießen?",
+      "ar": "سأفعل ذلك. بالمناسبة، سأكون غائبة الأسبوع القادم من الثلاثاء إلى الخميس. هل يمكنك أن تسقي أزهاري؟"
+    },
+    {
+      "speaker": "nachbar",
+      "de": "Das mache ich gern. Schreiben Sie mir einfach eine Nachricht, wo die Gießkanne steht.",
+      "ar": "سأفعل ذلك بكل سرور. أرسلي لي رسالة فقط تخبرينني فيها أين توجد المروية."
+    },
+    {
+      "speaker": "nachbarin",
+      "de": "Perfekt, vielen Dank. Bis Samstag dann!",
+      "ar": "ممتاز، شكرًا جزيلًا. إذن إلى السبت!"
+    },
+    {
+      "speaker": "nachbar",
+      "de": "Bis Samstag. Tschüss!",
+      "ar": "إلى السبت. إلى اللقاء!"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Störe ich gerade?",
+      "ar": "هل أزعجك الآن؟"
+    },
+    {
+      "de": "Nein, gar nicht.",
+      "ar": "لا، أبدًا."
+    },
+    {
+      "de": "Ein Paket für Sie wurde bei mir abgegeben.",
+      "ar": "تُرك عندي طرد لك."
+    },
+    {
+      "de": "Danke, dass Sie Bescheid sagen.",
+      "ar": "شكرًا لأنك أخبرتني."
+    },
+    {
+      "de": "Ich hole es gleich ab.",
+      "ar": "سآتي لأخذه حالًا."
+    },
+    {
+      "de": "Ich komme in zehn Minuten runter.",
+      "ar": "سأنزل بعد عشر دقائق."
+    },
+    {
+      "de": "Übrigens, ...",
+      "ar": "بالمناسبة، ..."
+    },
+    {
+      "de": "Um wie viel Uhr geht es los?",
+      "ar": "في أي ساعة تبدأ؟"
+    },
+    {
+      "de": "Soll ich noch etwas mitbringen?",
+      "ar": "هل أحضر شيئًا آخر؟"
+    },
+    {
+      "de": "Könnten Sie vielleicht ...?",
+      "ar": "هل يمكنك ربما أن ...؟"
+    },
+    {
+      "de": "Das mache ich gern.",
+      "ar": "سأفعل ذلك بكل سرور."
+    },
+    {
+      "de": "Schreiben Sie mir einfach eine Nachricht.",
+      "ar": "أرسل لي رسالة فقط."
+    },
+    {
+      "de": "Ich bin nächste Woche weg.",
+      "ar": "سأكون غائبًا الأسبوع القادم."
+    },
+    {
+      "de": "Guten Tag, hier ist El Amrani. Kann ich bitte mit Frau Sahin sprechen?",
+      "ar": "مرحبًا، أنا المرزوقي. هل يمكنني التحدث مع السيدة شاهين من فضلك؟"
+    },
+    {
+      "de": "Könnten Sie mich bitte zurückrufen?",
+      "ar": "هل يمكنكم أن تعاودوا الاتصال بي؟"
+    },
+    {
+      "de": "Ich rufe später noch einmal an.",
+      "ar": "سأتصل مرة أخرى لاحقًا."
+    },
+    {
+      "de": "Es tut mir leid, ich habe mich verwählt.",
+      "ar": "أعتذر، لقد أخطأت في الرقم."
+    },
+    {
+      "de": "Würde es Ihnen am Donnerstag um vier passen?",
+      "ar": "هل يناسبكم الخميس في الرابعة؟"
+    },
+    {
+      "de": "Ich muss den Termin leider verschieben.",
+      "ar": "للأسف يجب أن أؤجل الموعد."
+    },
+    {
+      "de": "Bis Samstag dann!",
+      "ar": "إذن إلى السبت!"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "al-01",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "___ ich gerade?",
+        "ar": "هل أزعجك الآن؟"
+      },
+      "options": [
+        "Störe",
+        "Stören",
+        "Stört",
+        "Störest"
+      ],
+      "answer_index": 0,
+      "answer": "Störe",
+      "explanation_ar": "السؤال الذي جوابه نعم أو لا يبدأ بالفعل. مع الفاعل ich تكون الصيغة störe بدون نون: Störe ich? صيغة stören تُستعمل مع Sie أو wir.",
+      "rule": "Fragesatz ohne Fragewort: Verb am Anfang",
+      "example": {
+        "de": "Brauche ich einen Termin?",
+        "ar": "هل أحتاج موعدًا؟"
+      }
+    },
+    {
+      "id": "al-02",
+      "type": "gap_fill",
+      "skill": "grammar",
+      "sentence": {
+        "de": "Könnten Sie vielleicht meine Blumen ___ (gießen)?",
+        "ar": "هل يمكنك أن تسقي أزهاري؟"
+      },
+      "answer": "gießen",
+      "explanation_ar": "للطلب المهذب نستعمل Könnten Sie ...? ويأتي المصدر في نهاية الجملة: ... meine Blumen gießen. لا نصرّف الفعل بعد könnten.",
+      "rule": "Konjunktiv II könnte + Infinitiv (höfliche Bitte)",
+      "example": {
+        "de": "Könnten Sie mir bitte helfen?",
+        "ar": "هل يمكنكم مساعدتي من فضلكم؟"
+      }
+    },
+    {
+      "id": "al-03",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Um wie viel Uhr ___ es los?",
+        "ar": "في أي ساعة تبدأ؟"
+      },
+      "options": [
+        "geht",
+        "gehen",
+        "ist",
+        "hat"
+      ],
+      "answer_index": 0,
+      "answer": "geht",
+      "explanation_ar": "التعبير هو es geht los من الفعل losgehen (يبدأ). الفاعل es مفرد، لذلك نستعمل geht.",
+      "rule": "losgehen: es geht los",
+      "example": {
+        "de": "Wann geht das Konzert los?",
+        "ar": "متى تبدأ الحفلة الموسيقية؟"
+      }
+    },
+    {
+      "id": "al-04",
+      "type": "gap_fill",
+      "skill": "grammar",
+      "sentence": {
+        "de": "Danke, ___ Sie Bescheid sagen.",
+        "ar": "شكرًا لأنك أخبرتني."
+      },
+      "answer": "dass",
+      "explanation_ar": "بعد التعبير Danke نستعمل جملة بـ dass ويأتي الفعل في نهايتها: Danke, dass Sie Bescheid sagen.",
+      "rule": "dass-Satz nach Danke",
+      "example": {
+        "de": "Danke, dass du mir geholfen hast.",
+        "ar": "شكرًا لأنك ساعدتني."
+      }
+    },
+    {
+      "id": "al-05",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Ich komme ___ zehn Minuten runter.",
+        "ar": "سأنزل بعد عشر دقائق."
+      },
+      "options": [
+        "in",
+        "an",
+        "auf",
+        "bei"
+      ],
+      "answer_index": 0,
+      "answer": "in",
+      "explanation_ar": "للتعبير عن مدة تمر قبل حدث في المستقبل نستعمل in + حالة الجر: in zehn Minuten (بعد عشر دقائق). أما seit فتعني «منذ».",
+      "rule": "in + Dativ (Zeitdauer in der Zukunft)",
+      "example": {
+        "de": "Der Arzt kommt in fünf Minuten.",
+        "ar": "الطبيب سيأتي بعد خمس دقائق."
+      }
+    },
+    {
+      "id": "al-06",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Würde es Ihnen am Montag ___ vier passen?",
+        "ar": "هل يناسبكم الاثنين في الرابعة؟"
+      },
+      "options": [
+        "um",
+        "in",
+        "an",
+        "auf"
+      ],
+      "answer_index": 0,
+      "answer": "um",
+      "explanation_ar": "الساعة الزمنية تأخذ um: um vier. و würden ... passen هي صيغة مهذبة للسؤال عن الموعد.",
+      "rule": "Uhrzeit mit um; höfliche Frage mit würde",
+      "example": {
+        "de": "Würde es Ihnen um zwei passen?",
+        "ar": "هل يناسبكم في الثانية؟"
+      }
+    },
+    {
+      "id": "al-07",
+      "type": "gap_fill",
+      "skill": "grammar",
+      "sentence": {
+        "de": "Ich bin nächste Woche ___ Dienstag bis Donnerstag weg.",
+        "ar": "سأكون غائبًا الأسبوع القادم من الثلاثاء إلى الخميس."
+      },
+      "answer": "von",
+      "explanation_ar": "الفترة الزمنية تُعبَّر عنها بـ von ... bis: von Dienstag bis Donnerstag. von تأخذ حالة الجر، لكن أيام الأسبوع هنا بدون أداة.",
+      "rule": "von ... bis (Zeitraum)",
+      "example": {
+        "de": "Ich arbeite von Montag bis Freitag.",
+        "ar": "أعمل من الاثنين إلى الجمعة."
+      }
+    },
+    {
+      "id": "al-08",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Soll ich noch etwas ___?",
+        "ar": "هل أحضر شيئًا آخر؟"
+      },
+      "options": [
+        "mitbringen",
+        "bringen mit",
+        "mitgebracht",
+        "mitbringt"
+      ],
+      "answer_index": 0,
+      "answer": "mitbringen",
+      "explanation_ar": "في السؤال الذي يبدأ بـ Soll يبقى الفعل في صيغة المصدر في النهاية: Soll ich ... mitbringen? الفعل mitbringen منفصل، لكنه يبقى ملتصقًا في المصدر.",
+      "rule": "trennbare Verben: Infinitiv zusammen",
+      "example": {
+        "de": "Soll ich einen Kuchen mitbringen?",
+        "ar": "هل أحضر كعكة؟"
+      }
+    },
+    {
+      "id": "al-09",
+      "type": "gap_fill",
+      "skill": "grammar",
+      "sentence": {
+        "de": "___ Sie mir bitte eine Nachricht, wenn Sie zu Hause sind.",
+        "ar": "أرسل لي رسالة من فضلك عندما تكون في البيت."
+      },
+      "answer": "Schreiben",
+      "explanation_ar": "صيغة الأمر المهذبة مع Sie هي: الفعل + Sie: Schreiben Sie ... لا نضيف حرف t ولا نستعمل صيغة du.",
+      "rule": "Imperativ mit Sie: Verb + Sie",
+      "example": {
+        "de": "Rufen Sie mich bitte an.",
+        "ar": "اتصل بي من فضلك."
+      }
+    },
+    {
+      "id": "al-10",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Es tut mir leid, ich habe mich ___.",
+        "ar": "أعتذر، لقد أخطأت في الرقم."
+      },
+      "options": [
+        "verwählt",
+        "gewählt",
+        "anwählt",
+        "verwählen"
+      ],
+      "answer_index": 0,
+      "answer": "verwählt",
+      "explanation_ar": "sich verwählen تعني «يخطئ في رقم الهاتف». السابقة ver- غير منفصلة، لذلك التصريف الثالث هو verwählt بدون ge-.",
+      "rule": "sich verwählen: Perfekt ohne ge-",
+      "example": {
+        "de": "Entschuldigung, ich habe mich verwählt.",
+        "ar": "عذرًا، لقد أخطأت في الرقم."
+      }
+    },
+    {
+      "id": "al-11",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Ich rufe später noch einmal ___.",
+        "ar": "سأتصل مرة أخرى لاحقًا."
+      },
+      "options": [
+        "an",
+        "auf",
+        "zu",
+        "mit"
+      ],
+      "answer_index": 0,
+      "answer": "an",
+      "explanation_ar": "الفعل anrufen (يتصل هاتفيًا) منفصل: في الجملة الرئيسية تبقى السابقة an في النهاية: Ich rufe ... an.",
+      "rule": "anrufen (trennbares Verb)",
+      "example": {
+        "de": "Ich rufe dich heute Abend an.",
+        "ar": "سأتصل بك هذا المساء."
+      }
+    },
+    {
+      "id": "al-12",
+      "type": "gap_fill",
+      "skill": "vocabulary",
+      "sentence": {
+        "de": "Ich muss den Termin leider ___ (verschieben).",
+        "ar": "للأسف يجب أن أؤجل الموعد."
+      },
+      "answer": "verschieben",
+      "explanation_ar": "verschieben تعني «يؤجل» أو «يزحزح». بعد muss يأتي المصدر في نهاية الجملة، والسابقة ver- غير منفصلة.",
+      "rule": "verschieben = تأجيل",
+      "example": {
+        "de": "Können wir das Treffen auf Freitag verschieben?",
+        "ar": "هل يمكننا تأجيل اللقاء إلى الجمعة؟"
+      }
+    },
+    {
+      "id": "al-13",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "Könnten Sie mich bitte ___?",
+        "ar": "هل يمكنكم أن تعاودوا الاتصال بي؟"
+      },
+      "options": [
+        "zurückrufen",
+        "zurück rufen",
+        "rufen zurück",
+        "zurückgerufen"
+      ],
+      "answer_index": 0,
+      "answer": "zurückrufen",
+      "explanation_ar": "في صيغة المصدر يبقى الفعل المنفصل ملتصقًا: zurückrufen. الانفصال يحدث في الجملة الرئيسية: Ich rufe Sie später zurück.",
+      "rule": "trennbare Verben: zurück|rufen",
+      "example": {
+        "de": "Ich rufe Sie in einer Stunde zurück.",
+        "ar": "سأعاود الاتصال بك بعد ساعة."
+      }
+    },
+    {
+      "id": "al-14",
+      "type": "multiple_choice",
+      "skill": "grammar",
+      "question": {
+        "de": "___ Sie mir bitte sagen, wann der Termin ist?",
+        "ar": "هل يمكنكم أن تخبروني متى الموعد؟"
+      },
+      "options": [
+        "Könnten",
+        "Konnten",
+        "Kann",
+        "Können Sie"
+      ],
+      "answer_index": 0,
+      "answer": "Könnten",
+      "explanation_ar": "للطلب المهذب نستعمل صيغة الشرط الثاني Könnten Sie ...? أما Konnten فهي الماضي، و Kann لا تناسب ضمير Sie.",
+      "rule": "Konjunktiv II könnte (höfliche Bitte)",
+      "example": {
+        "de": "Könnten Sie das bitte wiederholen?",
+        "ar": "هل يمكنكم إعادة ذلك من فضلكم؟"
+      }
+    }
+  ]
+}

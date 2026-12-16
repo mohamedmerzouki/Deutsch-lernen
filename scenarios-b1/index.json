@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "level": "B1",
+  "folder": "scenarios-b1",
+  "counts": {
+    "packs": 5,
+    "exercises": 67,
+    "phrases": 93,
+    "dialogue_turns": 70
+  },
+  "packs": [
+    {
+      "id": "01-vorstellungsgespraech",
+      "file": "01-vorstellungsgespraech.json",
+      "order": 1,
+      "title": {
+        "de": "Vorstellungsgespräch",
+        "ar": "مقابلة العمل"
+      },
+      "goal": {
+        "de": "Ein Bewerbungsgespräch für eine Ausbildung führen",
+        "ar": "إجراء مقابلة عمل من أجل التكوين المهني (الأوسبيلدونغ)"
+      },
+      "turns": 14,
+      "phrases": 18,
+      "exercises": 13
+    },
+    {
+      "id": "02-hotelreservierung",
+      "file": "02-hotelreservierung.json",
+      "order": 2,
+      "title": {
+        "de": "Hotelreservierung und Check-in",
+        "ar": "حجز فندق وتسجيل الوصول"
+      },
+      "goal": {
+        "de": "Ein Zimmer buchen, die Reservierung bestätigen und einchecken",
+        "ar": "حجز غرفة وتأكيد الحجز وتسجيل الوصول"
+      },
+      "turns": 14,
+      "phrases": 18,
+      "exercises": 14
+    },
+    {
+      "id": "03-arztbesuch",
+      "file": "03-arztbesuch.json",
+      "order": 3,
+      "title": {
+        "de": "Beim Arzt",
+        "ar": "عند الطبيب"
+      },
+      "goal": {
+        "de": "Symptome beschreiben, einen Termin bekommen und eine Krankmeldung verstehen",
+        "ar": "وصف الأعراض والحصول على موعد وفهم شهادة المرض"
+      },
+      "turns": 14,
+      "phrases": 19,
+      "exercises": 13
+    },
+    {
+      "id": "04-flughafen",
+      "file": "04-flughafen.json",
+      "order": 4,
+      "title": {
+        "de": "Am Flughafen",
+        "ar": "في المطار"
+      },
+      "goal": {
+        "de": "Einchecken, Gepäck aufgeben und den Weg zum Gate finden",
+        "ar": "تسجيل الوصول وتسليم الأمتعة وإيجاد الطريق إلى البوابة"
+      },
+      "turns": 14,
+      "phrases": 18,
+      "exercises": 13
+    },
+    {
+      "id": "05-alltag-kontakt",
+      "file": "05-alltag-kontakt.json",
+      "order": 5,
+      "title": {
+        "de": "Alltag mit Nachbarn: Telefon, Termine, Small Talk",
+        "ar": "الحياة اليومية مع الجيران: الهاتف والمواعيد والحديث العابر"
+      },
+      "goal": {
+        "de": "Am Telefon höflich sprechen, Termine abmachen und Small Talk mit Nachbarn führen",
+        "ar": "التحدث بأدب في الهاتف وترتيب المواعيد والحديث العابر مع الجيران"
+      },
+      "turns": 14,
+      "phrases": 20,
+      "exercises": 14
+    }
+  ]
+}
