@@ -25,7 +25,7 @@ window.VOCAB_A2_RAW = (window.VOCAB_A2_RAW || []).concat([
   ["Gleis","das","الرصيف (فالمحطة)","Der Zug fährt von Gleis drei.","الطرين كيخرج من الرصيف ثلاثة.","السفر","A2","die Gleise"],
   ["Verspätung","die","التأخير","Der Bus hat zwanzig Minuten Verspätung.","الباص عندو عشرين دقيقة تأخير.","السفر","A2","die Verspätungen"],
   ["Anschluss","der","الربط (قطار آخر)","Ich habe den Anschluss verpasst.","فاتني الربط.","السفر","A2","die Anschlüsse"],
-  ["Gepäck","das","الأمتعة","Mein Gepäck ist nicht angekommen.","الأمتعة ديالي ما وصلاتش.","السفر","A2","-"],
+  ["Gepäck", "das", "الأمتعة", "Mein Gepäck ist nicht angekommen.", "الأمتعة ديالي ما وصلاتش.", "السفر", "A2", "die Gepäcke"],
   ["Koffer","der","الفاليزة","Mein Koffer ist zu schwer.","الفاليزة ديالي ثقيلة بزاف.","السفر","A2","die Koffer"],
   ["Reisebüro","das","وكالة الأسفار","Ich buche den Flug im Reisebüro.","كنحجز الطيارة فوكالة الأسفار.","السفر","A2","die Reisebüros"],
   ["Ausflug","der","رحلة قصيرة","Am Wochenende machen wir einen Ausflug.","فنهاية الأسبوع كنديرو رحلة قصيرة.","السفر","A2","die Ausflüge"],
@@ -51,6 +51,6 @@ window.VOCAB_A2_RAW = (window.VOCAB_A2_RAW || []).concat([
   ["Formular","das","الاستمارة","Füllen Sie bitte dieses Formular aus.","عمّر هاد الاستمارة عافاك.","الخدمات","A2","die Formulare"],
   ["Unterschrift","die","التوقيع","Hier fehlt noch Ihre Unterschrift.","هنا مازال ناقص التوقيع ديالك.","الخدمات","A2","die Unterschriften"],
   ["Antrag","der","الطلب (الإداري)","Ich stelle einen Antrag auf Urlaub.","كنقدم طلب للعطلة.","الخدمات","A2","die Anträge"],
-  ["Post","die","البريد","Die Post ist heute geschlossen.","البريد مسدود اليوم.","الخدمات","A2","-"],
+  ["Post", "die", "البريد", "Die Post ist heute geschlossen.", "البريد مسدود اليوم.", "الخدمات", "A2", "die Posten"],
   ["Paket","das","الطرد","Das Paket kommt morgen an.","الطرد كيوصل غدا.","الخدمات","A2","die Pakete"]
 ]);
