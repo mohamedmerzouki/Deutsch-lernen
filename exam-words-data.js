@@ -62,7 +62,7 @@ window.EXAM_WORDS_RAW = [
   ["Umwelt","die","البيئة","Wir müssen die Umwelt schützen.","يجب أن نحمي البيئة.","البيئة","B1-EXAM"],
   ["Klimaschutz","der","حماية المناخ","Der Klimaschutz ist ein wichtiges Thema in Deutschland.","حماية المناخ موضوع مهم في ألمانيا.","البيئة","B1-EXAM"],
   ["Klimawandel","der","تغيّر المناخ","Der Klimawandel macht die Sommer heißer.","تغيّر المناخ يجعل الصيف أكثر حرارة.","البيئة","B1-EXAM"],
-  ["erneuerbare Energien","die","الطاقات المتجددة","Wind und Sonne sind erneuerbare Energien.","الرياح والشمس من الطاقات المتجددة.","البيئة","B1-EXAM"],
+  ["erneuerbaren Energien","die","الطاقات المتجددة","Wind und Sonne sind erneuerbare Energien.","الرياح والشمس من الطاقات المتجددة.","البيئة","B1-EXAM"],
   ["Müll","der","النفايات","Bitte werfen Sie den Müll in die richtige Tonne.","من فضلك ضع النفايات في الحاوية الصحيحة.","البيئة","B1-EXAM"],
   ["Recycling","das","إعادة التدوير","Recycling spart Rohstoffe und schützt die Natur.","إعادة التدوير توفّر المواد الخام وتحمي الطبيعة.","البيئة","B1-EXAM"],
   ["umweltfreundlich","","صديق للبيئة","Das Fahrrad ist ein umweltfreundliches Verkehrsmittel.","الدراجة وسيلة نقل صديقة للبيئة.","البيئة","B1-EXAM"],
