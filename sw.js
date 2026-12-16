@@ -2,7 +2,7 @@
    Caches the app shell (including the lazy audio-data chunks) so the app works
    fully offline after the first visit, including audio.
    Audio is embedded as base64 in audio-data-a1/a2/b1.js — there are no MP3 files. */
-const CACHE_NAME = 'deutsch-karten-v10';
+const CACHE_NAME = 'deutsch-karten-v11';
 const ASSETS = [
   './',
   './index.html',
@@ -24,6 +24,8 @@ const ASSETS = [
   './audio-data-b1exam.js',
   './exam-lesen-full-data.js',
   './exam-hoeren-tts-data.js',
+  './scenarios-b1/scenarios-b1-data.js',
+  './scenarios.js',
   './exam.js',
   './grammar-data-a1.js',
   './grammar-data-a2.js',
