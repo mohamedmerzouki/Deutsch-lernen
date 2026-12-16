@@ -147,6 +147,22 @@ ol.tight li{margin-bottom:4px}
 .story-item{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:start;background:#fff;border:1px solid #e3ddcc;border-radius:12px;padding:12px;margin-top:8px;cursor:pointer;font-family:inherit;font-size:15px;color:var(--ink)}
 .story-item:hover{border-color:var(--navy)}
 .story-text{font-size:17px;line-height:1.9;text-align:left;direction:ltr;background:#fffdf4;border:1px solid #e3ddcc;border-radius:12px;padding:14px}
+/* path A1 -> B1 */
+.path{display:flex;align-items:center;justify-content:space-between;margin:6px 0 2px}
+.path-step{flex:0 0 auto;text-align:center;width:74px}
+.path-badge{width:52px;height:52px;line-height:48px;margin:0 auto;border-radius:50%;border:3px solid #d8d2c0;background:#fff;color:var(--muted);font-weight:800;font-size:16px}
+.path-step.now .path-badge{border-color:var(--gold);background:var(--gold);color:#231a00}
+.path-step.done .path-badge{border-color:var(--green);background:var(--green-bg);color:var(--green)}
+.path-pct{font-weight:800;font-size:15px;color:var(--navy);margin-top:4px}
+.path-count{font-size:12px;color:var(--muted)}
+.path-line{flex:1 1 auto;height:4px;background:#e3ddcc;border-radius:99px;margin:0 2px 26px}
+.path-line.done{background:var(--green)}
+/* today session */
+.today-row{display:flex;gap:10px;align-items:center;width:100%;text-align:start;background:#fffdf4;border:1px solid #e3ddcc;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-family:inherit;cursor:pointer;color:var(--ink)}
+.today-row:active{border-color:var(--gold)}
+.today-ic{font-size:20px;flex:0 0 auto}
+.today-t{font-weight:800;font-size:15px;color:var(--navy)}
+.today-s{font-size:12px;color:var(--muted)}
 @media (max-width:380px){.de-word{font-size:28px}.ar-word{font-size:26px}}
 </style>
 </head>
@@ -172,6 +188,16 @@ ol.tight li{margin-bottom:4px}
       <div class="stat"><div class="num gold" id="stLearned">0</div><div class="lbl">كلمة محفوظة <svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true" ><path d="M20 6L9 17l-5-5"/></svg></div></div>
       <div class="stat"><div class="num" id="stDue">0</div><div class="lbl">كلمة تنتظر المراجعة <svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true" ><path d="M4 10V8a4 4 0 0 1 4-4h9"/><path d="M14 1l3 3-3 3"/><path d="M20 14v2a4 4 0 0 1-4 4H7"/><path d="M10 23l-3-3 3-3"/></svg></div></div>
       <div class="stat"><div class="num" id="stStreak">0</div><div class="lbl">يوم متتالي <svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true" ><path d="M12 3s5 4.6 5 9a5 5 0 0 1-10 0c0-1.6.6-3.1 1.6-4.6C9.4 10 12 9 12 3z"/></svg></div></div>
+    </div>
+
+    <div class="panel" id="todayPanel">
+      <h2>🎯 درس اليوم</h2>
+      <div id="todayBody"></div>
+    </div>
+
+    <div class="panel" id="pathPanel">
+      <h2>🛤️ طريقك من A1 لـ B1</h2>
+      <div id="pathBody"></div>
     </div>
 
     <div class="panel">
@@ -1258,6 +1284,116 @@ el('importProgressFile').addEventListener('change', function () {
   if (f) importProgressFile(f);
 });
 
+/* ================= اليوم: درس اليوم وطريق A1 → B1 ================= */
+function currentLevelName() {
+  let lvl = 'A1';
+  ['A1', 'A2', 'B1'].forEach(function (l) { if (levelStats(l).learned > 0) lvl = l; });
+  return lvl;
+}
+function grammarPointToday() {
+  const lvl = currentLevelName();
+  const g = window['GRAMMAR_' + lvl] || window.GRAMMAR_A1;
+  const lessons = Array.isArray(g) ? g : ((g && (g.lessons || g.topics)) || []);
+  return lessons[0] || null;
+}
+function storyToday() {
+  const st = window.STORIES || [];
+  const lvl = currentLevelName();
+  return st.filter(function (s) { return s.level === lvl; })[0] || st[0] || null;
+}
+function todayPlan() {
+  const dueTotal = dueCount();
+  const due = Math.min(dueTotal, 20); /* البطاقات اللي غادي تعطيك المجموعة فعلاً (buildQueue كتاخد 20) */
+  const goal = store.goal || 10;
+  const left = Math.max(0, goal - reviewedToday());
+  const fresh = WORDS.filter(function (w) { const st = wstate(w.id); return st.l === 0 && st.d === 0; }).length;
+  const newCount = Math.min(left || 0, Math.min(10, fresh));
+  const gp = grammarPointToday();
+  const story = storyToday();
+  const minutes = Math.max(5, Math.round(due * 0.25 + newCount * 0.5 + (gp ? 4 : 0) + (story ? 3 : 0)));
+  return { due: due, dueTotal: dueTotal, newCount: newCount, grammar: gp, story: story, minutes: minutes };
+}
+function renderToday() {
+  const box = el('todayBody');
+  if (!box) return;
+  const p = todayPlan();
+  const rows = [];
+  rows.push({
+    action: 'due', ic: '🔁',
+    t: p.due > 0 ? ('راجع ' + p.due + ' بطاقة' + (p.dueTotal > p.due ? ' (من ' + p.dueTotal + ' مستحقة)' : '')) : 'ما كاينش كلمات مستحقة دابا',
+    s: 'بطاقات المراجعة بالتكرار المتباعد'
+  });
+  rows.push({
+    action: 'new', ic: '🆕',
+    t: p.newCount > 0 ? ('تعلّم ' + p.newCount + ' كلمة جديدة') : 'زد كلمات جديدة من مستواك',
+    s: 'كلمات جديدة من ' + currentLevelName()
+  });
+  if (p.grammar) rows.push({ action: 'grammar', ic: '📖', t: 'قاعدة اليوم: ' + (p.grammar.titleAr || p.grammar.titleDe), s: (p.grammar.titleDe || '') + ' • ' + (p.grammar.level || '') });
+  if (p.story) rows.push({ action: 'story', ic: '🎧', t: 'استمع: ' + (p.story.titleAr || p.story.title), s: 'نص قصير بالصوت — ' + (p.story.level || '') });
+  box.innerHTML = '<p class="muted" style="margin:0 0 10px">جلسة وحدة، حوالي <b>' + p.minutes + ' دقيقة</b> — كلشي من هنا:</p>' +
+    rows.map(function (r) {
+      return '<button class="today-row" data-today="' + r.action + '">' +
+        '<span class="today-ic">' + r.ic + '</span>' +
+        '<span><span class="today-t">' + esc(r.t) + '</span><br><span class="today-s">' + esc(r.s) + '</span></span></button>';
+    }).join('') +
+    '<button class="btn btn-gold" id="btnTodayStart" style="margin-top:4px">▶️ ابدأ درس اليوم</button>';
+  box.querySelectorAll('[data-today]').forEach(function (b) {
+    b.addEventListener('click', function () { runTodayStep(b.getAttribute('data-today')); });
+  });
+  el('btnTodayStart').addEventListener('click', function () {
+    const p2 = todayPlan();
+    runTodayStep(p2.due > 0 ? 'due' : 'new');
+  });
+}
+function runTodayStep(step) {
+  if (step === 'due') { showView('study'); deck = 'due'; startStudy('due'); }
+  else if (step === 'new') { el('btnNew').click(); }
+  else if (step === 'grammar') { showView('grammar'); }
+  else if (step === 'story') { showView('stories'); }
+}
+function renderPath() {
+  const box = el('pathBody');
+  if (!box) return;
+  const levels = ['A1', 'A2', 'B1'];
+  const stats = levels.map(function (l) {
+    const s = levelStats(l);
+    return { l: l, learned: s.learned, total: s.total, pct: s.total ? Math.round((s.learned / s.total) * 100) : 0 };
+  });
+  const cur = currentLevelName();
+  const curIdx = levels.indexOf(cur);
+  const curStat = stats[curIdx];
+  const nextStat = stats[curIdx + 1] || null;
+  let stepText, btnLabel, btnMode;
+  if (curStat.pct < 100) {
+    stepText = 'الخطوة الجاية: كمّل ' + cur + ' — باقي ' + (curStat.total - curStat.learned) + ' كلمة.';
+    btnLabel = '▶️ كمّل ' + cur; btnMode = 'level';
+  } else if (nextStat) {
+    stepText = 'كمّلت ' + cur + ' كامل! الخطوة الجاية: ' + nextStat.l + ' (' + nextStat.total + ' كلمة).';
+    btnLabel = '▶️ ابدأ ' + nextStat.l; btnMode = 'level';
+  } else {
+    stepText = 'وصلت لآخر مستوى — الخطوة الجاية: امتحان B1 التجريبي.';
+    btnLabel = '📝 امتحان B1'; btnMode = 'exam';
+  }
+  let html = '<div class="path">';
+  stats.forEach(function (s, i) {
+    const state = i === curIdx ? 'now' : (i < curIdx ? 'done' : 'next');
+    html += '<div class="path-step ' + state + '"><div class="path-badge">' + s.l + '</div>' +
+      '<div class="path-pct">' + s.pct + '%</div><div class="path-count">' + s.learned + '/' + s.total + '</div></div>' +
+      (i < stats.length - 1 ? '<div class="path-line ' + (i < curIdx ? 'done' : '') + '"></div>' : '');
+  });
+  html += '</div><p class="muted" style="margin:10px 0 0">' + esc(stepText) + '</p>' +
+    '<button class="btn btn-navy" id="btnPathNext">' + btnLabel + '</button>';
+  box.innerHTML = html;
+  el('btnPathNext').addEventListener('click', function () {
+    if (btnMode === 'exam') { showView('exam'); return; }
+    const target = curStat.pct < 100 ? cur : (nextStat ? nextStat.l : cur);
+    showView('study');
+    deck = target;
+    document.querySelectorAll('#deckPills .pill').forEach(function (x) { x.classList.toggle('active', x.getAttribute('data-deck') === target); });
+    startStudy(target);
+  });
+}
+
 /* ================= Home ================= */
 function renderHome() {
   el('stTotal').textContent = WORDS.length;
@@ -1267,6 +1403,8 @@ function renderHome() {
   el('dueCountBtn').textContent = dueCount();
   const lv = levelFor(store.xp || 0);
   el('xpHome').innerHTML = xpBarHTML(lv);
+  renderToday();
+  renderPath();
   // word of the day
   const wod = wordOfDay();
   el('wodBody').innerHTML =
