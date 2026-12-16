@@ -164,36 +164,36 @@ window.WORD_IMAGES = {
   741: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Apricots.jpg/500px-Apricots.jpg", // Aprikose
   1218: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/13-08-31-Kochtreffen-Wien-RalfR-N3S_7849-024.jpg/500px-13-08-31-Kochtreffen-Wien-RalfR-N3S_7849-024.jpg", // Brötchen
   510: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Smartphone_display_screen.jpg/500px-Smartphone_display_screen.jpg", // Smartphone
-  1603: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Braekel.jpg/960px-Braekel.jpg", // Huhn
-  1120: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Zusammengelegte_Handt%C3%BCcher.jpg/960px-Zusammengelegte_Handt%C3%BCcher.jpg", // Handtuch
-  1847: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Typing_example.ogv/330px-Typing_example.ogv.jpg", // Tastatur
-  601: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Falkland_Islands_Penguins_36.jpg/960px-Falkland_Islands_Penguins_36.jpg", // Pinguin
-  608: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Pig_farm_Vampula_9.jpg/960px-Pig_farm_Vampula_9.jpg", // Schwein
-  609: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Giraffen.jpg/960px-Giraffen.jpg", // Giraffe
-  1217: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Heaps_of_beans.jpg/960px-Heaps_of_beans.jpg", // Bohne
-  1245: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Runny_hunny.jpg/960px-Runny_hunny.jpg", // Honig,
+  1603: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Braekel.jpg/500px-Braekel.jpg", // Huhn
+  1120: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Zusammengelegte_Handt%C3%BCcher.jpg/500px-Zusammengelegte_Handt%C3%BCcher.jpg", // Handtuch
+  1847: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Typing_example.ogv/500px-Typing_example.ogv.jpg", // Tastatur
+  601: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Falkland_Islands_Penguins_36.jpg/500px-Falkland_Islands_Penguins_36.jpg", // Pinguin
+  608: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Pig_farm_Vampula_9.jpg/500px-Pig_farm_Vampula_9.jpg", // Schwein
+  609: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Giraffen.jpg/500px-Giraffen.jpg", // Giraffe
+  1217: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Heaps_of_beans.jpg/500px-Heaps_of_beans.jpg", // Bohne
+  1245: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Runny_hunny.jpg/500px-Runny_hunny.jpg", // Honig,
   /* ---- إضافات 2026-12-16 (دفعة 2): صور متحقق منها بالعين ---- */
-  1277: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Vegetable_beef_barley_soup.jpg/960px-Vegetable_beef_barley_soup.jpg", // Suppe
-  1255: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Streuselkuchen7.jpg/960px-Streuselkuchen7.jpg", // Kuchen
-  1260: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Pfeffer-Gew%C3%BCrz.jpg/960px-Pfeffer-Gew%C3%BCrz.jpg", // Pfeffer
-  1262: "https://upload.wikimedia.org/wikipedia/commons/f/fd/Clitocybe_odora_02.jpg", // Pilz
-  1278: "https://upload.wikimedia.org/wikipedia/commons/f/f3/Tomatoes-on-the-bush.jpg", // Tomate
-  1274: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Schokolade-schwarz-braun-weiss.jpg/960px-Schokolade-schwarz-braun-weiss.jpg", // Schokolade
-  1115: "https://upload.wikimedia.org/wikipedia/commons/0/0a/OhrensesselII.jpg", // Sessel
-  1123: "https://upload.wikimedia.org/wikipedia/commons/d/d0/Steckdose.jpg", // Steckdose
-  1158: "https://upload.wikimedia.org/wikipedia/commons/f/f5/Candle_black.jpg", // Kerze
-  1161: "https://upload.wikimedia.org/wikipedia/commons/d/d2/Pfanne_%28Antihaftbeschichtung%29.jpg", // Pfanne
-  1163: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Tellerset_Anmut_Platinum%2C_V%26B_%282%29.jpg/960px-Tellerset_Anmut_Platinum%2C_V%26B_%282%29.jpg", // Teller
-  1164: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Kaffeetasse_halbhoch_Golddekor_05%2C_KPM.jpg/960px-Kaffeetasse_halbhoch_Golddekor_05%2C_KPM.jpg", // Tasse
-  1165: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Bars_of_pure_Marseille_and_Aleppo_soap%2C_2024.jpg/960px-Bars_of_pure_Marseille_and_Aleppo_soap%2C_2024.jpg", // Seife
-  1166: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Schuhbuerste_%28fcm%29.jpg/960px-Schuhbuerste_%28fcm%29.jpg", // Bürste
-  1167: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/IMG_Z%C3%A4hneputzen.jpg/960px-IMG_Z%C3%A4hneputzen.jpg", // Zahnbürste
-  1168: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Gdah1.jpg/960px-Gdah1.jpg", // Schüssel
-  2507: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Gebel_el-Arak_knife_mp3h8783-black.jpg/960px-Gebel_el-Arak_knife_mp3h8783-black.jpg", // Messer
-  338: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Open_refrigerator_with_food_at_night.jpg/960px-Open_refrigerator_with_food_at_night.jpg", // Kühlschrank
-  1386: "https://upload.wikimedia.org/wikipedia/commons/8/8d/1200gsfr.jpg", // Motorrad
-  2482: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/San_Francisco-Bay_Bridge02.jpg/960px-San_Francisco-Bay_Bridge02.jpg", // Tunnel
-  485: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Late_2016_MacBook_Pro.jpg/960px-Late_2016_MacBook_Pro.jpg", // Laptop
+  1277: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Vegetable_beef_barley_soup.jpg/500px-Vegetable_beef_barley_soup.jpg", // Suppe
+  1255: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Streuselkuchen7.jpg/500px-Streuselkuchen7.jpg", // Kuchen
+  1260: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Pfeffer-Gew%C3%BCrz.jpg/500px-Pfeffer-Gew%C3%BCrz.jpg", // Pfeffer
+  1262: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Clitocybe_odora_02.jpg/500px-Clitocybe_odora_02.jpg", // Pilz
+  1278: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Tomatoes-on-the-bush.jpg/500px-Tomatoes-on-the-bush.jpg", // Tomate
+  1274: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Schokolade-schwarz-braun-weiss.jpg/500px-Schokolade-schwarz-braun-weiss.jpg", // Schokolade
+  1115: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/OhrensesselII.jpg/500px-OhrensesselII.jpg", // Sessel
+  1123: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Steckdose.jpg/500px-Steckdose.jpg", // Steckdose
+  1158: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Candle_black.jpg/500px-Candle_black.jpg", // Kerze
+  1161: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Pfanne_%28Antihaftbeschichtung%29.jpg/500px-Pfanne_%28Antihaftbeschichtung%29.jpg", // Pfanne
+  1163: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Tellerset_Anmut_Platinum%2C_V%26B_%282%29.jpg/500px-Tellerset_Anmut_Platinum%2C_V%26B_%282%29.jpg", // Teller
+  1164: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Kaffeetasse_halbhoch_Golddekor_05%2C_KPM.jpg/500px-Kaffeetasse_halbhoch_Golddekor_05%2C_KPM.jpg", // Tasse
+  1165: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Bars_of_pure_Marseille_and_Aleppo_soap%2C_2024.jpg/500px-Bars_of_pure_Marseille_and_Aleppo_soap%2C_2024.jpg", // Seife
+  1166: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Schuhbuerste_%28fcm%29.jpg/500px-Schuhbuerste_%28fcm%29.jpg", // Bürste
+  1167: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/IMG_Z%C3%A4hneputzen.jpg/500px-IMG_Z%C3%A4hneputzen.jpg", // Zahnbürste
+  1168: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Gdah1.jpg/500px-Gdah1.jpg", // Schüssel
+  2507: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Gebel_el-Arak_knife_mp3h8783-black.jpg/500px-Gebel_el-Arak_knife_mp3h8783-black.jpg", // Messer
+  338: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Open_refrigerator_with_food_at_night.jpg/500px-Open_refrigerator_with_food_at_night.jpg", // Kühlschrank
+  1386: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/1200gsfr.jpg/500px-1200gsfr.jpg", // Motorrad
+  2482: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/San_Francisco-Bay_Bridge02.jpg/500px-San_Francisco-Bay_Bridge02.jpg", // Tunnel
+  485: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Late_2016_MacBook_Pro.jpg/500px-Late_2016_MacBook_Pro.jpg", // Laptop
 };
 
 window.wordImageFor = function (id) {
