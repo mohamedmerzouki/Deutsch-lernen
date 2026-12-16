@@ -45,7 +45,7 @@ function ltrNum(s) { return window.H.ltrNum(s); }
     'استعملتُ جملاً كاملة، لا كلمات منفردة.',
     'قارنتُ كلامي مع نموذج الإجابة ولاحظتُ ما يمكنني تحسينه.'
   ];
-  /* التقسيم الرسمي ديال ÖSD Zertifikat B1 (Durchführungsbestimmungen، Stand Oktober 2023):
+  /* التقسيم الرسمي الخاص بـ ÖSD Zertifikat B1 (Durchführungsbestimmungen، Stand Oktober 2023):
      SCHREIBEN: Teil 1 = 40، Teil 2 = 40، Teil 3 = 20 — المجموع 100.
      SPRECHEN:  Teil 1 = 28، Teil 2 = 40، Teil 3 = 16، + Aussprache 16 — المجموع 100.
      النجاح فكل وحدة: 60 من 100. النقط كتقرّب للفوق (Kommawerte werden aufgerundet). */
@@ -55,8 +55,8 @@ function ltrNum(s) { return window.H.ltrNum(s); }
   var AUSSPRACHE_CHECKS = [
     'نطقي واضح ومفهوم من أول مرة.',
     'الأصوات الصعبة (ch، ü، ö، r) خرجو مقبولين.',
-    'النبر والإيقاع ديال الجملة مزيانين.',
-    'ما وقفتش بزاف كنقلّب على الكلمات.'
+    'النبر والإيقاع الخاص بـ الجملة مزيانين.',
+    'ما وقفتش كثيراً كنقلّب على الكلمات.'
   ];
 
   function freshState() {
@@ -75,8 +75,8 @@ function ltrNum(s) { return window.H.ltrNum(s); }
       sprechModel: {},    // partId -> true إذا أُظهر نموذج الإجابة
       sprechChecks: {},   // partId -> [bool, ...]
       ttsTranscript: {},  // partId -> true إذا كان النص ظاهر
-      ttsPlaying: null,   // partId اللي كيتقرا دابا
-      ttsNoVoice: false,  // ما كاينش صوت ألماني ولا فشل الوسط التلاوة
+      ttsPlaying: null,   // partId الذي كيتقرا الآن
+      ttsNoVoice: false,  // لا يوجد صوت ألماني ولا فشل الوسط التلاوة
       ttsVoicesHooked: false,
       ttsVoiceChecks: 0,
       timer: { partId: null, remaining: 0, total: 0, running: false }
@@ -304,7 +304,7 @@ function ltrNum(s) { return window.H.ltrNum(s); }
     return '<div class="ex-card">' +
       '<div class="ex-de">Hören · echt</div>' +
       '<h3>استماع حقيقي — أصوات رسمية</h3>' +
-      '<div class="ex-meta">🎧 ناس حقيقيين من DW وGoethe • تدريب زايد، ماشي من الامتحان</div>' +
+      '<div class="ex-meta">🎧 ناس حقيقيين من DW وGoethe • تدريب زايد، ليس من الامتحان</div>' +
       '<div class="ex-status">بلا نقط</div>' +
       '<button class="btn btn-navy" data-action="open" data-section="echt">▶ افتح</button>' +
       '</div>';
@@ -328,19 +328,19 @@ function ltrNum(s) { return window.H.ltrNum(s); }
     }).join('');
     container.innerHTML =
       '<div class="panel"><h2>🎧 استماع حقيقي — أصوات رسمية</h2>' +
-      '<p class="muted">هنا كتسمع ناس حقيقيين، ماشي صوت المتصفح. كلشي كيجي من عند الناشر نفسه: DW كتسمح بالربط والتضمين، وGoethe كنفتحو لصفحتهم باش تسمع من عندهم. هاد القسم تدريب زايد على السماع — ماشي جزء من الامتحان التجريبي، وما كاينش عليه نقط.</p>' +
+      '<p class="muted">هنا كتسمع ناس حقيقيين، ليس صوت المتصفح. كلشي كيجي من عند الناشر نفسه: DW كتسمح بالربط والتضمين، وGoethe كنفتحو لصفحتهم لكي تسمع من عندهم. هذا القسم تدريب زايد على السماع — ليس جزء من الامتحان التجريبي، وما كاينش عليه نقط.</p>' +
       '<h3 style="margin-top:14px">DW — Top-Thema mit Vokabeln (B1)</h3>' +
-      '<p class="muted">نصوص قصيرة بالصوت البشري، وكل واحد عندو الفوكابولير والنص مكتوبين فـ DW. المسموع بين 2 و3 دقائق.</p>' +
+      '<p class="muted">نصوص قصيرة بالصوت البشري، ولكل واحد منها المفردات والنص مكتوبان في DW. المسموع بين 2 و3 دقائق.</p>' +
       dw +
       '<h3 style="margin-top:18px">Goethe-Institut — B1 Hören كامل</h3>' +
-      '<p class="muted">هاذي تسجيلات الامتحان الرسمي ديال Goethe-Zertifikat B1، كاملة (36–39 دقيقة). كنفتحو لصفحة Goethe، ومنها «direkt anhören» كتسمع بلا ما تحمّل شي حاجة.</p>' +
+      '<p class="muted">هاذي تسجيلات الامتحان الرسمي الخاص بـ Goethe-Zertifikat B1، كاملة (36–39 دقيقة). كنفتحو لصفحة Goethe، ومنها «direkt anhören» كتسمع بلا ما تحمّل شي شيء.</p>' +
       '<ul style="padding-inline-start:20px;margin:8px 0">' + goethe + '</ul>' +
       '<div class="btn-row"><a class="btn btn-gold" style="text-decoration:none" href="' + ECHT_GOETHE_PAGE + '" target="_blank" rel="noopener">🎧 افتح صفحة Goethe</a></div>' +
       '<h3 style="margin-top:18px">ÖSD — الموديلسات الرسمي</h3>' +
-      '<p class="muted">الصوت الرسمي ديال ÖSD ما عندوش رابط مباشر: كيجي داخل ملف ZIP مع الـ PDF فصفحة التحميلات ديالهم (ZB1: حوالي 27 ميغا، ZDÖ B1: حوالي 46 ميغا). حمّلو من تمّ.</p>' +
+      '<p class="muted">الصوت الرسمي الخاص بـ ÖSD ما عندوش رابط مباشر: كيجي داخل ملف ZIP مع الـ PDF فصفحة التحميلات ديالهم (ZB1: حوالي 27 ميغا، ZDÖ B1: حوالي 46 ميغا). حمّلو من تمّ.</p>' +
       '<div class="btn-row"><a class="btn btn-outline" style="text-decoration:none" href="' + ECHT_OSD_PAGE + '" target="_blank" rel="noopener">📥 تحميلات ÖSD</a></div>' +
-      '<p class="ex-note" style="margin-top:14px">علاش ما كاينش صوت ÖSD هنا؟ حيت ما كاينش رابط صوت مباشر، وحقوق النشر ما كتسمحش لينا نرفعو ملفاتهم عندنا. الفرق كبير: هنا كتسمع بشر بلهجات وسرعات مختلفة، وديك هي الحاجة اللي كتحتاجها فـ الامتحان الحقيقي.</p>' +
-      '<p class="ex-note">ملاحظة بصراحة: قسم «الاستماع» داخل الامتحان التجريبي كيستعمل صوت Google TTS، ماشي تسجيل رسمي. هاد القسم هو البديل الحقيقي.</p>' +
+      '<p class="ex-note" style="margin-top:14px">لماذا لا يوجد صوت ÖSD هنا؟ لأن لا يوجد رابط صوت مباشر، وحقوق النشر ما كتسمحش لينا نرفعو ملفاتهم عندنا. الفرق كبير: هنا كتسمع بشر بلهجات وسرعات مختلفة، وديك هي الحاجة الذي كتحتاجها فـ الامتحان الحقيقي.</p>' +
+      '<p class="ex-note">ملاحظة بصراحة: قسم «الاستماع» داخل الامتحان التجريبي كيستعمل صوت Google TTS، ليس تسجيل رسمي. هذا القسم هو البديل الحقيقي.</p>' +
       '<div class="btn-row" style="margin-top:14px"><button class="btn btn-outline" data-action="menu">🏠 رجوع لقائمة الامتحان</button></div>' +
       '</div>';
     container.onclick = function (ev) {
@@ -354,7 +354,7 @@ function ltrNum(s) { return window.H.ltrNum(s); }
   }
 
   /* ================= تشغيل تسجيل رسمي من هاتفك (ملف محلي، ما كيتصيفطش) ================= */
-  /* الملف كيتخزّن فـ IndexedDB ديال الهاتف/المتصفح. ما كاين حتى طلب شبكة فهاد القسم. */
+  /* الملف كيتخزّن فـ IndexedDB الخاص بـ الهاتف/المتصفح. ما موجود حتى طلب شبكة فهاد القسم. */
   var EIGEN_DB = 'deutsch-eigen-audio';
   var EIGEN_STORE = 'files';
   var EIGEN_KEY = 'hoeren';
@@ -368,7 +368,7 @@ function ltrNum(s) { return window.H.ltrNum(s); }
     return '<div class="ex-card">' +
       '<div class="ex-de">Hören · dein Gerät</div>' +
       '<h3>شغّل تسجيل رسمي من هاتفك</h3>' +
-      '<div class="ex-meta"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg> ملف من هاتفك • ما كيتصيفطش لأي بلاصة • مؤقّت 40:00</div>' +
+      '<div class="ex-meta"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg> ملف من هاتفك • لا يُرسل إلى أي مكان • مؤقّت 40:00</div>' +
       '<div class="ex-status">بلا نقط</div>' +
       '<button class="btn btn-navy" data-action="open" data-section="eigen">▶ افتح</button>' +
       '</div>';
@@ -458,9 +458,9 @@ function ltrNum(s) { return window.H.ltrNum(s); }
     eigenLeft = EIGEN_TOTAL;
     container.innerHTML =
       '<div class="panel"><h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg> شغّل تسجيل رسمي من هاتفك</h2>' +
-      '<p class="muted">حمّل الملف الصوتي الرسمي (MP3) من صفحة الناشر، ومن بعد اختارو من هنا. التطبيق كيشغّلو ليك بمؤقّت ديال 40:00 بحال الامتحان.</p>' +
+      '<p class="muted">حمّل الملف الصوتي الرسمي (MP3) من صفحة الناشر، ومن بعد اختارو من هنا. التطبيق كيشغّلو ليك بمؤقّت الخاص بـ 40:00 بحال الامتحان.</p>' +
       '<p class="ex-note">الملف كيبقى فالهاتف ديالك: كيتخزّن محلياً فالمتصفح، ما كيتصيفطش لأي سيرفر، وما كيتحفظش فهاد الموقع.</p>' +
-      '<p class="ex-note">الأسئلة ديال داك التسجيل كاينة فالـ PDF الرسمي اللي كيجي مع الملف — حل الورقة قدامك وسمع، ومن بعد صحّح.</p>' +
+      '<p class="ex-note">الأسئلة الخاص بـ داك التسجيل موجودة فالـ PDF الرسمي الذي كيجي مع الملف — حل الورقة قدامك وسمع، ومن بعد صحّح.</p>' +
       '<div class="btn-row">' +
       '<input id="eigen-file" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus" style="display:none">' +
       '<button class="btn btn-gold" data-action="eigen-pick"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> اختار ملف الصوت</button>' +
@@ -499,7 +499,7 @@ function ltrNum(s) { return window.H.ltrNum(s); }
       if (eigenUrl) { try { URL.revokeObjectURL(eigenUrl); } catch (e) {} }
       eigenUrl = url;
       audio.src = url;
-      info.textContent = name + ' • ' + eigenMb(size) + (remember ? ' • محفوظ فالهاتف' : ' • غير هاد المرة');
+      info.textContent = name + ' • ' + eigenMb(size) + (remember ? ' • محفوظ فالهاتف' : ' • غير هذا المرة');
       box.style.display = 'block';
     };
 
@@ -528,7 +528,7 @@ function ltrNum(s) { return window.H.ltrNum(s); }
           t.textContent = '▶ كمّل المؤقّت';
           return;
         }
-        if (eigenLeft <= 0) { setMsg('المؤقّت وصل لـ 00:00. رجّعو لـ 40:00 باش تعاود.', true); return; }
+        if (eigenLeft <= 0) { setMsg('المؤقّت وصل لـ 00:00. رجّعو لـ 40:00 لكي تعاود.', true); return; }
         try { audio.play(); } catch (e) {}
         t.textContent = '⏸ وقّف المؤقّت';
         eigenTicker = setInterval(function () {
@@ -563,7 +563,7 @@ function ltrNum(s) { return window.H.ltrNum(s); }
           if (eigenUrl) { try { URL.revokeObjectURL(eigenUrl); } catch (e) {} eigenUrl = null; }
           eigenLeft = EIGEN_TOTAL;
           setClock();
-          setMsg('تحيّد الملف من هاد الهاتف.', false);
+          setMsg('تحيّد الملف من هذا الهاتف.', false);
         }).catch(function () {
           setMsg('ما قدرناش نحيّدو من التخزين. عاود جرّب من بعد ما تعاود تحمّل الصفحة.', true);
         });
@@ -578,7 +578,7 @@ function ltrNum(s) { return window.H.ltrNum(s); }
         if (!file) return;
         setMsg('', false);
         if (file.size > EIGEN_MAX_MB * 1024 * 1024) {
-          setMsg('الملف كبير بزاف (' + eigenMb(file.size) + '). الحد الأقصى ' + EIGEN_MAX_MB + ' ميغا.', true);
+          setMsg('الملف كبير كثيراً (' + eigenMb(file.size) + '). الحد الأقصى ' + EIGEN_MAX_MB + ' ميغا.', true);
           fileInput.value = '';
           return;
         }
@@ -597,15 +597,15 @@ function ltrNum(s) { return window.H.ltrNum(s); }
               setMsg('', false);
             })
             .catch(function () {
-              setMsg('قدرنا نشغّلو، ولكن ما قدرناش نخبّيوه فالهاتف (التخزين ممنوع ولا عامر). إلا سدّيتي الصفحة، غادي تحتاج تختارو من جديد.', true);
+              setMsg('قدرنا نشغّلو، ولكن ما قدرناش نخبّيوه فالهاتف (التخزين ممنوع ولا عامر). إلا سدّيتي الصفحة، سوف تحتاج تختارو من جديد.', true);
             });
           fileInput.value = '';
         }).catch(function (err) {
           fileInput.value = '';
           if (err && err.message === 'timeout') {
-            setMsg('المتصفح تأخّر بزاف فقراية الملف. جرب ملف أصغر ولا صيغة MP3.', true);
+            setMsg('المتصفح تأخّر كثيراً فقراية الملف. جرب ملف أصغر ولا صيغة MP3.', true);
           } else {
-            setMsg('المتصفح ما قدرش يقرا هاد الملف. تأكد أنه ملف صوتي صحيح (MP3 / M4A / WAV).', true);
+            setMsg('المتصفح ما قدرش يقرا هذا الملف. تأكد أنه ملف صوتي صحيح (MP3 / M4A / WAV).', true);
           }
         });
       };
@@ -639,7 +639,7 @@ function ltrNum(s) { return window.H.ltrNum(s); }
     container.innerHTML =
       '<div class="panel"><h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/><path d="M8 14h8"/><path d="M8 17h5"/></svg> امتحان B1 التجريبي</h2>' +
       '<p class="muted">صيغة ÖSD Zertifikat B1 — كل قسم من 100 نقطة والنجاح 60 نقطة. افتح قسماً واحداً في كل مرة، وكل قسم مكتمل = 20 نقطة XP.</p>' +
-      '<p class="ex-note"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> «القراءة — امتحان كامل» = 5 أجزاء و30 سؤالاً في 65 دقيقة، بنفس شكل ورقة ÖSD. 🎧 «الاستماع — امتحان كامل» = 4 أجزاء و30 سؤالاً في 40 دقيقة بصوت Google Translate TTS (آلي، ماشي تسجيل رسمي) على نصوص كتبناها. الأقسام اللي مكتوب عليها «تدريب سريع» هي نسخ أقصر بنفس النوعيات. كلشي مكتوب عندنا للتدريب، ماشي ورقة رسمية من ÖSD.</p>' +
+      '<p class="ex-note"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> «القراءة — امتحان كامل» = 5 أجزاء و30 سؤالاً في 65 دقيقة، بنفس شكل ورقة ÖSD. 🎧 «الاستماع — امتحان كامل» = 4 أجزاء و30 سؤالاً في 40 دقيقة بصوت Google Translate TTS (آلي، ليس تسجيل رسمي) على نصوص كتبناها. الأقسام الذي مكتوب عليها «تدريب سريع» هي نسخ أقصر بنفس النوعيات. كلشي مكتوب عندنا للتدريب، ليست ورقة رسمية من ÖSD.</p>' +
       '<div class="ex-grid">' + cards + echtCard() + eigenCard() + '</div>' +
       '<div class="btn-row" style="margin-top:14px">' +
       '<button class="btn btn-navy" data-action="results"' + (doneCount === 0 ? ' disabled' : '') + '>📊 عرض النتائج ' + ltrNum('(' + doneCount + ' / ' + keys.length + ')') + '</button>' +
@@ -804,8 +804,8 @@ function ltrNum(s) { return window.H.ltrNum(s); }
     }
     state.detail[section] = 'أجبت صحيحاً على ' + correct + ' من ' + total + ' سؤالاً.' +
       (section === 'hoeren' ? ' النصوص المكتوبة ظهرت أعلاه للمراجعة.' : '') +
-      (section === 'lesenFull' ? ' شرح كل سؤال كاين تحت الجزء ديالو.' : '') +
-      (section === 'hoerenTts' ? ' شرح كل سؤال كاين تحت الجزء ديالو.' : '');
+      (section === 'lesenFull' ? ' شرح كل سؤال موجود تحت الجزء ديالو.' : '') +
+      (section === 'hoerenTts' ? ' شرح كل سؤال موجود تحت الجزء ديالو.' : '');
     awardXP(section);
     return { correct: correct, total: total, answered: answered, score: score };
   }
@@ -884,7 +884,7 @@ function ltrNum(s) { return window.H.ltrNum(s); }
     var answered = Object.keys(state.answers.lesenFull || {}).length;
     var html = '<div class="panel"><h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Lesen — امتحان كامل</h2>' +
       '<p class="muted">⏱ ' + minutes + ' دقيقة • 5 أجزاء • 30 سؤالاً • النجاح 60 / 100 (18 سؤالاً صحيحاً)</p>' +
-      '<p class="ex-note">هادي نسخة تدريبية مكتوبة عندنا على نفس شكل ورقة ÖSD Zertifikat B1 (5 أجزاء و30 سؤالاً في 65 دقيقة) — ماشي ورقة رسمية من ÖSD.</p>' +
+      '<p class="ex-note">هذه نسخة تدريبية مكتوبة عندنا على نفس شكل ورقة ÖSD Zertifikat B1 (5 أجزاء و30 سؤالاً في 65 دقيقة) — ليست ورقة رسمية من ÖSD.</p>' +
       '<div class="ex-timer" id="exTimer-lesenFull">' + fmtTime(timerRemaining('lesenFull')) + '</div>' +
       '<div class="btn-row">' +
       '<button class="btn btn-gold" data-action="timer-start" data-part="lesenFull" data-min="' + minutes + '">▶ ابدأ المؤقت (' + minutes + ' دقيقة)</button>' +
@@ -926,7 +926,7 @@ function ltrNum(s) { return window.H.ltrNum(s); }
     };
     var prevClick = container.onclick;
     container.onclick = function (ev) { if (prevClick) prevClick(ev); updateCount(); };
-    /* أسئلة الإعلانات كتختار من قائمة، ماشي بزر */
+    /* أسئلة الإعلانات كتختار من قائمة، ليس بزر */
     container.onchange = function (ev) {
       var t = ev.target || ev.srcElement;
       if (!t || !t.getAttribute) return;
@@ -960,7 +960,7 @@ function ltrNum(s) { return window.H.ltrNum(s); }
     }
     return any;
   }
-  /* واش المتصفح يقدر ينطق بالألمانية؟ three states: ok / loading / no-german / no-api */
+  /* هل المتصفح يقدر ينطق بالألمانية؟ three states: ok / loading / no-german / no-api */
   function ttsSupport() {
     if (typeof window === 'undefined' || !window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') {
       return { ok: false, reason: 'no-api' };
@@ -987,7 +987,7 @@ function ltrNum(s) { return window.H.ltrNum(s); }
         u.lang = (support.voice && support.voice.lang) || 'de-DE';
         u.rate = 0.9;
         u.onend = run;
-        /* إلا فشل الصوت في وسط الجملة (ماشي توقيف من عندنا): نوقف ونبيّن النص */
+        /* إلا فشل الصوت في وسط الجملة (ليس توقيف من عندنا): نوقف ونبيّن النص */
         u.onerror = function (ev) {
           var err = ev && ev.error;
           if (err === 'interrupted' || err === 'canceled') return;
@@ -1018,7 +1018,7 @@ function ltrNum(s) { return window.H.ltrNum(s); }
         if (state.section !== 'hoerenTts') return;
         if (allVoices().length) { renderHoerenTts(container); return; }
         if (state.ttsVoiceChecks < 1) { state.ttsVoiceChecks++; renderHoerenTts(container); return; }
-        /* بعد ما جربنا: ما كاين حتى صوت فالمتصفح → نعاملوها بحال «ما كاينش صوت ألماني» */
+        /* بعد ما جربنا: ما موجود حتى صوت فالمتصفح → نعاملوها بحال «لا يوجد صوت ألماني» */
         state.ttsNoVoice = true;
         renderHoerenTts(container);
       };
@@ -1027,15 +1027,15 @@ function ltrNum(s) { return window.H.ltrNum(s); }
     }
     var noVoiceNote = '';
     if (support.reason === 'no-german') {
-      noVoiceNote = '⚠ هاد الجهاز ما عندوش صوت ألماني فالمتصفح — النصوص مكتوبة تحت وتقدر تقراها، وتقدر تسمعها من متصفح آخر (Chrome ولا Safari) ولا من الرابط الرسمي.';
+      noVoiceNote = '⚠ هذا الجهاز ما عندوش صوت ألماني فالمتصفح — النصوص مكتوبة تحت وتقدر تقراها، وتقدر تسمعها من متصفح آخر (Chrome ولا Safari) ولا من الرابط الرسمي.';
     } else if (support.reason === 'no-api') {
-      noVoiceNote = '⚠ هاد المتصفح ما كيدعمش النطق (SpeechSynthesis) — النصوص مكتوبة تحت وتقدر تقراها.';
+      noVoiceNote = '⚠ هذا المتصفح ما كيدعمش النطق (SpeechSynthesis) — النصوص مكتوبة تحت وتقدر تقراها.';
     } else if (support.reason === 'loading') {
-      noVoiceNote = '… كنشوفو واش كاين صوت ألماني فالمتصفح.';
+      noVoiceNote = '… كنشوفو هل موجود صوت ألماني فالمتصفح.';
     }
     var html = '<div class="panel"><h2>🎧 Hören — امتحان كامل</h2>' +
       '<p class="muted">⏱ ' + minutes + ' دقيقة • ' + ltrNum(String((d.parts || []).length)) + ' أجزاء • ' + ltrNum(String(total)) + ' سؤالاً • النجاح 60 / 100</p>' +
-      '<p class="ex-note">الصوت هنا آلي: تسجيل Google Translate TTS (ماشي تسجيل رسمي ديال ÖSD)، والنطق ديال المتصفح (SpeechSynthesis) كيتستعمل غير كاحتياط إلا ما تحمّلش الملف. باش تسمع أصوات بشرية حقيقية، دخل لقسم «استماع حقيقي — أصوات رسمية».</p>' +
+      '<p class="ex-note">الصوت هنا آلي: تسجيل Google Translate TTS (ليس تسجيل رسمي الخاص بـ ÖSD)، والنطق الخاص بـ المتصفح (SpeechSynthesis) كيتستعمل غير كاحتياط إلا ما تحمّلش الملف. لكي تسمع أصوات بشرية حقيقية، دخل لقسم «استماع حقيقي — أصوات رسمية».</p>' +
       (noVoiceNote ? '<p class="ex-note" id="exTtsVoiceNote" style="font-weight:700;color:#c0392b">' + safeEsc(noVoiceNote) + '</p>' : '<p class="ex-note" id="exTtsVoiceNote"></p>') +
       '<div class="ex-timer" id="exTimer-hoerenTts">' + fmtTime(timerRemaining('hoerenTts')) + '</div>' +
       '<div class="btn-row">' +
@@ -1054,7 +1054,7 @@ function ltrNum(s) { return window.H.ltrNum(s); }
         '<div class="btn-row">' +
         (support.ok
           ? '<button class="btn btn-gold" data-action="tts-play" data-part="' + part.id + '">' + (playing ? '⏹ وقّف الصوت' : '▶ شغّل الجزء') + '</button>'
-          : '<button class="btn btn-gold" disabled>' + (support.reason === 'loading' ? '… كنشوفو الصوت' : '🔇 ما كاينش صوت ألماني') + '</button>') +
+          : '<button class="btn btn-gold" disabled>' + (support.reason === 'loading' ? '… كنشوفو الصوت' : '🔇 لا يوجد صوت ألماني') + '</button>') +
         '<button class="btn btn-outline" data-action="tts-transcript" data-part="' + part.id + '">' + (showT ? '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.2A9.7 9.7 0 0 1 12 5c5 0 9 4.6 9 7 0 .9-.6 2-1.7 3.2"/><path d="M6.7 6.7C4.6 8.1 3 10.1 3 12c0 2.4 4 7 9 7 1.6 0 3-.4 4.3-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg> خبّي النص' : '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg> النص (Transcript)') + '</button>' +
         '</div>' +
         '<div class="ex-text" id="exTtsScript-' + part.id + '" style="display:' + (showT ? '' : 'none') + '">' + transcriptHtml(part) + '</div>';
@@ -1083,7 +1083,7 @@ function ltrNum(s) { return window.H.ltrNum(s); }
     var html = '<div class="panel"><h2>🎧 Hören — الاستماع</h2>' +
       '<p class="muted">⏱ ' + HOER_MIN + ' دقيقة • 15 سؤالاً • النجاح 60 / 100 — استمع إلى كل جزء ثم أجب عن أسئلته. بعد التصحيح يُعرض النص المكتوب للمراجعة.</p>' +
       '<p class="ex-note">نسخة مختصرة: 15 سؤالاً بدل 30، والمدة ' + HOER_MIN + ' دقيقة بدل حوالي 40.</p>' +
-      '<p class="ex-note">الصوت هنا آلي: تسجيل Google Translate TTS (ماشي تسجيل رسمي ديال ÖSD). باش تسمع أصوات بشرية حقيقية، دخل لقسم «استماع حقيقي — أصوات رسمية».</p>' +
+      '<p class="ex-note">الصوت هنا آلي: تسجيل Google Translate TTS (ليس تسجيل رسمي الخاص بـ ÖSD). لكي تسمع أصوات بشرية حقيقية، دخل لقسم «استماع حقيقي — أصوات رسمية».</p>' +
       '<div class="ex-timer" id="exTimer-hoeren">' + fmtTime(timerRemaining('hoeren')) + '</div>' +
       '<div class="btn-row">' +
       '<button class="btn btn-gold" data-action="timer-start" data-part="hoeren" data-min="' + HOER_MIN + '">▶ ابدأ المؤقت (' + HOER_MIN + ' دقيقة)</button>' +
@@ -1131,7 +1131,7 @@ function ltrNum(s) { return window.H.ltrNum(s); }
     var min = task.minWords || 80;
     var max = task.maxWords || 120;
     var hint = '';
-    if (n === 0) hint = ' — اكتب نصك دابا';
+    if (n === 0) hint = ' — اكتب نصك الآن';
     else if (n < min) hint = ' — باقي ' + (min - n) + ' كلمة على الأقل';
     else if (n > max) hint = ' — زايد ' + (n - max) + ' كلمة، اختصر';
     else hint = ' <svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg> داخل المجال';
@@ -1141,8 +1141,8 @@ function ltrNum(s) { return window.H.ltrNum(s); }
     var d = (window.EXAM_DATA && window.EXAM_DATA.schreiben) || { tasks: [] };
     var html = '<div class="panel"><h2>✍ Schreiben — الكتابة</h2>' +
       '<p class="muted">⏱ 60 دقيقة • 3 مهام • النجاح 60 / 100 — ' + safeEsc(d.instructionsAr || '') + '</p>' +
-      '<p class="ex-note">التقسيم الرسمي ديال ÖSD ZB1: الجزء 1 = 40 نقطة، الجزء 2 = 40، الجزء 3 = 20. المجموع 100 والنجاح 60.</p>' +
-      '<p class="ex-note">⚠ نقاط الكتابة ذاتية: قارن نصك مع نموذج الإجابة وحدّد في لائحة التحقق ما حققته فعلاً — هذا ليس تصحيحاً تلقائياً، ولكن الحساب كيمشي بالتقسيم الرسمي.</p>';
+      '<p class="ex-note">التقسيم الرسمي الخاص بـ ÖSD ZB1: الجزء 1 = 40 نقطة، الجزء 2 = 40، الجزء 3 = 20. المجموع 100 والنجاح 60.</p>' +
+      '<p class="ex-note">⚠ نقاط الكتابة ذاتية: قارن نصك مع نموذج الإجابة وحدّد في لائحة التحقق ما حققته فعلاً — هذا ليس تصحيحاً تلقائياً، ولكن الحساب يذهب بالتقسيم الرسمي.</p>';
     d.tasks.forEach(function (task, ti) {
       var checks = state.schreibChecks[task.id] || [];
       var showModel = !!state.schreibModel[task.id];
@@ -1188,8 +1188,8 @@ function ltrNum(s) { return window.H.ltrNum(s); }
       }
     };
   }
-  /* النقط كتحسب بالتقسيم الرسمي 40/40/20: كل مهمة كتعطي نسبة من عناصر التحقق
-     ديالها × وزنها الرسمي، والمجموع كيتقرّب للفوق بحال ما كيديرو المصححين. */
+  /* النقط تُحسب بالتقسيم الرسمي 40/40/20: كل مهمة كتعطي نسبة من عناصر التحقق
+     المقابلة لها × وزنها الرسمي، والمجموع كيتقرّب للفوق بحال ما يفعلون المصححين. */
   function schreibenTotals() {
     var total = 0, done = 0, score = 0;
     var rows = [];
@@ -1230,8 +1230,8 @@ function ltrNum(s) { return window.H.ltrNum(s); }
     var d = (window.EXAM_DATA && window.EXAM_DATA.sprechen) || { parts: [] };
     var html = '<div class="panel"><h2>🗣 Sprechen — التحدث</h2>' +
       '<p class="muted">⏱ ' + (d.durationMin || 15) + ' دقيقة • 3 أجزاء • النجاح 60 / 100 — ' + safeEsc(d.instructionsAr || '') + '</p>' +
-      '<p class="ex-note">التقسيم الرسمي ديال ÖSD ZB1: الجزء 1 = 28 نقطة، الجزء 2 = 40، الجزء 3 = 16، والنطق (Aussprache) = 16. المجموع 100 والنجاح 60.</p>' +
-      '<p class="ex-note">⚠ نقاط التحدث ذاتية: تدرّب بالمؤقت، ثم قارن كلامك مع نموذج الإجابة وحدّد في التقييم الذاتي ما حققته — هذا ليس تصحيحاً تلقائياً، ولكن الحساب كيمشي بالتقسيم الرسمي.</p>';
+      '<p class="ex-note">التقسيم الرسمي الخاص بـ ÖSD ZB1: الجزء 1 = 28 نقطة، الجزء 2 = 40، الجزء 3 = 16، والنطق (Aussprache) = 16. المجموع 100 والنجاح 60.</p>' +
+      '<p class="ex-note">⚠ نقاط التحدث ذاتية: تدرّب بالمؤقت، ثم قارن كلامك مع نموذج الإجابة وحدّد في التقييم الذاتي ما حققته — هذا ليس تصحيحاً تلقائياً، ولكن الحساب يذهب بالتقسيم الرسمي.</p>';
     d.parts.forEach(function (part, pi) {
       var showModel = !!state.sprechModel[part.id];
       var checks = state.sprechChecks[part.id] || [];
@@ -1261,7 +1261,7 @@ function ltrNum(s) { return window.H.ltrNum(s); }
     });
     var ausChecks = state.sprechChecks['aussprache'] || [];
     html += '<h3 style="color:#0f2a4a;margin-top:22px">Aussprache — النطق <span class="muted">(' + AUSSPRACHE_POINTS + ' نقطة)</span></h3>' +
-      '<p class="muted">تقييم النطق عندو 16 نقطة مستقلة فالتقسيم الرسمي. سجّل راسك فالتيليفون وسمع، ولا خلي شي حد يسمعك، ومن بعد حدّد.</p>';
+      '<p class="muted">تقييم النطق لديه 16 نقطة مستقلة فالتقسيم الرسمي. سجّل راسك فالتيليفون وسمع، ولا اترك شي حد يسمعك، ومن بعد حدّد.</p>';
     AUSSPRACHE_CHECKS.forEach(function (item, ci) {
       html += '<label class="ex-check"><input type="checkbox" data-sprech="aussprache" data-check="' + ci + '"' + (ausChecks[ci] ? ' checked' : '') + '> <span>' + safeEsc(item) + '</span></label>';
     });

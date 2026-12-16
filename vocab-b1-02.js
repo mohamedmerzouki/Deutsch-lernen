@@ -130,7 +130,7 @@ window.VOCAB_B1_RAW = (window.VOCAB_B1_RAW || []).concat([
   ["Ärztin","die","طبيبة","Die Ärztin arbeitet im Krankenhaus.","الطبيبة تعمل في المستشفى.","الصحة","B1","die Ärztinnen"],
   ["Asyl", "das", "اللجوء", "Er hat einen Antrag auf Asyl gestellt.", "قدم طلب لجوء.", "الحياة في ألمانيا", "B1", "die Asyle"],
   ["aufheben","","يرفع / يحتفظ","Heb bitte die Quittung auf.","احتفظ بالوصل من فضلك.","أفعال","B1",""],
-  ["Atem","der","نَفَس","Ich habe keinen Atem mehr beim Treppensteigen.","لم يبق لي نَفَس عند صعود الدرج.","الصحة","B1","-"],
+  ["Atem","der","نَفَس","Ich habe keinen Atem mehr beim Treppensteigen.","لم يبق لي نَفَس عند صعود السلّم.","الصحة","B1","-"],
   ["aufhören","","يتوقف","Bitte hör mit dem Lärm auf.","من فضلك توقف عن الضجيج.","أفعال","B1",""],
   ["aufladen","","يشحن","Ich muss mein Handy aufladen.","يجب أن أشحن هاتفي.","الإعلام والتكنولوجيا","B1",""],
   ["auflösen","","يحل / يذيب","Die Firma hat sich aufgelöst.","الشركة حلت نفسها.","أفعال العمل","B1",""],

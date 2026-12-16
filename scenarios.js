@@ -3,7 +3,7 @@
    البيانات كتجي من scenarios-b1/scenarios-b1-data.js (window.SCENARIO_PACKS_B1).
    هذا الملف كيعرض فقط: ما كيعدلش ولا كيزيد أي محتوى.
    التصحيح: الجواب كيتقارن مع answer + alt_answers، بعد trim وتوحيد الحروف.
-   بعد كل جواب كيبان: الشرح العربي، اسم القاعدة بالألمانية، ومثال ثاني بالعربية.
+   بعد كل جواب يظهر: الشرح العربي، اسم القاعدة بالألمانية، ومثال ثاني بالعربية.
    -------------------------------------------------------------------------- */
 (function () {
   'use strict';
@@ -38,9 +38,9 @@
     return false;
   }
   function recordAnswer(packId, exId, ok) {
-    /* المحرّك الموحّد: التمرين عندو قوة وتاريخ استحقاق بحال الكلمات */
+    /* المحرّك الموحّد: التمرين له قوة وتاريخ استحقاق مثل الكلمات */
     if (window.Srs) window.Srs.record('ex:' + packId + ':' + exId, ok);
-    /* لوحة المهارات: تمرين المواقف كيمشي للمهارة المكتوبة فيه (قواعد/مفردات) */
+    /* لوحة المهارات: تمرين المواقف يذهب للمهارة المكتوبة فيه (قواعد/مفردات) */
     if (window.Skills) {
       var sk = 'vocabulary';
       try {
@@ -105,7 +105,7 @@
     var accepted = [ex.answer].concat(ex.alt_answers || []);
     var altLine = accepted.length > 1 ? '<p class="muted" style="margin:4px 0 0">كيتقبل حتى: ' + accepted.map(function (a) { return '<b dir="ltr">' + esc(a) + '</b>'; }).join(' • ') + '</p>' : '';
     return '<div class="sc-fb ' + (ok ? 'ok' : 'bad') + '">' +
-      '<p class="sc-verdict">' + (ok ? ICO_OK + ' صحيح' : ICO_NO + ' ماشي صحيح — الجواب: <b dir="ltr">' + esc(ex.answer) + '</b>') + '</p>' +
+      '<p class="sc-verdict">' + (ok ? ICO_OK + ' صحيح' : ICO_NO + ' ليس صحيح — الجواب: <b dir="ltr">' + esc(ex.answer) + '</b>') + '</p>' +
       altLine +
       '<p class="sc-why">' + esc(ex.explanation_ar || '') + '</p>' +
       (ex.rule ? '<p class="sc-rule" dir="ltr">' + esc(ex.rule) + '</p>' : '') +
@@ -154,7 +154,7 @@
       '<p class="muted" dir="ltr">' + esc(pack.title.de) + '</p>' +
       '<p>' + esc(pack.goal.ar) + '</p>' +
       '<p class="muted">' + esc(pack.setting.ar) + '</p>' +
-      '<p class="ex-wc">' + (sc.done ? 'جاوبت على ' + sc.done + ' من ' + sc.total + ' — صحيح: ' + sc.correct : 'ما زال ما جاوبتي على والو') + '</p>' +
+      '<p class="ex-wc">' + (sc.done ? 'جاوبت على ' + sc.done + ' من ' + sc.total + ' — صحيح: ' + sc.correct : 'لم تجب على أي شيء بعد') + '</p>' +
       '</div>';
 
     /* الحوار */
@@ -181,7 +181,7 @@
 
     /* التمارين */
     html += '<div class="panel"><h2>✏️ تمارين (' + (pack.exercises || []).length + ')</h2>' +
-      '<p class="muted">كل جواب كيبان مع الشرح واسم القاعدة ومثال ثاني.</p>';
+      '<p class="muted">كل جواب يظهر مع الشرح واسم القاعدة ومثال ثاني.</p>';
     (pack.exercises || []).forEach(function (ex, i) {
       html += exerciseHtml(ex, i, mine[ex.id]);
     });

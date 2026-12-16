@@ -1,8 +1,8 @@
 /* dashboard.js — لوحة المهارات الست
    --------------------------------------------------------------------------
-   كتعرض لكل مهارة: وين واصل دابا (على آخر النتائج)، والاتجاه (كيطلع /
-   واقف / نازل) مقارنة مع النتائج اللي قبلها. إلا ما كانتش نتائج كتقول
-   ديك الساعة بصراحة، وإلا كانت غير نتيجة ولا جوج كتقول "الصورة مازال ضعيفة".
+   تعرض لكل مهارة: أين وصلت الآن (على آخر النتائج)، والاتجاه (يرتفع /
+   ثابت / نازل) مقارنة مع النتائج السابقة. إذا لم تكن هناك نتائج تقول
+   ذلك بوضوح، وإلا كانت نتيجة أو اثنتان تقول "الصورة مازال ضعيفة".
    -------------------------------------------------------------------------- */
 (function () {
   'use strict';
@@ -30,7 +30,7 @@ function ltrNum(s) { return window.H.ltrNum(s); }
     if (n >= 3 && n <= 10) return n + ' نتائج';
     return n + ' نتيجة';
   }
-  /* الرقم بلاتيني داخل النص العربي باش ما ينقلبش (34- بدل -34) */
+  /* الرقم بلاتيني داخل النص العربي لكي لا ينقلب (34- بدل -34) */
   function num(x) {
     return '<span dir="ltr">' + Math.abs(Math.round(x)) + '</span>';
   }
@@ -48,7 +48,7 @@ function ltrNum(s) { return window.H.ltrNum(s); }
 
     if (s.empty) {
       return '<div class="dash-card empty">' + head + body +
-        '<p class="dash-empty">ما عندك حتى نتيجة فهاد المهارة دابا — منين تدير أول تمرين، غادي يبان هنا وين واصل.</p></div>';
+        '<p class="dash-empty">لا توجد أي نتيجة في هذه المهارة الآن — عندما تؤدي أول تمرين، سيظهر هنا تقدمك.</p></div>';
     }
 
     var stand = s.standing ? s.standing.ar : '—';
@@ -57,13 +57,13 @@ function ltrNum(s) { return window.H.ltrNum(s); }
 
     var dirHtml;
     if (s.thin) {
-      dirHtml = '<span class="dash-chip thin">الصورة مازال ضعيفة — نتيجة ولا جوج ما كافيينش باش نحكم على الاتجاه</span>';
+      dirHtml = '<span class="dash-chip thin">الصورة لا تزال ضعيفة — نتيجة أو اثنتان لا تكفيان للحكم على الاتجاه</span>';
     } else if (!s.direction) {
-      dirHtml = '<span class="dash-chip thin">باقي شوية نتائج باش يبان الاتجاه</span>';
+      dirHtml = '<span class="dash-chip thin">بقيت نتائج قليلة ليظهر الاتجاه</span>';
     } else if (s.direction.key === 'up') {
-      dirHtml = '<span class="dash-chip up">كيطلع بـ ' + num(pct(s.delta)) + ' نقطة على اللي قبل</span>';
+      dirHtml = '<span class="dash-chip up">كيطلع بـ ' + num(pct(s.delta)) + ' نقطة عن السابق</span>';
     } else if (s.direction.key === 'down') {
-      dirHtml = '<span class="dash-chip down">نازل بـ ' + num(pct(s.delta)) + ' نقطة على اللي قبل</span>';
+      dirHtml = '<span class="dash-chip down">نازل بـ ' + num(pct(s.delta)) + ' نقطة عن السابق</span>';
     } else {
       dirHtml = '<span class="dash-chip flat">واقف فبلاصتو — الفرق ' + num(pct(s.delta)) + ' نقطة برك</span>';
     }
@@ -89,11 +89,11 @@ function ltrNum(s) { return window.H.ltrNum(s); }
 
     var summary;
     if (withData === 0) {
-      summary = 'مازال ما عندك حتى نتيجة مسجلة. دير أي تمرين فالتطبيق وغادي تبان هنا المهارة ديالو.';
+      summary = 'لا توجد أي نتيجة مسجلة بعد. أدِّ أي تمرين في التطبيق وستظهر هنا مهارته.';
     } else {
       summary = 'مسجل عندك نتائج فـ ' + withData + ' من 6 مهارات. ' +
-        (improving === 1 ? 'مهارة وحدة كتطلع. ' : improving ? improving + ' كيطلعو. ' : '') +
-        (dropping === 1 ? 'ومهارة وحدة نازلة — هي أولوية المراجعة. ' : dropping ? dropping + ' نازلين — هادوك أولوية المراجعة. ' : '') +
+        (improving === 1 ? 'مهارة واحدة ترتفع. ' : improving ? improving + ' مهارات ترتفع. ' : '') +
+        (dropping === 1 ? 'ومهارة واحدة تنخفض — هي أولوية المراجعة. ' : dropping ? dropping + ' مهارات تنخفض — هذه أولوية المراجعة. ' : '') +
         (withData < 6 ? 'الباقي مازال بلا نتائج.' : '');
     }
 
@@ -102,7 +102,7 @@ function ltrNum(s) { return window.H.ltrNum(s); }
         '<h2>المهارات الست</h2>' +
         '<p class="muted" style="margin:0 0 10px">' + esc(summary) + '</p>' +
         '<div class="dash-grid">' + all.map(cardHtml).join('') + '</div>' +
-        '<p class="dash-note">الحالة كتتحسب على آخر 3 نتائج، والاتجاه كيقارن آخر 3 نتائج مع اللي قبلهم. التحدث والكتابة نقاطهم ذاتية (تقييم ذاتي)، ماشي تصحيح آلي.</p>' +
+        '<p class="dash-note">الحالة تُحسب على آخر 3 نتائج، والاتجاه يقارن آخر 3 نتائج مع ما قبلها. التحدث والكتابة نقاطهم ذاتية (تقييم ذاتي)، ليس تصحيح آلي.</p>' +
       '</div>';
   }
 
