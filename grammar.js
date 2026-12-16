@@ -139,14 +139,14 @@
         '<div class="gr-de">Deutsch</div>' +
         '<h3>المستوى ' + safeEsc(l.key) + '</h3>' +
         '<div class="gr-meta">' + safeEsc(l.desc) + '</div>' +
-        '<div class="gr-meta">📚 ' + l.data.length + ' موضوعاً • ✅ أكملت ' + d + ' من ' + l.data.length + '</div>' +
-        '<button class="btn btn-gold" data-action="level" data-level="' + l.key + '">▶️ افتح مواضيع ' + safeEsc(l.key) + '</button>' +
+        '<div class="gr-meta">📚 ' + l.data.length + ' موضوعاً • <svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> أكملت ' + d + ' من ' + l.data.length + '</div>' +
+        '<button class="btn btn-gold" data-action="level" data-level="' + l.key + '">▶ افتح مواضيع ' + safeEsc(l.key) + '</button>' +
         '</div>';
     }).join('');
     container.innerHTML =
-      '<div class="panel"><h2>📖 القواعد</h2>' +
+      '<div class="panel"><h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> القواعد</h2>' +
       '<p class="muted">قواعد الألمانية مشروحة بالعربية من A1 إلى B1 — ' + total + ' موضوعاً، كل موضوع فيه شرح وأمثلة وتدريب من 4 أسئلة. أكمل تدريب أي موضوع = 10 نقاط XP.</p>' +
-      '<p class="muted">تقدّمك: ✅ أكملت ' + done + ' من ' + total + ' موضوعاً.</p>' +
+      '<p class="muted">تقدّمك: <svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> أكملت ' + done + ' من ' + total + ' موضوعاً.</p>' +
       '<div class="gr-grid">' + cards + '</div>' +
       '</div>';
     bindContainer(container);
@@ -165,13 +165,13 @@
     var items = l.data.map(function (t, idx) {
       var isDone = !!xpGiven[t.id];
       return '<button class="gr-topic" data-action="topic" data-topic="' + safeEsc(t.id) + '">' +
-        '<div class="gr-t-ar">' + (idx + 1) + '. ' + safeEsc(t.titleAr) + (isDone ? ' <span class="gr-done">✅ مكتمل (+10 XP)</span>' : '') + '</div>' +
+        '<div class="gr-t-ar">' + (idx + 1) + '. ' + safeEsc(t.titleAr) + (isDone ? ' <span class="gr-done"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> مكتمل (+10 XP)</span>' : '') + '</div>' +
         '<div class="gr-t-de">' + safeEsc(t.titleDe) + '</div>' +
         '<div class="gr-t-sum">' + safeEsc(t.summaryAr || '') + '</div>' +
         '</button>';
     }).join('');
     container.innerHTML =
-      '<div class="panel"><h2>📖 قواعد المستوى ' + safeEsc(l.key) + '</h2>' +
+      '<div class="panel"><h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> قواعد المستوى ' + safeEsc(l.key) + '</h2>' +
       '<p class="muted">' + safeEsc(l.desc) + ' — ' + l.data.length + ' موضوعاً • أكملت ' + countDone(l.data) + ' منها.</p>' +
       items +
       '<div class="btn-row" style="margin-top:14px">' +
@@ -201,24 +201,24 @@
     state.topicId = topicId;
     state.answers = {};
     state.finished = false;
-    var html = '<div class="panel"><h2>📖 ' + safeEsc(t.titleAr) + '</h2>' +
+    var html = '<div class="panel"><h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> ' + safeEsc(t.titleAr) + '</h2>' +
       '<div class="gr-h-de">' + safeEsc(t.titleDe) + ' • المستوى ' + safeEsc(t.level || '') + '</div>';
     (t.explanation || []).forEach(function (p) {
       html += '<p class="gr-p">' + safeEsc(p) + '</p>';
     });
     html += tableHtml(t.table);
     if (t.examples && t.examples.length) {
-      html += '<h3 style="color:#0f2a4a;margin-top:16px">💬 أمثلة:</h3>';
+      html += '<h3 style="color:#0f2a4a;margin-top:16px"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H8l-5 3 1.5-5A8 8 0 1 1 21 12z"/></svg> أمثلة:</h3>';
       t.examples.forEach(function (ex) {
         html += '<div class="gr-ex"><div class="gr-ex-de">' + safeEsc(ex.de) + '</div>' +
           '<div class="gr-ex-ar">' + safeEsc(ex.ar) + '</div></div>';
       });
     }
     if (t.tips && t.tips.length) {
-      html += '<h3 style="color:#0f2a4a;margin-top:16px">💡 نصائح:</h3><ul class="gr-tips">' +
+      html += '<h3 style="color:#0f2a4a;margin-top:16px"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/><path d="M9.5 19h5"/><path d="M10.5 21.5h3"/></svg> نصائح:</h3><ul class="gr-tips">' +
         t.tips.map(function (tip) { return '<li>' + safeEsc(tip) + '</li>'; }).join('') + '</ul>';
     }
-    html += '<h3 style="color:#0f2a4a;margin-top:18px">✏️ تدريب — ' + (t.quiz ? t.quiz.length : 0) + ' أسئلة</h3>' +
+    html += '<h3 style="color:#0f2a4a;margin-top:18px">✏ تدريب — ' + (t.quiz ? t.quiz.length : 0) + ' أسئلة</h3>' +
       '<p class="muted">اختر جواباً لكل سؤال — التصحيح فوري. أكمل الأسئلة الأربعة لتحصل على 10 نقاط XP (مرة واحدة لهذا الموضوع).</p>';
     (t.quiz || []).forEach(function (q, qi) {
       html += '<p class="gr-q">' + (qi + 1) + '. ' + safeEsc(q.q) + '</p><div class="gr-opts">';
@@ -256,11 +256,11 @@
       var allOk = correct === total;
       res.innerHTML = '<div class="gr-score">نتيجتك: <span class="' + (allOk ? 'pass' : 'fail') + '">' + correct + ' / ' + total + '</span></div>' +
         '<p class="gr-note">' +
-        (allOk ? '🎉 ممتاز! أجبت عن كل الأسئلة صحيحاً.' : 'راجع الشرح والأمثلة أعلاه، ثم أعد التدريب من جديد.') +
-        (gotXP ? ' <b>+10 XP 🎉</b>' : ' (نقاط XP لهذا الموضوع أُخذت من قبل)') +
+        (allOk ? '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg> ممتاز! أجبت عن كل الأسئلة صحيحاً.' : 'راجع الشرح والأمثلة أعلاه، ثم أعد التدريب من جديد.') +
+        (gotXP ? ' <b>+10 XP <svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></b>' : ' (نقاط XP لهذا الموضوع أُخذت من قبل)') +
         '</p>' +
         '<div class="btn-row" style="margin-top:10px">' +
-        '<button class="btn btn-gold" data-action="retry">🔄 إعادة التدريب</button>' +
+        '<button class="btn btn-gold" data-action="retry"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.8-6.3"/><path d="M21 4v5h-5"/></svg> إعادة التدريب</button>' +
         '<button class="btn btn-outline" data-action="list">📚 رجوع لقائمة المواضيع</button>' +
         '</div>';
     }
@@ -283,7 +283,7 @@
     var ex = container.querySelector('#grExplain-' + qi);
     if (ex) {
       var right = oi === q.answer;
-      ex.innerHTML = '<div class="gr-explain">' + (right ? '✅ صحيح! ' : '❌ الجواب الصحيح: <b>' + safeEsc(q.opts[q.answer]) + '</b> — ') +
+      ex.innerHTML = '<div class="gr-explain">' + (right ? '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> صحيح! ' : '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg> الجواب الصحيح: <b>' + safeEsc(q.opts[q.answer]) + '</b> — ') +
         safeEsc(q.explainAr || '') + '</div>';
     }
     finishQuizIfDone(container, topic);
@@ -311,7 +311,7 @@
     injectStyle();
     if (typeof window === 'undefined' ||
         (!window.GRAMMAR_A1 && !window.GRAMMAR_A2 && !window.GRAMMAR_B1)) {
-      container.innerHTML = '<div class="panel"><h2>📖 القواعد</h2>' +
+      container.innerHTML = '<div class="panel"><h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> القواعد</h2>' +
         '<p class="muted">تعذّر تحميل بيانات القواعد. تأكد من اتصالك ثم أعد فتح التطبيق.</p></div>';
       return;
     }

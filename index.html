@@ -28,6 +28,7 @@ header .brand{font-size:24px;font-weight:800}
 header .sub{font-size:13px;opacity:.85;margin-top:2px}
 header .row{margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:12px;padding:4px 10px;border-radius:999px}
+.ico{width:17px;height:17px;vertical-align:-3px;margin-inline-end:5px;flex:none}
 .i-ok,.i-no{width:16px;height:16px;vertical-align:-3px;margin-inline-end:5px;flex:none}
 .badge .bi{vertical-align:-2px;margin-inline-end:4px}
 .badge.gold{background:var(--gold);border-color:var(--gold);color:#231a00;font-weight:700}
@@ -234,12 +235,12 @@ ol.tight li{margin-bottom:4px}
   <div class="brand">🎓 تعلّم الألمانية</div>
   <div class="sub">بطاقات الكلمات • التكرار المتباعد • الأوسبيلدونغ في ألمانيا</div>
   <div class="row">
-    <button class="badge gold" id="installBtn" style="display:none;cursor:pointer;border:0;font-family:inherit">⬇️ ثبّت التطبيق على هاتفك</button>
+    <button class="badge gold" id="installBtn" style="display:none;cursor:pointer;border:0;font-family:inherit">⬇ ثبّت التطبيق على هاتفك</button>
     <span class="badge" id="offlineBadge" style="display:none"><svg class="bi" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.8a16 16 0 0 1 4.3-2.4"/><path d="M12 5c3.6 0 6.9 1.4 9.4 3.8"/><path d="M5.6 12.4A11 11 0 0 1 12 10c1 0 2 .1 2.9.4"/><path d="M8.9 15.9A6 6 0 0 1 12 15c.6 0 1.2.1 1.7.3"/><path d="M12 19h.01"/><path d="M3 3l18 18"/></svg> يعمل دون إنترنت</span>
     <span class="badge" id="onlineBadge"><svg class="bi" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.7 2.6 15.3 0 18"/><path d="M12 3c-2.6 2.7-2.6 15.3 0 18"/></svg> متصل</span>
   </div>
 </header>
-<div id="iosInstallHint" class="ios-hint" style="display:none">📲 للتثبيت على iPhone: اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية»</div>
+<div id="iosInstallHint" class="ios-hint" style="display:none">للتثبيت على iPhone: اضغط زر المشاركة ⬆ ثم «إضافة إلى الشاشة الرئيسية»</div>
 
 <div id="levelUpBanner" class="levelup" style="display:none"></div>
 
@@ -254,17 +255,17 @@ ol.tight li{margin-bottom:4px}
     </div>
 
     <div class="panel" id="todayPanel">
-      <h2>🎯 درس اليوم</h2>
+      <h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg> درس اليوم</h2>
       <div id="todayBody"></div>
     </div>
 
     <div class="panel" id="pathPanel">
-      <h2>🛤️ طريقك من A1 لـ B1</h2>
+      <h2>🛤 طريقك من A1 لـ B1</h2>
       <div id="pathBody"></div>
     </div>
 
     <div class="panel">
-      <h2>⭐ مستواك ونقاط XP</h2>
+      <h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/></svg> مستواك ونقاط XP</h2>
       <div id="xpHome"></div>
     </div>
 
@@ -274,12 +275,12 @@ ol.tight li{margin-bottom:4px}
     </div>
 
     <div class="panel">
-      <h2>🎯 هدف اليوم</h2>
+      <h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg> هدف اليوم</h2>
       <div class="goal-flex">
         <div class="ring" id="goalRingHome"></div>
         <div>
           <div id="goalTextHome" style="font-weight:800;font-size:17px;color:var(--navy)"></div>
-          <p class="muted" style="margin:4px 0 0">راجع كلمات كل يوم لتحافظ على السلسلة 🔥 — تقدر تبدّل الهدف من صفحة التقدم.</p>
+          <p class="muted" style="margin:4px 0 0">راجع كلمات كل يوم لتحافظ على السلسلة <svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 6-2.7 6-6 0-4-3-6-4-10-2 2-2 4-2 5-1-1-2-2-2-4-2 2-4 5-4 9 0 3.3 2 6 6 6z"/></svg> — تقدر تبدّل الهدف من صفحة التقدم.</p>
         </div>
       </div>
     </div>
@@ -291,15 +292,15 @@ ol.tight li{margin-bottom:4px}
     </div>
 
     <div class="panel" id="placementPanel">
-      <h2>🧭 اختبار تحديد المستوى</h2>
+      <h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M16 8l-2.5 5.5L8 16l2.5-5.5z"/></svg> اختبار تحديد المستوى</h2>
       <p class="muted" id="placementStatus">12 سؤالا تحدد مستواك: A1 أو A2 أو B1 — وبعدها نبدأ من المستوى المناسب لك.</p>
-      <button class="btn btn-gold" id="btnPlacement">▶️ ابدأ اختبار تحديد المستوى</button>
+      <button class="btn btn-gold" id="btnPlacement">▶ ابدأ اختبار تحديد المستوى</button>
     </div>
 
     <div class="panel">
-      <h2>🗣️ مواقف من الحياة الحقيقية</h2>
+      <h2>🗣 مواقف من الحياة الحقيقية</h2>
       <p class="muted">مقابلة عمل، فندق، طبيب، مطار، والجيران — حوار كامل بالترجمة، جمل جاهزة، وتمارين بشرح لكل جواب.</p>
-      <button class="btn btn-gold" id="btnScenarios">🗣️ افتح المواقف (B1)</button>
+      <button class="btn btn-gold" id="btnScenarios">🗣 افتح المواقف (B1)</button>
     </div>
 
     <div class="panel">
@@ -309,33 +310,33 @@ ol.tight li{margin-bottom:4px}
     </div>
 
     <div class="panel">
-      <h2>📖 قصص قصيرة</h2>
+      <h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> قصص قصيرة</h2>
       <p class="muted">اسمع قصصا ألمانية قصيرة وجاوب على أسئلة عليها — للسمع والنطق.</p>
-      <button class="btn btn-navy" id="btnStories">📖 افتح القصص</button>
+      <button class="btn btn-navy" id="btnStories"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> افتح القصص</button>
     </div>
 
     <div class="panel">
-      <h2>📝 امتحان B1 التجريبي</h2>
+      <h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/><path d="M8 14h8"/><path d="M8 17h5"/></svg> امتحان B1 التجريبي</h2>
       <p class="muted">امتحان تجريبي بصيغة ÖSD: قراءة كاملة (5 أجزاء و30 سؤالاً في 65 دقيقة)، تدريب سريع للقراءة، استماع، كتابة، تحدث — كل قسم من 100 نقطة والنجاح 60. مكتوب للتدريب، ماشي ورقة رسمية.</p>
-      <button class="btn btn-navy" id="btnExam">📝 افتح الامتحان التجريبي</button>
+      <button class="btn btn-navy" id="btnExam"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/><path d="M8 14h8"/><path d="M8 17h5"/></svg> افتح الامتحان التجريبي</button>
     </div>
 
     <div class="panel">
-      <h2>📖 القواعد</h2>
+      <h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> القواعد</h2>
       <p class="muted">قواعد الألمانية مشروحة بالعربية من A1 إلى B1 — 36 موضوعاً مع أمثلة وتدريب، وكل تدريب مكتمل = 10 نقاط XP.</p>
-      <button class="btn btn-navy" id="btnGrammar">📖 افتح القواعد</button>
+      <button class="btn btn-navy" id="btnGrammar"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> افتح القواعد</button>
     </div>
 
     <div class="panel">
       <h2>📊 تقدمك حسب المستوى</h2>
       <div id="levelBars"></div>
-      <button class="btn btn-gold" id="btnReview">▶️ ابدأ المراجعة (<span id="dueCountBtn">0</span> كلمة)</button>
-      <button class="btn btn-navy" id="btnNew">🆕 كلمات جديدة</button>
-      <button class="btn btn-outline" id="btnQuizHome">✏️ اختبر نفسك — 10 أسئلة</button>
+      <button class="btn btn-gold" id="btnReview">▶ ابدأ المراجعة (<span id="dueCountBtn">0</span> كلمة)</button>
+      <button class="btn btn-navy" id="btnNew"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg> كلمات جديدة</button>
+      <button class="btn btn-outline" id="btnQuizHome">✏ اختبر نفسك — 10 أسئلة</button>
     </div>
 
     <div class="panel">
-      <h2>🧠 كيف تحفظ الكلمات؟</h2>
+      <h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 0 0-5 2 3 3 0 0 0-2 4 3 3 0 0 0 1 5 3 3 0 0 0 6 1z"/><path d="M12 5a3 3 0 0 1 5 2 3 3 0 0 1 2 4 3 3 0 0 1-1 5 3 3 0 0 1-6 1z"/></svg> كيف تحفظ الكلمات؟</h2>
       <ol class="tight">
         <li>اقلب البطاقة وشوف المعنى بالعربية وجملة مثال.</li>
         <li>قيّم نفسك: <b>عرفتها</b> أو <b>ما عرفتهاش</b>.</li>
@@ -357,23 +358,23 @@ ol.tight li{margin-bottom:4px}
   <!-- ============ STUDY ============ -->
   <section id="view-study" class="view">
     <div class="pills" id="deckPills">
-      <button class="pill active" data-deck="due">🔁 المراجعة</button>
+      <button class="pill active" data-deck="due"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg> المراجعة</button>
       <button class="pill" data-deck="A1">A1</button>
       <button class="pill" data-deck="A2">A2</button>
       <button class="pill" data-deck="B1">B1</button>
       <button class="pill" data-deck="B1-EXAM">B1 – كلمات الامتحان</button>
       <button class="pill" data-deck="B1-ZUSATZ">B1 – إضافي</button>
       <button class="pill" data-deck="all">الكل</button>
-      <button class="pill gold" data-deck="fav">⭐ المفضلة</button>
+      <button class="pill gold" data-deck="fav"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/></svg> المفضلة</button>
     </div>
     <label class="autoplay-row">🔊 تشغيل الصوت تلقائيا عند ظهور البطاقة
       <input type="checkbox" id="autoplayToggle">
     </label>
     <div id="studyArea"></div>
     <div id="studyEmpty" class="panel" style="display:none">
-      <h2>🎉 لا كلمات هنا!</h2>
+      <h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg> لا كلمات هنا!</h2>
       <p id="studyEmptyText"></p>
-      <button class="btn btn-gold" id="btnStudyNew">🆕 راجع كلمات جديدة</button>
+      <button class="btn btn-gold" id="btnStudyNew"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg> راجع كلمات جديدة</button>
       <button class="btn btn-outline" id="btnStudyHome">🏠 رجوع للرئيسية</button>
     </div>
   </section>
@@ -381,13 +382,13 @@ ol.tight li{margin-bottom:4px}
   <!-- ============ QUIZ ============ -->
   <section id="view-quiz" class="view">
     <div id="quizSetup" class="panel">
-      <h2>✏️ اختبار — 10 أسئلة</h2>
+      <h2>✏ اختبار — 10 أسئلة</h2>
       <p class="muted">اختار نوع الاختبار والمستوى:</p>
       <h3>نوع الاختبار</h3>
       <div class="pills" id="quizModePills">
-        <button class="pill active" data-mode="mcq">🔀 اختيار من متعدد</button>
+        <button class="pill active" data-mode="mcq"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg> اختيار من متعدد</button>
         <button class="pill" data-mode="listen">🔊 استماع</button>
-        <button class="pill" data-mode="typing">⌨️ كتابة</button>
+        <button class="pill" data-mode="typing">⌨ كتابة</button>
       </div>
       <h3>المستوى</h3>
       <div class="pills" id="quizPills">
@@ -399,7 +400,7 @@ ol.tight li{margin-bottom:4px}
         <button class="pill" data-quiz="B1-ZUSATZ">B1-ZUSATZ</button>
       </div>
       <p class="muted" id="quizModeDesc">أسئلة في الاتجاهين: كلمة ألمانية ← معناها بالعربية، ومعنى عربي ← الكلمة الألمانية. كل جواب صحيح = 10 نقاط XP.</p>
-      <button class="btn btn-gold" id="btnStartQuiz">▶️ ابدأ الاختبار</button>
+      <button class="btn btn-gold" id="btnStartQuiz">▶ ابدأ الاختبار</button>
     </div>
     <div id="quizArea" style="display:none"></div>
   </section>
@@ -409,17 +410,17 @@ ol.tight li{margin-bottom:4px}
     <div id="dashArea"></div>
     <div class="stats">
       <div class="stat"><div class="num" id="pLearned">0</div><div class="lbl">كلمة محفوظة <svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true" ><path d="M20 6L9 17l-5-5"/></svg></div></div>
-      <div class="stat"><div class="num" id="pDue">0</div><div class="lbl">تنتظر المراجعة 🔁</div></div>
+      <div class="stat"><div class="num" id="pDue">0</div><div class="lbl">تنتظر المراجعة <svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div></div>
       <div class="stat"><div class="num" id="pStreak">0</div><div class="lbl">يوم متتالي <svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true" ><path d="M12 3s5 4.6 5 9a5 5 0 0 1-10 0c0-1.6.6-3.1 1.6-4.6C9.4 10 12 9 12 3z"/></svg></div></div>
-      <div class="stat"><div class="num gold" id="pXp">0</div><div class="lbl">نقاط XP ⭐</div></div>
+      <div class="stat"><div class="num gold" id="pXp">0</div><div class="lbl">نقاط XP <svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/></svg></div></div>
     </div>
     <p class="muted" id="pBestStreak" style="text-align:center;margin:0 0 12px;display:none"></p>
     <div class="panel">
-      <h2>⭐ مستواك</h2>
+      <h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/></svg> مستواك</h2>
       <div id="xpProgress"></div>
     </div>
     <div class="panel">
-      <h2>🎯 هدف اليوم</h2>
+      <h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg> هدف اليوم</h2>
       <div class="goal-flex">
         <div class="ring" id="goalRingProgress"></div>
         <div>
@@ -430,7 +431,7 @@ ol.tight li{margin-bottom:4px}
       </div>
     </div>
     <div class="panel">
-      <h2>🏅 الشارات</h2>
+      <h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M12 11l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"/><path d="M8 4h8"/></svg> الشارات</h2>
       <div class="badges" id="badgesGrid"></div>
     </div>
     <div class="panel">
@@ -438,15 +439,15 @@ ol.tight li{margin-bottom:4px}
       <div id="levelBarsProgress"></div>
     </div>
     <div class="panel">
-      <h2>💾 نسخة احتياطية للتقدم</h2>
+      <h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v10"/><path d="M8 9l4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> نسخة احتياطية للتقدم</h2>
       <p class="muted">تقدمك محفوظ في هاد الهاتف فقط. صدّر نسخة واحفظها، وإلا بدلت الهاتف ولا مسحت المتصفح تقدر ترجعها من هنا.</p>
-      <button class="btn btn-navy" id="btnExportProgress">⬇️ صدّر التقدم (ملف JSON)</button>
-      <button class="btn btn-outline" id="btnImportProgress">⬆️ استرجع من ملف</button>
+      <button class="btn btn-navy" id="btnExportProgress">⬇ صدّر التقدم (ملف JSON)</button>
+      <button class="btn btn-outline" id="btnImportProgress">⬆ استرجع من ملف</button>
       <input type="file" id="importProgressFile" accept=".json,application/json" style="display:none">
       <p class="muted" id="backupStatus" style="margin:8px 0 0"></p>
     </div>
     <div class="panel">
-      <h2>👤 حسابك</h2>
+      <h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-3.6 3.4-5.5 7.5-5.5s7.5 1.9 7.5 5.5"/></svg> حسابك</h2>
       <div id="accountArea"></div>
     </div>
   </section>
@@ -508,7 +509,7 @@ ol.tight li{margin-bottom:4px}
 </nav>
 
 <footer>
-  تعلّم الألمانية بالبطاقات • صُنع للمغاربة المقبلين على الأوسبيلدونغ 🇲🇦🇩🇪<br>
+  تعلّم الألمانية بالبطاقات • صُنع للمغاربة المقبلين على الأوسبيلدونغ<br>
   يعمل دون إنترنت بعد أول زيارة • ausbildungmorocco.com
 </footer>
 <script src="srs.js"></script>
@@ -892,11 +893,11 @@ const LEVELS = [
 ];
 const XP_PER_CORRECT = 10;
 const BADGES = [
-  { id: 'first10', icon: '🌱', name: 'أول 10 كلمات', desc: 'احفظ أول 10 كلمات' },
-  { id: 'streak7', icon: '🔥', name: '7 أيام متتالية', desc: 'راجع 7 أيام متتالية' },
-  { id: 'master100', icon: '💯', name: '100 كلمة محفوظة', desc: 'احفظ 100 كلمة' },
-  { id: 'perfect', icon: '🏆', name: 'اختبار مثالي', desc: 'احصل على 10/10 في اختبار' },
-  { id: 'xp500', icon: '⭐', name: '500 نقطة XP', desc: 'اجمع 500 نقطة خبرة' }
+  { id: 'first10', icon: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11"/><path d="M12 11C12 7 9 5 5 5c0 4 3 6 7 6z"/><path d="M12 13c0-3 3-5 7-5 0 3-3 5-7 5z"/></svg>', name: 'أول 10 كلمات', desc: 'احفظ أول 10 كلمات' },
+  { id: 'streak7', icon: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 6-2.7 6-6 0-4-3-6-4-10-2 2-2 4-2 5-1-1-2-2-2-4-2 2-4 5-4 9 0 3.3 2 6 6 6z"/></svg>', name: '7 أيام متتالية', desc: 'راجع 7 أيام متتالية' },
+  { id: 'master100', icon: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 17L16 7"/><circle cx="7.5" cy="7.5" r="2.2"/><circle cx="16.5" cy="16.5" r="2.2"/></svg>', name: '100 كلمة محفوظة', desc: 'احفظ 100 كلمة' },
+  { id: 'perfect', icon: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0z"/><path d="M8 5H5v2a3 3 0 0 0 3 3"/><path d="M16 5h3v2a3 3 0 0 1-3 3"/><path d="M12 12v4"/><path d="M9 20h6"/><path d="M10 20v-4h4v4"/></svg>', name: 'اختبار مثالي', desc: 'احصل على 10/10 في اختبار' },
+  { id: 'xp500', icon: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/></svg>', name: '500 نقطة XP', desc: 'اجمع 500 نقطة خبرة' }
 ];
 const GOAL_OPTIONS = [5, 10, 15, 20];
 
@@ -1049,7 +1050,7 @@ function checkBadges() {
 }
 function showLevelUp(name) {
   const b = el('levelUpBanner');
-  b.textContent = '🎉 مستوى جديد! أنت الآن: ' + name;
+  b.textContent = 'مستوى جديد! أنت الآن: ' + name;
   b.style.display = '';
   setTimeout(function () { b.style.display = 'none'; }, 4000);
 }
@@ -1082,6 +1083,8 @@ function setGoal(n) {
 }
 
 /* ================= Favorites ================= */
+var STAR_ON = '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/></svg>';
+var STAR_OFF = '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/></svg>';
 function isFavorite(id) { return store.favorites.indexOf(id) !== -1; }
 function toggleFavorite(id) {
   const i = store.favorites.indexOf(id);
@@ -1317,7 +1320,7 @@ function ringSVG(done, goal, size) {
 function xpBarHTML(lv) {
   let nextTxt;
   if (lv.next) nextTxt = (lv.nextXp - lv.xp) + ' نقطة XP للمستوى التالي: <b>' + lv.next.name + '</b>';
-  else nextTxt = 'وصلت لأعلى مستوى! 👑';
+  else nextTxt = 'وصلت لأعلى مستوى!';
   return '<div style="display:flex;justify-content:space-between;font-size:15px"><span>مستواك: <b>' + lv.name + '</b></span><span><b>' + lv.xp + '</b> XP</span></div>' +
     '<div class="bar"><div style="width:' + Math.round(lv.progress * 100) + '%"></div></div>' +
     '<div class="muted">' + nextTxt + '</div>';
@@ -1447,16 +1450,16 @@ function renderToday() {
   const p = todayPlan();
   const rows = [];
   rows.push({
-    action: 'due', ic: '🔁',
+    action: 'due', ic: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>',
     t: p.due > 0 ? ('راجع ' + p.due + ' بطاقة' + (p.dueTotal > p.due ? ' (من ' + p.dueTotal + ' مستحقة)' : '')) : 'ما كاينش كلمات مستحقة دابا',
     s: 'بطاقات المراجعة بالتكرار المتباعد'
   });
   rows.push({
-    action: 'new', ic: '🆕',
+    action: 'new', ic: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>',
     t: p.newCount > 0 ? ('تعلّم ' + p.newCount + ' كلمة جديدة') : 'زد كلمات جديدة من مستواك',
     s: 'كلمات جديدة من ' + currentLevelName()
   });
-  if (p.grammar) rows.push({ action: 'grammar', ic: '📖', t: 'قاعدة اليوم: ' + (p.grammar.titleAr || p.grammar.titleDe), s: (p.grammar.titleDe || '') + ' • ' + (p.grammar.level || '') });
+  if (p.grammar) rows.push({ action: 'grammar', ic: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>', t: 'قاعدة اليوم: ' + (p.grammar.titleAr || p.grammar.titleDe), s: (p.grammar.titleDe || '') + ' • ' + (p.grammar.level || '') });
   if (p.story) rows.push({ action: 'story', ic: '🎧', t: 'استمع: ' + (p.story.titleAr || p.story.title), s: 'نص قصير بالصوت — ' + (p.story.level || '') });
   box.innerHTML = '<p class="muted" style="margin:0 0 10px">جلسة وحدة، حوالي <b>' + p.minutes + ' دقيقة</b> — كلشي من هنا:</p>' +
     rows.map(function (r) {
@@ -1464,7 +1467,7 @@ function renderToday() {
         '<span class="today-ic">' + r.ic + '</span>' +
         '<span><span class="today-t">' + esc(r.t) + '</span><br><span class="today-s">' + esc(r.s) + '</span></span></button>';
     }).join('') +
-    '<button class="btn btn-gold" id="btnTodayStart" style="margin-top:4px">▶️ ابدأ درس اليوم</button>';
+    '<button class="btn btn-gold" id="btnTodayStart" style="margin-top:4px">▶ ابدأ درس اليوم</button>';
   box.querySelectorAll('[data-today]').forEach(function (b) {
     b.addEventListener('click', function () { runTodayStep(b.getAttribute('data-today')); });
   });
@@ -1494,13 +1497,13 @@ function renderPath() {
   let stepText, btnLabel, btnMode;
   if (curStat.pct < 100) {
     stepText = 'الخطوة الجاية: كمّل ' + cur + ' — باقي ' + (curStat.total - curStat.learned) + ' كلمة.';
-    btnLabel = '▶️ كمّل ' + cur; btnMode = 'level';
+    btnLabel = '▶ كمّل ' + cur; btnMode = 'level';
   } else if (nextStat) {
     stepText = 'كمّلت ' + cur + ' كامل! الخطوة الجاية: ' + nextStat.l + ' (' + nextStat.total + ' كلمة).';
-    btnLabel = '▶️ ابدأ ' + nextStat.l; btnMode = 'level';
+    btnLabel = '▶ ابدأ ' + nextStat.l; btnMode = 'level';
   } else {
     stepText = 'وصلت لآخر مستوى — الخطوة الجاية: امتحان B1 التجريبي.';
-    btnLabel = '📝 امتحان B1'; btnMode = 'exam';
+    btnLabel = 'امتحان B1'; btnMode = 'exam';
   }
   let html = '<div class="path">';
   stats.forEach(function (s, i) {
@@ -1547,7 +1550,7 @@ function renderHome() {
   const done = reviewedToday(), goal = store.goal || 10;
   el('goalRingHome').innerHTML = ringSVG(done, goal, 84);
   el('goalTextHome').textContent = done >= goal
-    ? '🎉 برافو! حققت هدف اليوم (' + done + ' / ' + goal + ')'
+    ? '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg> برافو! حققت هدف اليوم (' + done + ' / ' + goal + ')'
     : 'راجعت ' + done + ' من ' + goal + ' كلمة اليوم';
   // placement test status
   const pl = store.placement;
@@ -1579,7 +1582,7 @@ function renderProgress() {
   const bestEl = el('pBestStreak');
   if (bestEl) {
     if (bestStreak > 0) {
-      bestEl.textContent = '🔥 أفضل سلسلة عندك: ' + bestStreak + ' يوم';
+      bestEl.textContent = 'أفضل سلسلة عندك: ' + bestStreak + ' يوم';
       bestEl.style.display = '';
     } else {
       bestEl.style.display = 'none';
@@ -1589,7 +1592,7 @@ function renderProgress() {
   const done = reviewedToday(), goal = store.goal || 10;
   el('goalRingProgress').innerHTML = ringSVG(done, goal, 84);
   el('goalTextProgress').textContent = done >= goal
-    ? '🎉 برافو! حققت هدف اليوم (' + done + ' / ' + goal + ')'
+    ? '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg> برافو! حققت هدف اليوم (' + done + ' / ' + goal + ')'
     : 'راجعت ' + done + ' من ' + goal + ' كلمة اليوم';
   let gp = '';
   GOAL_OPTIONS.forEach(function (g) {
@@ -1741,7 +1744,7 @@ function showStudyEmpty(mode) {
     mode === 'due'
       ? 'لا كلمات تنتظر المراجعة الآن. كل الكلمات في موعدها — عُد غدا أو راجع كلمات جديدة.'
       : mode === 'fav'
-        ? 'ما عندك حتى كلمة مفضلة دابا. اضغط على ⭐ في أي بطاقة باش تزيدها للمفضلة.'
+        ? 'ما عندك حتى كلمة مفضلة دابا. اضغط على النجمة في أي بطاقة باش تزيدها للمفضلة.'
         : 'لا كلمات في هذه المجموعة.';
 }
 function renderCard() {
@@ -1761,7 +1764,7 @@ function renderCard() {
           imgHtml +
           '<div class="de-word" dir="ltr">' + (w.art ? '<span class="art">' + w.art + '</span> ' : '') + esc(w.de) +
           '<small>اضغط على البطاقة لقلبها</small></div>' +
-          '<button class="star' + (fav ? ' on' : '') + '" id="starBtn" title="أضف للمفضلة">' + (fav ? '⭐' : '☆') + '</button>' +
+          '<button class="star' + (fav ? ' on' : '') + '" id="starBtn" title="أضف للمفضلة">' + (fav ? '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/></svg>' : '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/></svg>') + '</button>' +
           '<button class="speak" id="speakBtn" title="اسمع النطق">🔊</button>' +
         '</div>' +
         '<div class="face back">' +
@@ -1792,7 +1795,7 @@ function renderCard() {
     ev.stopPropagation();
     const nowFav = toggleFavorite(w.id);
     ev.target.classList.toggle('on', nowFav);
-    ev.target.textContent = nowFav ? '⭐' : '☆';
+    ev.target.innerHTML = nowFav ? STAR_ON : STAR_OFF;
   });
   el('btnKnown').addEventListener('click', function () { grade(true); });
   el('btnUnknown').addEventListener('click', function () { grade(false); });
@@ -1834,12 +1837,12 @@ function endSession() {
   const s = session;
   el('studyArea').innerHTML =
     '<div class="panel" style="text-align:center">' +
-    '<h2>🎉 أحسنت!</h2>' +
+    '<h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg> أحسنت!</h2>' +
     '<p>راجعت <b>' + s.total + '</b> بطاقة.</p>' +
     '<p><svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg> عرفتها: <b>' + s.known + '</b> &nbsp;•&nbsp; <svg class="i-no" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> ما عرفتهاش: <b>' + s.unknown + '</b></p>' +
-    '<p>⭐ ربحت <b>' + s.xp + '</b> نقطة XP في هاد الجلسة.</p>' +
+    '<p><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/></svg> ربحت <b>' + s.xp + '</b> نقطة XP في هاد الجلسة.</p>' +
     '<p class="muted">الكلمات الصعبة رجعت ليك متباعدة خلال الجلسة، والمحفوظة ترجع بعد مدة أطول.</p>' +
-    '<button class="btn btn-gold" id="btnAgain">🔁 جلسة أخرى</button>' +
+    '<button class="btn btn-gold" id="btnAgain"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg> جلسة أخرى</button>' +
     '<button class="btn btn-outline" id="btnEndHome">🏠 رجوع للرئيسية</button>' +
     '</div>';
   el('btnAgain').addEventListener('click', function () { startStudy(deck === 'single' ? 'due' : deck); });
@@ -2029,7 +2032,7 @@ function answerQuiz(btn) {
   touchStreak();
   const next = document.createElement('button');
   next.className = 'btn btn-navy';
-  next.textContent = quiz.pos + 1 >= quiz.qs.length ? 'شوف النتيجة 🏁' : 'السؤال الجاي ➡️';
+  next.textContent = quiz.pos + 1 >= quiz.qs.length ? 'شوف النتيجة' : 'السؤال الجاي ➡';
   next.addEventListener('click', function () { quiz.pos += 1; renderQuestion(); });
   el('qFeed').appendChild(next);
 }
@@ -2053,7 +2056,7 @@ function answerTyping() {
   touchStreak();
   const next = document.createElement('button');
   next.className = 'btn btn-navy';
-  next.textContent = quiz.pos + 1 >= quiz.qs.length ? 'شوف النتيجة 🏁' : 'السؤال الجاي ➡️';
+  next.textContent = quiz.pos + 1 >= quiz.qs.length ? 'شوف النتيجة' : 'السؤال الجاي ➡';
   next.addEventListener('click', function () { quiz.pos += 1; renderQuestion(); });
   el('qFeed').appendChild(next);
 }
@@ -2063,7 +2066,7 @@ function endQuiz() {
   const xpEarned = s * XP_PER_CORRECT;
   if (s === total && total === 10) unlockBadge('perfect');
   checkBadges();
-  let msg = s >= 9 ? '🏆 ممتاز! أنت جاهز.' : s >= 7 ? '👏 مزيان بزاف! واصل.' : s >= 5 ? '🙂 مقبول — راجع البطاقات وعاود.' : '💪 ما تستسلمش — راجع البطاقات وعاود الاختبار.';
+  let msg = s >= 9 ? '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0z"/><path d="M8 5H5v2a3 3 0 0 0 3 3"/><path d="M16 5h3v2a3 3 0 0 1-3 3"/><path d="M12 12v4"/><path d="M9 20h6"/><path d="M10 20v-4h4v4"/></svg> ممتاز! أنت جاهز.' : s >= 7 ? ' مزيان بزاف! واصل.' : s >= 5 ? ' مقبول — راجع البطاقات وعاود.' : ' ما تستسلمش — راجع البطاقات وعاود الاختبار.';
   let misHtml = '';
   if (quiz.mistakes.length) {
     misHtml = '<h3>الكلمات اللي غلطتي فيها:</h3>';
@@ -2075,8 +2078,8 @@ function endQuiz() {
     '<div class="panel" style="text-align:center">' +
     '<div class="score-big">' + s + ' / ' + total + '</div>' +
     '<p><b>' + msg + '</b></p>' +
-    '<p>⭐ ربحت <b>' + xpEarned + '</b> نقطة XP في هاد الاختبار.</p>' + misHtml +
-    '<button class="btn btn-gold" id="btnQuizAgain">🔁 اختبار جديد</button>' +
+    '<p><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/></svg> ربحت <b>' + xpEarned + '</b> نقطة XP في هاد الاختبار.</p>' + misHtml +
+    '<button class="btn btn-gold" id="btnQuizAgain"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg> اختبار جديد</button>' +
     '<button class="btn btn-outline" id="btnQuizHome2">🏠 رجوع للرئيسية</button>' +
     '</div>';
   el('btnQuizAgain').addEventListener('click', function () { startQuiz(); });

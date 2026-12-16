@@ -3,6 +3,9 @@
    يستعمل المتغيرات العامة من التطبيق: WORDS, shuffle, addXP, playWordAudio, esc, deFull */
 (function () {
   'use strict';
+/* أيقونات SVG صغيرة داخلية — الإيموجي يظهر كمربع فارغ على بعض الأجهزة */
+var ICO = (function () { var m = { eyeoff: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.2A9.7 9.7 0 0 1 12 5c5 0 9 4.6 9 7 0 .9-.6 2-1.7 3.2"/><path d="M6.7 6.7C4.6 8.1 3 10.1 3 12c0 2.4 4 7 9 7 1.6 0 3-.4 4.3-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>', eye: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.5-7 9-7 9 7 9 7-3.5 7-9 7-9-7-9-7z"/><circle cx="12" cy="12" r="3"/></svg>', globe: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z"/></svg>', check: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>', cross: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>' }; return function (n) { return m[n] || ''; }; })();
+
 
   var STYLE_ID = 'games-style';
   var timerId = null;
@@ -56,9 +59,9 @@
     container.innerHTML =
       '<div class="panel"><h2>🎮 الألعاب</h2>' +
       '<p class="muted">العب وتعلّم — كل لعبة تمنحك نقاط XP.</p>' +
-      '<button class="btn btn-gold" data-action="menu-memory">🧠 لعبة الذاكرة</button>' +
+      '<button class="btn btn-gold" data-action="menu-memory"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 0 0-5 2 3 3 0 0 0-2 4 3 3 0 0 0 1 5 3 3 0 0 0 6 1z"/><path d="M12 5a3 3 0 0 1 5 2 3 3 0 0 1 2 4 3 3 0 0 1-1 5 3 3 0 0 1-6 1z"/></svg> لعبة الذاكرة</button>' +
       '<p class="muted">طابِق الكلمة الألمانية مع معناها بالعربية. 8 أزواج — كل زوج صحيح = 5 نقاط XP.</p>' +
-      '<button class="btn btn-navy" data-action="menu-unscramble">🔤 رتّب الحروف</button>' +
+      '<button class="btn btn-navy" data-action="menu-unscramble"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9"/><path d="M4 12h6"/><path d="M4 17h3"/><path d="M16 6v12"/><path d="M13 15l3 3 3-3"/></svg> رتّب الحروف</button>' +
       '<p class="muted">رتّب حروف الكلمة الألمانية من المعنى بالعربية. 10 جولات — كل جواب صحيح = 10 نقاط XP.</p>' +
       '</div>';
   }
@@ -86,12 +89,12 @@
     }
 
     container.innerHTML =
-      '<div class="panel"><h2>🧠 لعبة الذاكرة</h2>' +
+      '<div class="panel"><h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 0 0-5 2 3 3 0 0 0-2 4 3 3 0 0 0 1 5 3 3 0 0 0 6 1z"/><path d="M12 5a3 3 0 0 1 5 2 3 3 0 0 1 2 4 3 3 0 0 1-1 5 3 3 0 0 1-6 1z"/></svg> لعبة الذاكرة</h2>' +
       '<p class="gm-score"><span id="gmMoves">المحاولات: 0</span> &nbsp;•&nbsp; <span id="gmTime">الوقت: 0:00</span> &nbsp;•&nbsp; <span id="gmPairs">الأزواج: 0 / 8</span></p>' +
       '<div class="gm-grid">' + cards.map(cardHtml).join('') + '</div>' +
       '<div class="gm-msg" id="gmMsg"></div>' +
       '<div class="btn-row" style="margin-top:10px">' +
-      '<button class="btn btn-gold" data-action="memory-new">🔄 لعبة جديدة</button>' +
+      '<button class="btn btn-gold" data-action="memory-new"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.8-6.3"/><path d="M21 4v5h-5"/></svg> لعبة جديدة</button>' +
       '<button class="btn btn-outline" data-action="menu">🏠 القائمة</button>' +
       '</div></div>';
 
@@ -135,7 +138,7 @@
             state.done = true;
             stopTimer();
             var msg = container.querySelector('#gmMsg');
-            if (msg) msg.innerHTML = '🎉 برافو! أكملت اللعبة في ' + state.moves + ' محاولة و ' + fmtTime(state.seconds) + ' — كسبت 40 نقطة XP!';
+            if (msg) msg.innerHTML = '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg> برافو! أكملت اللعبة في ' + state.moves + ' محاولة و ' + fmtTime(state.seconds) + ' — كسبت 40 نقطة XP!';
           }
         } else {
           state.lock = true;
@@ -197,7 +200,7 @@
           : '<button class="gm-slot empty" data-slot="' + i + '">_</button>';
       }
       container.innerHTML =
-        '<div class="panel"><h2>🔤 رتّب الحروف</h2>' +
+        '<div class="panel"><h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9"/><path d="M4 12h6"/><path d="M4 17h3"/><path d="M16 6v12"/><path d="M13 15l3 3 3-3"/></svg> رتّب الحروف</h2>' +
         '<p class="gm-score">الجولة ' + (state.round + 1) + ' من ' + words.length + ' &nbsp;•&nbsp; النقاط: ' + state.score + '</p>' +
         '<p class="muted" style="text-align:center">رتّب الحروف لتكوين الكلمة الألمانية التي تعني:</p>' +
         '<p class="gm-clue">' + esc(w.ar) + '</p>' +
@@ -206,9 +209,9 @@
         '<div class="gm-msg" id="gmMsg"></div>' +
         '<div id="gmSpeak"></div>' +
         '<div class="btn-row" style="margin-top:10px">' +
-        '<button class="btn btn-green" data-action="check">✅ تحقق</button>' +
-        '<button class="btn btn-outline" data-action="hint">💡 تلميح</button>' +
-        '<button class="btn btn-outline" data-action="skip">⏭️ تخطي</button>' +
+        '<button class="btn btn-green" data-action="check"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> تحقق</button>' +
+        '<button class="btn btn-outline" data-action="hint"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/><path d="M9.5 19h5"/><path d="M10.5 21.5h3"/></svg> تلميح</button>' +
+        '<button class="btn btn-outline" data-action="skip">⏭ تخطي</button>' +
         '</div>' +
         '<div id="gmNext"></div>' +
         '<button class="btn btn-outline" data-action="menu">🏠 القائمة</button>' +
@@ -224,10 +227,10 @@
       if (state.round >= words.length) {
         stopTimer();
         container.innerHTML =
-          '<div class="panel"><h2>🎉 انتهت اللعبة!</h2>' +
+          '<div class="panel"><h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg> انتهت اللعبة!</h2>' +
           '<p class="score-big">' + state.score + ' / ' + words.length + '</p>' +
           '<p style="text-align:center">أجبت صحيحا على ' + state.score + ' من ' + words.length + ' كلمة — كسبت ' + (state.score * 10) + ' نقطة XP!</p>' +
-          '<button class="btn btn-gold" data-action="unscramble-new">🔄 العب مرة أخرى</button>' +
+          '<button class="btn btn-gold" data-action="unscramble-new"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.8-6.3"/><path d="M21 4v5h-5"/></svg> العب مرة أخرى</button>' +
           '<button class="btn btn-outline" data-action="menu">🏠 القائمة</button></div>';
       } else {
         loadRound();
@@ -236,7 +239,7 @@
 
     function showNextButton() {
       var n = container.querySelector('#gmNext');
-      if (n) n.innerHTML = '<button class="btn btn-navy" data-action="next">التالي ⏭️</button>';
+      if (n) n.innerHTML = '<button class="btn btn-navy" data-action="next">التالي ⏭</button>';
     }
 
     loadRound();
@@ -282,11 +285,11 @@
         if (built === w2.de) {
           state.score++;
           addXP(10);
-          if (msg) { msg.className = 'gm-msg ok'; msg.textContent = '✅ صحيح! برافو عليك — +10 نقاط XP'; }
+          if (msg) { msg.className = 'gm-msg ok'; msg.innerHTML = ICO('check') + 'صحيح! برافو عليك — +10 نقاط XP'; }
           var sp = container.querySelector('#gmSpeak');
           if (sp) sp.innerHTML = '<p style="text-align:center"><span dir="ltr" style="font-weight:800;font-size:20px;color:#0f2a4a">' + esc(deFull(w2)) + '</span> — ' + esc(w2.ar) + ' <button class="btn btn-outline" style="display:inline-block;width:auto;padding:6px 14px;margin-top:4px" data-action="speak" data-id="' + w2.id + '">🔊 اسمعها</button></p>';
         } else {
-          if (msg) { msg.className = 'gm-msg bad'; msg.innerHTML = '❌ خطأ — الكلمة الصحيحة هي: <span dir="ltr">' + esc(deFull(w2)) + '</span> (' + esc(w2.ar) + ')'; }
+          if (msg) { msg.className = 'gm-msg bad'; msg.innerHTML = '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg> خطأ — الكلمة الصحيحة هي: <span dir="ltr">' + esc(deFull(w2)) + '</span> (' + esc(w2.ar) + ')'; }
         }
         showNextButton();
         return;

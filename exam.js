@@ -17,6 +17,9 @@
    عند إكمال كل قسم لأول مرة يمنح التطبيق 20 نقطة XP عبر addXP. */
 (function () {
   'use strict';
+/* أيقونات SVG صغيرة داخلية — الإيموجي يظهر كمربع فارغ على بعض الأجهزة */
+var ICO = (function () { var m = { eyeoff: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.2A9.7 9.7 0 0 1 12 5c5 0 9 4.6 9 7 0 .9-.6 2-1.7 3.2"/><path d="M6.7 6.7C4.6 8.1 3 10.1 3 12c0 2.4 4 7 9 7 1.6 0 3-.4 4.3-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>', eye: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.5-7 9-7 9 7 9 7-3.5 7-9 7-9-7-9-7z"/><circle cx="12" cy="12" r="3"/></svg>', globe: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z"/></svg>', check: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>', cross: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>' }; return function (n) { return m[n] || ''; }; })();
+
 
   var STYLE_ID = 'exam-style';
   var XP_PER_SECTION = 20;
@@ -261,20 +264,20 @@
       return '<div class="ex-card">' +
         '<div class="ex-de">' + safeEsc(m.de) + '</div>' +
         '<h3>' + safeEsc(m.ar) + '</h3>' +
-        '<div class="ex-meta">⏱️ ' + m.min + ' دقيقة • ' + safeEsc(m.desc) + ' • من 100 نقطة</div>' +
+        '<div class="ex-meta">⏱ ' + m.min + ' دقيقة • ' + safeEsc(m.desc) + ' • من 100 نقطة</div>' +
         sectionStatus(k) +
-        '<button class="btn btn-gold" data-action="open" data-section="' + k + '">▶️ ابدأ القسم</button>' +
+        '<button class="btn btn-gold" data-action="open" data-section="' + k + '">▶ ابدأ القسم</button>' +
         '</div>';
     }).join('');
     var doneCount = keys.filter(function (k) { return state.scores[k] !== null && state.scores[k] !== undefined; }).length;
     container.innerHTML =
-      '<div class="panel"><h2>📝 امتحان B1 التجريبي</h2>' +
+      '<div class="panel"><h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/><path d="M8 14h8"/><path d="M8 17h5"/></svg> امتحان B1 التجريبي</h2>' +
       '<p class="muted">صيغة ÖSD Zertifikat B1 — كل قسم من 100 نقطة والنجاح 60 نقطة. افتح قسماً واحداً في كل مرة، وكل قسم مكتمل = 20 نقطة XP.</p>' +
-      '<p class="ex-note">📖 «القراءة — امتحان كامل» = 5 أجزاء و30 سؤالاً في 65 دقيقة، بنفس شكل ورقة ÖSD. 🎧 «الاستماع — امتحان كامل» = 3 أجزاء و15 سؤالاً في 30 دقيقة بصوت المتصفح الألماني على نصوص كتبناها. الأقسام اللي مكتوب عليها «تدريب سريع» هي نسخ أقصر بنفس النوعيات. كلشي مكتوب عندنا للتدريب، ماشي ورقة رسمية من ÖSD.</p>' +
+      '<p class="ex-note"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> «القراءة — امتحان كامل» = 5 أجزاء و30 سؤالاً في 65 دقيقة، بنفس شكل ورقة ÖSD. 🎧 «الاستماع — امتحان كامل» = 3 أجزاء و15 سؤالاً في 30 دقيقة بصوت المتصفح الألماني على نصوص كتبناها. الأقسام اللي مكتوب عليها «تدريب سريع» هي نسخ أقصر بنفس النوعيات. كلشي مكتوب عندنا للتدريب، ماشي ورقة رسمية من ÖSD.</p>' +
       '<div class="ex-grid">' + cards + '</div>' +
       '<div class="btn-row" style="margin-top:14px">' +
       '<button class="btn btn-navy" data-action="results"' + (doneCount === 0 ? ' disabled' : '') + '>📊 عرض النتائج (' + doneCount + ' / ' + keys.length + ')</button>' +
-      '<button class="btn btn-outline" data-action="reset">🔄 إعادة الامتحان من جديد</button>' +
+      '<button class="btn btn-outline" data-action="reset"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.8-6.3"/><path d="M21 4v5h-5"/></svg> إعادة الامتحان من جديد</button>' +
       '</div>' +
       '<p class="ex-note">القراءة والاستماع بتصحيح تلقائي. الكتابة والتحدث بتقييم ذاتي مع نماذج إجابة.</p>' +
       '</div>';
@@ -301,7 +304,7 @@
   function backButton() {
     return '<div class="btn-row" style="margin-top:14px">' +
       '<button class="btn btn-outline" data-action="menu">🏠 رجوع لقائمة الامتحان</button>' +
-      '<button class="btn btn-outline" data-action="reset">🔄 إعادة الامتحان من جديد</button>' +
+      '<button class="btn btn-outline" data-action="reset"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.8-6.3"/><path d="M21 4v5h-5"/></svg> إعادة الامتحان من جديد</button>' +
       '</div>';
   }
   function bindCommon(container) {
@@ -360,13 +363,13 @@
   }
   function renderLesen(container) {
     var d = (window.EXAM_DATA && window.EXAM_DATA.lesen) || { parts: [] };
-    var html = '<div class="panel"><h2>📖 Lesen — القراءة</h2>' +
-      '<p class="muted">⏱️ ' + LESE_MIN + ' دقيقة • 15 سؤالاً • النجاح 60 / 100 — ' + safeEsc(d.instructionsAr || '') + '</p>' +
+    var html = '<div class="panel"><h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Lesen — القراءة</h2>' +
+      '<p class="muted">⏱ ' + LESE_MIN + ' دقيقة • 15 سؤالاً • النجاح 60 / 100 — ' + safeEsc(d.instructionsAr || '') + '</p>' +
       '<p class="ex-note">نسخة مختصرة: 15 سؤالاً بدل 30، والمدة ' + LESE_MIN + ' دقيقة بدل 65.</p>' +
       '<div class="ex-timer" id="exTimer-lesen">' + fmtTime(timerRemaining('lesen')) + '</div>' +
       '<div class="btn-row">' +
-      '<button class="btn btn-gold" data-action="timer-start" data-part="lesen" data-min="' + LESE_MIN + '">▶️ ابدأ المؤقت (' + LESE_MIN + ' دقيقة)</button>' +
-      '<button class="btn btn-outline" data-action="timer-reset" data-part="lesen">🔄 صفّر المؤقت</button>' +
+      '<button class="btn btn-gold" data-action="timer-start" data-part="lesen" data-min="' + LESE_MIN + '">▶ ابدأ المؤقت (' + LESE_MIN + ' دقيقة)</button>' +
+      '<button class="btn btn-outline" data-action="timer-reset" data-part="lesen"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.8-6.3"/><path d="M21 4v5h-5"/></svg> صفّر المؤقت</button>' +
       '</div>';
     d.parts.forEach(function (part, pi) {
       html += '<h3 style="color:#0f2a4a;margin-top:18px">' + safeEsc(part.titleAr || part.title) + '</h3>' +
@@ -511,13 +514,13 @@
     var total = d.totalItems || 30;
     var minutes = d.durationMin || LESE_FULL_MIN;
     var answered = Object.keys(state.answers.lesenFull || {}).length;
-    var html = '<div class="panel"><h2>📖 Lesen — امتحان كامل</h2>' +
-      '<p class="muted">⏱️ ' + minutes + ' دقيقة • 5 أجزاء • 30 سؤالاً • النجاح 60 / 100 (18 سؤالاً صحيحاً)</p>' +
+    var html = '<div class="panel"><h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Lesen — امتحان كامل</h2>' +
+      '<p class="muted">⏱ ' + minutes + ' دقيقة • 5 أجزاء • 30 سؤالاً • النجاح 60 / 100 (18 سؤالاً صحيحاً)</p>' +
       '<p class="ex-note">هادي نسخة تدريبية مكتوبة عندنا على نفس شكل ورقة ÖSD Zertifikat B1 (5 أجزاء و30 سؤالاً في 65 دقيقة) — ماشي ورقة رسمية من ÖSD.</p>' +
       '<div class="ex-timer" id="exTimer-lesenFull">' + fmtTime(timerRemaining('lesenFull')) + '</div>' +
       '<div class="btn-row">' +
-      '<button class="btn btn-gold" data-action="timer-start" data-part="lesenFull" data-min="' + minutes + '">▶️ ابدأ المؤقت (' + minutes + ' دقيقة)</button>' +
-      '<button class="btn btn-outline" data-action="timer-reset" data-part="lesenFull">🔄 صفّر المؤقت</button>' +
+      '<button class="btn btn-gold" data-action="timer-start" data-part="lesenFull" data-min="' + minutes + '">▶ ابدأ المؤقت (' + minutes + ' دقيقة)</button>' +
+      '<button class="btn btn-outline" data-action="timer-reset" data-part="lesenFull"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.8-6.3"/><path d="M21 4v5h-5"/></svg> صفّر المؤقت</button>' +
       '</div>' +
       '<p class="ex-wc" id="exFullCount">أجبت على ' + answered + ' من ' + total + ' سؤالاً</p>';
     (d.parts || []).forEach(function (part) {
@@ -656,20 +659,20 @@
     }
     var noVoiceNote = '';
     if (support.reason === 'no-german') {
-      noVoiceNote = '⚠️ هاد الجهاز ما عندوش صوت ألماني فالمتصفح — النصوص مكتوبة تحت وتقدر تقراها، وتقدر تسمعها من متصفح آخر (Chrome ولا Safari) ولا من الرابط الرسمي.';
+      noVoiceNote = '⚠ هاد الجهاز ما عندوش صوت ألماني فالمتصفح — النصوص مكتوبة تحت وتقدر تقراها، وتقدر تسمعها من متصفح آخر (Chrome ولا Safari) ولا من الرابط الرسمي.';
     } else if (support.reason === 'no-api') {
-      noVoiceNote = '⚠️ هاد المتصفح ما كيدعمش النطق (SpeechSynthesis) — النصوص مكتوبة تحت وتقدر تقراها.';
+      noVoiceNote = '⚠ هاد المتصفح ما كيدعمش النطق (SpeechSynthesis) — النصوص مكتوبة تحت وتقدر تقراها.';
     } else if (support.reason === 'loading') {
       noVoiceNote = '… كنشوفو واش كاين صوت ألماني فالمتصفح.';
     }
     var html = '<div class="panel"><h2>🎧 Hören — امتحان كامل</h2>' +
-      '<p class="muted">⏱️ ' + minutes + ' دقيقة • 3 أجزاء • 15 سؤالاً • النجاح 60 / 100</p>' +
+      '<p class="muted">⏱ ' + minutes + ' دقيقة • 3 أجزاء • 15 سؤالاً • النجاح 60 / 100</p>' +
       '<p class="ex-note">الصوت كيتولد من صوت المتصفح الألماني (SpeechSynthesis) على نصوص كتبناها. ما كنستعملوش ولا كنعاودو ننشرو أي تسجيل صوتي ديال غيرنا.</p>' +
       (noVoiceNote ? '<p class="ex-note" id="exTtsVoiceNote" style="font-weight:700;color:#c0392b">' + safeEsc(noVoiceNote) + '</p>' : '<p class="ex-note" id="exTtsVoiceNote"></p>') +
       '<div class="ex-timer" id="exTimer-hoerenTts">' + fmtTime(timerRemaining('hoerenTts')) + '</div>' +
       '<div class="btn-row">' +
-      '<button class="btn btn-gold" data-action="timer-start" data-part="hoerenTts" data-min="' + minutes + '">▶️ ابدأ المؤقت (' + minutes + ' دقيقة)</button>' +
-      '<button class="btn btn-outline" data-action="timer-reset" data-part="hoerenTts">🔄 صفّر المؤقت</button>' +
+      '<button class="btn btn-gold" data-action="timer-start" data-part="hoerenTts" data-min="' + minutes + '">▶ ابدأ المؤقت (' + minutes + ' دقيقة)</button>' +
+      '<button class="btn btn-outline" data-action="timer-reset" data-part="hoerenTts"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.8-6.3"/><path d="M21 4v5h-5"/></svg> صفّر المؤقت</button>' +
       '</div>' +
       (d.credit ? '<p class="ex-note" id="exTtsStatus">' + safeEsc(d.credit.labelAr || d.credit.label || '') +
         (d.credit.url ? ' <a href="' + safeEsc(d.credit.url) + '" target="_blank" rel="noopener">نموذج ÖSD الرسمي ↗</a>' : '') + '</p>' : '<p class="ex-note" id="exTtsStatus"></p>') +
@@ -682,9 +685,9 @@
         '<p class="muted"><span dir="ltr">' + safeEsc(part.instructions || '') + '</span><br>' + safeEsc(part.instructionsAr || '') + '</p>' +
         '<div class="btn-row">' +
         (support.ok
-          ? '<button class="btn btn-gold" data-action="tts-play" data-part="' + part.id + '">' + (playing ? '⏹ وقّف الصوت' : '▶️ شغّل الجزء') + '</button>'
+          ? '<button class="btn btn-gold" data-action="tts-play" data-part="' + part.id + '">' + (playing ? '⏹ وقّف الصوت' : '▶ شغّل الجزء') + '</button>'
           : '<button class="btn btn-gold" disabled>' + (support.reason === 'loading' ? '… كنشوفو الصوت' : '🔇 ما كاينش صوت ألماني') + '</button>') +
-        '<button class="btn btn-outline" data-action="tts-transcript" data-part="' + part.id + '">' + (showT ? '🙈 خبّي النص' : '📄 النص (Transcript)') + '</button>' +
+        '<button class="btn btn-outline" data-action="tts-transcript" data-part="' + part.id + '">' + (showT ? '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.2A9.7 9.7 0 0 1 12 5c5 0 9 4.6 9 7 0 .9-.6 2-1.7 3.2"/><path d="M6.7 6.7C4.6 8.1 3 10.1 3 12c0 2.4 4 7 9 7 1.6 0 3-.4 4.3-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg> خبّي النص' : '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg> النص (Transcript)') + '</button>' +
         '</div>' +
         '<div class="ex-text" id="exTtsScript-' + part.id + '" style="display:' + (showT ? '' : 'none') + '">' + transcriptHtml(part) + '</div>';
       (part.questions || []).forEach(function (q) {
@@ -710,12 +713,12 @@
   function renderHoeren(container) {
     var h = window.EXAM_HOEREN || { parts: [] };
     var html = '<div class="panel"><h2>🎧 Hören — الاستماع</h2>' +
-      '<p class="muted">⏱️ ' + HOER_MIN + ' دقيقة • 15 سؤالاً • النجاح 60 / 100 — استمع إلى كل جزء ثم أجب عن أسئلته. بعد التصحيح يُعرض النص المكتوب للمراجعة.</p>' +
+      '<p class="muted">⏱ ' + HOER_MIN + ' دقيقة • 15 سؤالاً • النجاح 60 / 100 — استمع إلى كل جزء ثم أجب عن أسئلته. بعد التصحيح يُعرض النص المكتوب للمراجعة.</p>' +
       '<p class="ex-note">نسخة مختصرة: 15 سؤالاً بدل 30، والمدة ' + HOER_MIN + ' دقيقة بدل حوالي 40.</p>' +
       '<div class="ex-timer" id="exTimer-hoeren">' + fmtTime(timerRemaining('hoeren')) + '</div>' +
       '<div class="btn-row">' +
-      '<button class="btn btn-gold" data-action="timer-start" data-part="hoeren" data-min="' + HOER_MIN + '">▶️ ابدأ المؤقت (' + HOER_MIN + ' دقيقة)</button>' +
-      '<button class="btn btn-outline" data-action="timer-reset" data-part="hoeren">🔄 صفّر المؤقت</button>' +
+      '<button class="btn btn-gold" data-action="timer-start" data-part="hoeren" data-min="' + HOER_MIN + '">▶ ابدأ المؤقت (' + HOER_MIN + ' دقيقة)</button>' +
+      '<button class="btn btn-outline" data-action="timer-reset" data-part="hoeren"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.8-6.3"/><path d="M21 4v5h-5"/></svg> صفّر المؤقت</button>' +
       '</div>';
     h.parts.forEach(function (part, pi) {
       var used = state.playsUsed[part.id] || 0;
@@ -729,7 +732,7 @@
         '<p class="ex-wc" id="exPlays-' + part.id + '">مرات التشغيل المتبقية: ' + (limit > 0 ? Math.max(0, limit - used) + ' من ' + limit : 'غير محدودة') + '</p>' +
         '<div id="exTrain-' + part.id + '" style="display:' + (exhausted ? '' : 'none') + '">' +
         '<p class="ex-note">انتهت مرات التشغيل المسموحة في الامتحان الحقيقي. للتدريب يمكنك الاستماع بحرية:</p>' +
-        '<button class="btn btn-outline" data-action="train-play" data-part="' + part.id + '">🔁 استمع مرة أخرى (وضع التدريب)</button>' +
+        '<button class="btn btn-outline" data-action="train-play" data-part="' + part.id + '"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg> استمع مرة أخرى (وضع التدريب)</button>' +
         '</div>';
       part.questions.forEach(function (q, qi) {
         var num = 0;
@@ -737,7 +740,7 @@
         html += questionHtml(part.id + '-' + qi, q, 'hoeren', num + qi + 1);
       });
       if (state.checked.hoeren) {
-        html += '<h4 style="color:#0f2a4a">📄 النص المكتوب (للمراجعة):</h4><div class="ex-text">' + nl2br(part.transcript) + '</div>';
+        html += '<h4 style="color:#0f2a4a"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg> النص المكتوب (للمراجعة):</h4><div class="ex-text">' + nl2br(part.transcript) + '</div>';
       }
     });
     html += '<div id="exResult"></div>' +
@@ -767,9 +770,9 @@
   }
   function renderSchreiben(container) {
     var d = (window.EXAM_DATA && window.EXAM_DATA.schreiben) || { tasks: [] };
-    var html = '<div class="panel"><h2>✍️ Schreiben — الكتابة</h2>' +
-      '<p class="muted">⏱️ 60 دقيقة • 3 مهام • النجاح 60 / 100 — ' + safeEsc(d.instructionsAr || '') + '</p>' +
-      '<p class="ex-note">⚠️ نقاط الكتابة ذاتية: قارن نصك مع نموذج الإجابة وحدّد في لائحة التحقق ما حققته فعلاً — هذا ليس تصحيحاً تلقائياً.</p>';
+    var html = '<div class="panel"><h2>✍ Schreiben — الكتابة</h2>' +
+      '<p class="muted">⏱ 60 دقيقة • 3 مهام • النجاح 60 / 100 — ' + safeEsc(d.instructionsAr || '') + '</p>' +
+      '<p class="ex-note">⚠ نقاط الكتابة ذاتية: قارن نصك مع نموذج الإجابة وحدّد في لائحة التحقق ما حققته فعلاً — هذا ليس تصحيحاً تلقائياً.</p>';
     d.tasks.forEach(function (task, ti) {
       var checks = state.schreibChecks[task.id] || [];
       var showModel = !!state.schreibModel[task.id];
@@ -779,7 +782,7 @@
         (task.promptAr ? '<p class="muted">' + safeEsc(task.promptAr) + '</p>' : '') +
         '<textarea class="ex-area" data-task="' + task.id + '" placeholder="اكتب نصك هنا بالألمانية...">' + safeEsc(txt) + '</textarea>' +
         '<p class="ex-wc" id="exWc-' + task.id + '">' + wordCountLabel(txt, task) + '</p>' +
-        '<button class="btn btn-navy" data-action="toggle-model" data-task="' + task.id + '">' + (showModel ? '🙈 أخفِ نموذج الإجابة' : '👁️ أظهر نموذج الإجابة') + '</button>' +
+        '<button class="btn btn-navy" data-action="toggle-model" data-task="' + task.id + '">' + (showModel ? '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.2A9.7 9.7 0 0 1 12 5c5 0 9 4.6 9 7 0 .9-.6 2-1.7 3.2"/><path d="M6.7 6.7C4.6 8.1 3 10.1 3 12c0 2.4 4 7 9 7 1.6 0 3-.4 4.3-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg> أخفِ نموذج الإجابة' : ICO('eye') + 'أظهر نموذج الإجابة') + '</button>' +
         '<div class="ex-model" id="exModel-' + task.id + '" style="display:' + (showModel ? '' : 'none') + '">' + nl2br(task.modelAnswer) + '</div>' +
         '<h4 style="color:#0f2a4a;margin-top:12px"><svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg> لائحة التحقق — حدّد ما حققته في نصك:</h4>';
       task.checklist.forEach(function (item, ci) {
@@ -845,9 +848,9 @@
   /* ================= Sprechen ================= */
   function renderSprechen(container) {
     var d = (window.EXAM_DATA && window.EXAM_DATA.sprechen) || { parts: [] };
-    var html = '<div class="panel"><h2>🗣️ Sprechen — التحدث</h2>' +
-      '<p class="muted">⏱️ ' + (d.durationMin || 15) + ' دقيقة • 3 أجزاء • النجاح 60 / 100 — ' + safeEsc(d.instructionsAr || '') + '</p>' +
-      '<p class="ex-note">⚠️ نقاط التحدث ذاتية: تدرّب بالمؤقت، ثم قارن كلامك مع نموذج الإجابة وحدّد في التقييم الذاتي ما حققته — هذا ليس تصحيحاً تلقائياً.</p>';
+    var html = '<div class="panel"><h2>🗣 Sprechen — التحدث</h2>' +
+      '<p class="muted">⏱ ' + (d.durationMin || 15) + ' دقيقة • 3 أجزاء • النجاح 60 / 100 — ' + safeEsc(d.instructionsAr || '') + '</p>' +
+      '<p class="ex-note">⚠ نقاط التحدث ذاتية: تدرّب بالمؤقت، ثم قارن كلامك مع نموذج الإجابة وحدّد في التقييم الذاتي ما حققته — هذا ليس تصحيحاً تلقائياً.</p>';
     d.parts.forEach(function (part, pi) {
       var showModel = !!state.sprechModel[part.id];
       var checks = state.sprechChecks[part.id] || [];
@@ -859,16 +862,16 @@
         (part.promptAr ? '<p class="muted">' + safeEsc(part.promptAr) + '</p>' : '') +
         '<div class="ex-timer" id="exTimer-' + part.id + '">' + fmtTime(rem) + '</div>' +
         '<div class="btn-row">' +
-        '<button class="btn btn-gold" data-action="timer-start" data-part="' + part.id + '" data-min="' + part.durationMin + '">▶️ ابدأ المؤقت (' + part.durationMin + ' دقائق)</button>' +
-        '<button class="btn btn-outline" data-action="timer-reset" data-part="' + part.id + '">🔄 صفّر المؤقت</button>' +
+        '<button class="btn btn-gold" data-action="timer-start" data-part="' + part.id + '" data-min="' + part.durationMin + '">▶ ابدأ المؤقت (' + part.durationMin + ' دقائق)</button>' +
+        '<button class="btn btn-outline" data-action="timer-reset" data-part="' + part.id + '"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.8-6.3"/><path d="M21 4v5h-5"/></svg> صفّر المؤقت</button>' +
         '</div>' +
-        '<button class="btn btn-navy" data-action="toggle-sprech-model" data-part="' + part.id + '">' + (showModel ? '🙈 أخفِ نموذج الإجابة' : '👁️ أظهر نموذج الإجابة بعد المحاولة') + '</button>' +
+        '<button class="btn btn-navy" data-action="toggle-sprech-model" data-part="' + part.id + '">' + (showModel ? '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.2A9.7 9.7 0 0 1 12 5c5 0 9 4.6 9 7 0 .9-.6 2-1.7 3.2"/><path d="M6.7 6.7C4.6 8.1 3 10.1 3 12c0 2.4 4 7 9 7 1.6 0 3-.4 4.3-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg> أخفِ نموذج الإجابة' : ICO('eye') + 'أظهر نموذج الإجابة بعد المحاولة') + '</button>' +
         '<div class="ex-model" id="exSprechModel-' + part.id + '" style="display:' + (showModel ? '' : 'none') + '">' + nl2br(part.modelAnswer) + '</div>' +
         (part.phrases && part.phrases.length
-          ? '<h4 style="color:#0f2a4a;margin-top:12px">🗣️ جمل جاهزة (Redemittel):</h4><ul class="ex-tips">' +
+          ? '<h4 style="color:#0f2a4a;margin-top:12px">🗣 جمل جاهزة (Redemittel):</h4><ul class="ex-tips">' +
             part.phrases.map(function (ph) { return '<li dir="ltr" style="text-align:left">' + safeEsc(ph) + '</li>'; }).join('') + '</ul>'
           : '') +
-        '<h4 style="color:#0f2a4a;margin-top:12px">💡 نصائح:</h4><ul class="ex-tips">' +
+        '<h4 style="color:#0f2a4a;margin-top:12px"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/><path d="M9.5 19h5"/><path d="M10.5 21.5h3"/></svg> نصائح:</h4><ul class="ex-tips">' +
         part.tips.map(function (tip) { return '<li>' + safeEsc(tip) + '</li>'; }).join('') + '</ul>' +
         '<h4 style="color:#0f2a4a;margin-top:12px"><svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg> التقييم الذاتي — حدّد ما حققته:</h4>';
       SPRECH_SELFCHECK.forEach(function (item, ci) {
@@ -944,7 +947,7 @@
       if (d) d.textContent = fmtTime(Math.max(0, state.timer.remaining));
       if (state.timer.remaining <= 0) {
         stopTimer();
-        if (d) d.textContent = '⏰ انتهى الوقت!';
+        if (d) d.textContent = 'انتهى الوقت!';
       }
     }, 1000);
   }
@@ -986,7 +989,7 @@
     var avg = done ? Math.round(sum / done) : 0;
     var verdict = done === keys.length
       ? (allPass
-        ? '🎉 مبروك! نجحت في كل أقسام الامتحان التجريبي — أنت جاهز تقريباً لامتحان B1 الحقيقي. واصل المراجعة قبل فبراير.'
+        ? '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg> مبروك! نجحت في كل أقسام الامتحان التجريبي — أنت جاهز تقريباً لامتحان B1 الحقيقي. واصل المراجعة قبل فبراير.'
         : 'أكملت كل الأقسام لكن بعضها تحت 60 — راجع النصائح أعلاه وأعد الأقسام الضعيفة.')
       : 'أكملت ' + done + ' من ' + keys.length + ' أقسام — أكمل باقي الأقسام لترى نتيجتك الكاملة.';
     container.innerHTML =
@@ -996,7 +999,7 @@
       '<p class="ex-advice">' + verdict + '</p>' +
       '<div class="btn-row" style="margin-top:14px">' +
       '<button class="btn btn-gold" data-action="menu">🏠 رجوع لقائمة الامتحان</button>' +
-      '<button class="btn btn-outline" data-action="reset">🔄 إعادة الامتحان من جديد</button>' +
+      '<button class="btn btn-outline" data-action="reset"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.8-6.3"/><path d="M21 4v5h-5"/></svg> إعادة الامتحان من جديد</button>' +
       '</div></div>';
     bindCommon(container);
   }
@@ -1066,7 +1069,7 @@
       state.schreibModel[taskId] = !state.schreibModel[taskId];
       var m = container.querySelector('#exModel-' + taskId);
       if (m) m.style.display = state.schreibModel[taskId] ? '' : 'none';
-      t.textContent = state.schreibModel[taskId] ? '🙈 أخفِ نموذج الإجابة' : '👁️ أظهر نموذج الإجابة';
+      t.innerHTML = state.schreibModel[taskId] ? ICO('eyeoff') + 'أخفِ نموذج الإجابة' : ICO('eye') + 'أظهر نموذج الإجابة';
       return;
     }
     if (action === 'check-schreiben') { checkSchreiben(container); return; }
@@ -1075,7 +1078,7 @@
       state.sprechModel[pid] = !state.sprechModel[pid];
       var m2 = container.querySelector('#exSprechModel-' + pid);
       if (m2) m2.style.display = state.sprechModel[pid] ? '' : 'none';
-      t.textContent = state.sprechModel[pid] ? '🙈 أخفِ نموذج الإجابة' : '👁️ أظهر نموذج الإجابة بعد المحاولة';
+      t.innerHTML = state.sprechModel[pid] ? ICO('eyeoff') + 'أخفِ نموذج الإجابة' : ICO('eye') + 'أظهر نموذج الإجابة بعد المحاولة';
       return;
     }
     if (action === 'check-sprechen') { checkSprechen(container); return; }
@@ -1097,7 +1100,7 @@
   function render(container) {
     injectStyle();
     if (typeof window === 'undefined' || !window.EXAM_DATA || !window.EXAM_HOEREN) {
-      container.innerHTML = '<div class="panel"><h2>📝 امتحان B1 التجريبي</h2>' +
+      container.innerHTML = '<div class="panel"><h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/><path d="M8 14h8"/><path d="M8 17h5"/></svg> امتحان B1 التجريبي</h2>' +
         '<p class="muted">تعذّر تحميل بيانات الامتحان. تأكد من اتصالك ثم أعد فتح التطبيق.</p></div>';
       return;
     }

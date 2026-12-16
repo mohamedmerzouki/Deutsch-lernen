@@ -1,4 +1,7 @@
 'use strict';
+/* أيقونات SVG صغيرة داخلية — الإيموجي يظهر كمربع فارغ على بعض الأجهزة */
+var ICO = (function () { var m = { eyeoff: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.2A9.7 9.7 0 0 1 12 5c5 0 9 4.6 9 7 0 .9-.6 2-1.7 3.2"/><path d="M6.7 6.7C4.6 8.1 3 10.1 3 12c0 2.4 4 7 9 7 1.6 0 3-.4 4.3-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>', eye: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.5-7 9-7 9 7 9 7-3.5 7-9 7-9-7-9-7z"/><circle cx="12" cy="12" r="3"/></svg>', globe: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z"/></svg>', check: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>', cross: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>' }; return function (n) { return m[n] || ''; }; })();
+
 /* قصص قصيرة للاستماع والقراءة — Feature 5
    الصوت في stories-audio.js (window.STORY_AUDIO). إن لم يوجد الصوت،
    نستعمل speechSynthesis كبديل. */
@@ -227,7 +230,7 @@ window.Stories = {
 
     function showList() {
       stopStoryAudio();
-      var html = '<div class="panel"><h2>📖 قصص قصيرة</h2>' +
+      var html = '<div class="panel"><h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> قصص قصيرة</h2>' +
         '<p class="muted">استمع للقصة بالألمانية، اقرأها، وبعدها أجب على الأسئلة. كل جواب صحيح = 10 نقاط XP.</p></div>';
       window.STORIES.forEach(function (s) {
         html += '<div class="panel">' +
@@ -235,7 +238,7 @@ window.Stories = {
           '<h3 style="margin:0">' + esc(s.titleAr) + '</h3>' + levelBadge(s.level) + '</div>' +
           '<p dir="ltr" style="margin:6px 0 0;font-weight:700;color:#0f2a4a;text-align:left">' + esc(s.title) + '</p>' +
           '<p class="muted" style="margin:4px 0 0">' + s.sentences.length + ' جمل • 3 أسئلة</p>' +
-          '<button class="btn btn-gold" data-open-story="' + esc(s.id) + '">📖 استمع واقرأ</button>' +
+          '<button class="btn btn-gold" data-open-story="' + esc(s.id) + '"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> استمع واقرأ</button>' +
           '</div>';
       });
       containerEl.innerHTML = html;
@@ -257,7 +260,7 @@ window.Stories = {
       var answered = false;
 
       function renderStory() {
-        var html = '<button class="btn btn-outline" id="storiesBack">⬅️ رجوع للقصص</button>' +
+        var html = '<button class="btn btn-outline" id="storiesBack">⬅ رجوع للقصص</button>' +
           '<div class="panel" style="margin-top:12px">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
           '<h2 style="margin:0">' + esc(story.titleAr) + '</h2>' + levelBadge(story.level) + '</div>' +
@@ -266,7 +269,7 @@ window.Stories = {
           '<div dir="ltr" style="text-align:left;background:#f4f1e8;border-radius:12px;padding:12px 14px;margin-top:12px;font-size:17px;line-height:1.9;color:#1c2733">' +
           story.sentences.map(function (s) { return esc(s); }).join('<br>') +
           '</div>' +
-          '<button class="btn btn-outline" id="storiesToggleTr">🌐 أظهر الترجمة</button>' +
+          '<button class="btn btn-outline" id="storiesToggleTr"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z"/></svg> أظهر الترجمة</button>' +
           '<div id="storiesTr" style="display:none;background:#fffdf4;border:1px dashed #d4a017;border-radius:12px;padding:12px 14px;margin-top:8px;font-size:16px">' + esc(story.textAr) + '</div>' +
           '</div>' +
           '<div id="storiesQuiz"></div>';
@@ -277,7 +280,7 @@ window.Stories = {
           var t = el('storiesTr');
           var show = t.style.display === 'none';
           t.style.display = show ? '' : 'none';
-          this.textContent = show ? '🌐 أخفِ الترجمة' : '🌐 أظهر الترجمة';
+          this.innerHTML = show ? ICO('globe') + 'أخفِ الترجمة' : ICO('globe') + 'أظهر الترجمة';
         });
         renderQuestion();
       }
@@ -287,11 +290,11 @@ window.Stories = {
         if (!box) return;
         if (qi >= story.questions.length) {
           box.innerHTML = '<div class="panel" style="text-align:center">' +
-            '<h2>🎉 خلصت القصة!</h2>' +
+            '<h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg> خلصت القصة!</h2>' +
             '<div class="score-big">' + score + ' / ' + story.questions.length + '</div>' +
-            '<p class="muted">أجوبة صحيحة — أحسنت! 👏</p>' +
-            '<button class="btn btn-gold" id="storiesAgain">🔁 اقرأ القصة مرة أخرى</button>' +
-            '<button class="btn btn-outline" id="storiesBack2">⬅️ رجوع للقصص</button>' +
+            '<p class="muted">أجوبة صحيحة — أحسنت! </p>' +
+            '<button class="btn btn-gold" id="storiesAgain"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg> اقرأ القصة مرة أخرى</button>' +
+            '<button class="btn btn-outline" id="storiesBack2">⬅ رجوع للقصص</button>' +
             '</div>';
           el('storiesAgain').addEventListener('click', function () { qi = 0; score = 0; renderStory(); });
           el('storiesBack2').addEventListener('click', showList);
@@ -309,7 +312,7 @@ window.Stories = {
           }).join('') +
           '</div>' +
           '<div id="storiesFb" style="margin-top:10px;font-weight:800"></div>' +
-          '<button class="btn btn-navy" id="storiesNext" style="display:none">السؤال التالي ⬅️</button>' +
+          '<button class="btn btn-navy" id="storiesNext" style="display:none">السؤال التالي ⬅</button>' +
           '</div>';
         box.innerHTML = html;
         var opts = box.querySelectorAll('#storiesOpts .opt');
@@ -327,13 +330,13 @@ window.Stories = {
               this.classList.add('correct');
               score++;
               try { if (typeof addXP === 'function') addXP(10); } catch (e) {}
-              fb.innerHTML = '<span style="color:#1e7d4f">✅ صحيح! +10 XP</span>';
+              fb.innerHTML = '<span style="color:#1e7d4f"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> صحيح! +10 XP</span>';
             } else {
               this.classList.add('wrong');
-              fb.innerHTML = '<span style="color:#c0392b">❌ خطأ — الجواب الصحيح هو: <span dir="ltr" style="display:inline-block">' + esc(q.opts[q.answer]) + '</span></span>';
+              fb.innerHTML = '<span style="color:#c0392b"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg> خطأ — الجواب الصحيح هو: <span dir="ltr" style="display:inline-block">' + esc(q.opts[q.answer]) + '</span></span>';
             }
             var next = el('storiesNext');
-            next.textContent = (qi + 1 >= story.questions.length) ? 'شوف النتيجة 🎉' : 'السؤال التالي ⬅️';
+            next.textContent = (qi + 1 >= story.questions.length) ? 'شوف النتيجة' : 'السؤال التالي ⬅';
             next.style.display = '';
             next.addEventListener('click', function () { qi++; renderQuestion(); });
           });
