@@ -255,6 +255,16 @@ ol.tight li{margin-bottom:4px}
       <div class="stat"><div class="num" id="stStreak">0</div><div class="lbl">يوم متتالي <svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true" ><path d="M12 3s5 4.6 5 9a5 5 0 0 1-10 0c0-1.6.6-3.1 1.6-4.6C9.4 10 12 9 12 3z"/></svg></div></div>
     </div>
 
+    <div class="panel" id="levelPanel">
+      <h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 16v-5"/><path d="M13 16V7"/><path d="M18 16v-3"/></svg> مستوى البداية</h2>
+      <p class="muted" style="margin:0 0 10px">اختار من فين تبدا. البطاقات و«درس اليوم» كيتبعو هاد المستوى — تقدر تبدلو فأي وقت، حتى إلا كنت ديجا A2 ولا B1 وبغيتي تعاود من A1.</p>
+      <div class="pills" id="levelPills">
+        <button class="pill" data-level="A1">A1</button>
+        <button class="pill" data-level="A2">A2</button>
+        <button class="pill" data-level="B1">B1</button>
+      </div>
+    </div>
+
     <div class="panel" id="todayPanel">
       <h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg> درس اليوم</h2>
       <div id="todayBody"></div>
@@ -294,8 +304,11 @@ ol.tight li{margin-bottom:4px}
 
     <div class="panel" id="placementPanel">
       <h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M16 8l-2.5 5.5L8 16l2.5-5.5z"/></svg> اختبار تحديد المستوى</h2>
-      <p class="muted" id="placementStatus">12 سؤالا تحدد مستواك: A1 أو A2 أو B1 — وبعدها نبدأ من المستوى المناسب لك.</p>
-      <button class="btn btn-gold" id="btnPlacement">▶ ابدأ اختبار تحديد المستوى</button>
+      <p class="muted" id="placementStatus">اختبار اختياري: 12 سؤالا يقدرو يقترحو عليك مستوى (A1 / A2 / B1). ماشي إجباري — إلا عرفت مستواك، اختارو من «مستوى البداية» وبدا نيشان.</p>
+      <div class="btn-row">
+        <button class="btn btn-gold" id="btnPlacement">▶ ابدأ اختبار تحديد المستوى (اختياري)</button>
+        <button class="btn btn-outline" id="btnStartChosen">بدا نيشان من <span id="chosenLevelLabel">A1</span></button>
+      </div>
     </div>
 
     <div class="panel">
@@ -538,6 +551,8 @@ ol.tight li{margin-bottom:4px}
 <script src="vocab-b1-14.js"></script>
 <script src="vocab-b1-15.js"></script>
 <script src="vocab-supplement.js"></script>
+<script src="vocab-a1-01.js"></script>
+<script src="vocab-a2-01.js"></script>
 <script src="exam-data.js"></script>
 <script src="exam-hoeren-data.js"></script>
 <script src="exam-lesen-full-data.js"></script>
@@ -874,6 +889,15 @@ RAW.push.apply(RAW, (window.VOCAB_B1_RAW || []).filter(function (r) {
   return Array.isArray(r) && r.length >= 7; /* سطر خايب ما يوقّفش التطبيق كامل */
 }));
 
+/* كلمات A1 وA2 الجديدة (vocab-a1-01.js / vocab-a2-01.js): كتلحق فالأخير
+   باش ids ديال كل الكلمات القديمة ما يتحرّكوش. */
+RAW.push.apply(RAW, (window.VOCAB_A1_RAW || []).filter(function (r) {
+  return Array.isArray(r) && r.length >= 7;
+}));
+RAW.push.apply(RAW, (window.VOCAB_A2_RAW || []).filter(function (r) {
+  return Array.isArray(r) && r.length >= 7;
+}));
+
 const WORDS = RAW.map(function (r, i) {
   return { id: i, de: r[0], art: r[1], ar: r[2], ex: r[3], exAr: r[4], cat: r[5], lvl: r[6], plural: r[7] || '' };
 });
@@ -904,7 +928,7 @@ const BADGES = [
 const GOAL_OPTIONS = [5, 10, 15, 20];
 
 function defaultStore() {
-  return { words: {}, streak: { last: '', count: 0, best: 0 }, xp: 0, badges: [], favorites: [], goal: 10, reviewed: {}, autoplay: false, lastLevel: 0, placement: null };
+  return { words: {}, streak: { last: '', count: 0, best: 0 }, xp: 0, badges: [], favorites: [], goal: 10, reviewed: {}, autoplay: false, lastLevel: 0, placement: null, startLevel: 'A1' };
 }
 /* يبني مخزنا سليما من كائن مقروء (من التخزين المحلي أو من ملف نسخة احتياطية).
    يعيد null إذا لم يكن الكائن نسخة تقدم صالحة. */
@@ -994,6 +1018,7 @@ function storeFromObject(parsed) {
   if (typeof parsed.autoplay === 'boolean') s.autoplay = parsed.autoplay;
   if (typeof parsed.lastLevel === 'number' && isFinite(parsed.lastLevel)) s.lastLevel = parsed.lastLevel;
   s.placement = safePlacement(parsed.placement);
+  if (typeof parsed.startLevel === 'string' && ['A1', 'A2', 'B1'].indexOf(parsed.startLevel) !== -1) s.startLevel = parsed.startLevel;
   return s;
 }
 function loadStore() {
@@ -1349,7 +1374,9 @@ function showView(name, opts) {
   }
 }
 function placementDone(level) {
-  // After the placement test: jump into study with the recommended level deck.
+  // After the optional placement test: adopt its suggestion as the start level
+  // (the learner can change it any time from «مستوى البداية»).
+  if (['A1', 'A2', 'B1'].indexOf(level) !== -1) { store.startLevel = level; saveStore(); }
   showView('study');
   deck = level;
   document.querySelectorAll('#deckPills .pill').forEach(function (x) { x.classList.toggle('active', x.getAttribute('data-deck') === level); });
@@ -1485,9 +1512,30 @@ el('importProgressFile').addEventListener('change', function () {
 
 /* ================= اليوم: درس اليوم وطريق A1 → B1 ================= */
 function currentLevelName() {
+  /* المستوى اللي ختار المستعمل هو الأساس (A1/A2/B1). إلا ما كانش، كنستعملو
+     أعلى مستوى فيه كلمات محفوظة بحال قبل. */
+  if (store && (store.startLevel === 'A1' || store.startLevel === 'A2' || store.startLevel === 'B1')) return store.startLevel;
   let lvl = 'A1';
   ['A1', 'A2', 'B1'].forEach(function (l) { if (levelStats(l).learned > 0) lvl = l; });
   return lvl;
+}
+function setStartLevel(level) {
+  if (['A1', 'A2', 'B1'].indexOf(level) === -1) return;
+  store.startLevel = level;
+  saveStore();
+  deck = level;
+  renderHome();
+  renderProgress();
+}
+function renderLevelPills() {
+  const box = el('levelPills');
+  if (!box) return;
+  const cur = currentLevelName();
+  box.querySelectorAll('.pill').forEach(function (p) {
+    p.classList.toggle('active', p.getAttribute('data-level') === cur);
+  });
+  const lbl = el('chosenLevelLabel');
+  if (lbl) lbl.textContent = cur;
 }
 function grammarPointToday() {
   const lvl = currentLevelName();
@@ -1604,6 +1652,7 @@ function renderHome() {
   el('xpHome').innerHTML = xpBarHTML(lv);
   renderToday();
   renderPath();
+  renderLevelPills();
   // word of the day
   const wod = wordOfDay();
   el('wodBody').innerHTML =
@@ -1952,6 +2001,19 @@ el('btnQuizHome').addEventListener('click', function () { showView('quiz'); });
 el('btnScenarios').addEventListener('click', function () { showView('scenarios'); });
 el('btnScenariosHome').addEventListener('click', function () { showView('home'); });
 el('btnPlacement').addEventListener('click', function () { showView('placement'); });
+el('btnStartChosen').addEventListener('click', function () {
+  const lvl = currentLevelName();
+  deck = lvl;
+  showView('study');
+  document.querySelectorAll('#deckPills .pill').forEach(function (x) { x.classList.toggle('active', x.getAttribute('data-deck') === lvl); });
+  startStudy(lvl);
+});
+document.querySelectorAll('#levelPills .pill').forEach(function (p) {
+  p.addEventListener('click', function () {
+    setStartLevel(p.getAttribute('data-level'));
+    renderLevelPills();
+  });
+});
 el('btnGames').addEventListener('click', function () { showView('games'); });
 el('btnStories').addEventListener('click', function () { showView('stories'); });
 el('btnExam').addEventListener('click', function () { showView('exam'); });
