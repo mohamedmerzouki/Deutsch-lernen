@@ -120,7 +120,7 @@ window.VOCAB_B1_RAW = (window.VOCAB_B1_RAW || []).concat([
   ["einsetzen","","يستخدم / يوظف","Wir setzen neue Maschinen ein.","نستخدم آلات جديدة.","أفعال العمل","B1",""],
   ["eintragen","","يسجل","Tragen Sie Ihren Namen hier ein.","سجلوا اسمكم هنا.","أفعال","B1",""],
   ["eintreten","","يدخل / يحدث","Bitte treten Sie ein!","من فضلكم تفضلوا بالدخول!","أفعال","B1",""],
-  ["Eintritt","der","دخول","Der Eintritt kostet acht Euro.","الدخول يكلف ثمانية يورو.","الحياة اليومية","B1","-"],
+  ["Eintritt", "der", "دخول", "Der Eintritt kostet acht Euro.", "الدخول يكلف ثمانية يورو.", "الحياة اليومية", "B1", "die Eintritte"],
   ["Einwohner","der","ساكن","Die Stadt hat zwanzigtausend Einwohner.","المدينة فيها عشرون ألف ساكن.","الحياة","B1","die Einwohner"],
   ["Einwohnerin","die","ساكنة","Eine Einwohnerin beschwerte sich über den Lärm.","ساكنة اشتكت من الضجيج.","الحياة","B1","die Einwohnerinnen"],
   ["enden","","ينتهي","Der Kurs endet am Freitag.","الدورة تنتهي يوم الجمعة.","أفعال","B1",""],

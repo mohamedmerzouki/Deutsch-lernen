@@ -71,7 +71,7 @@ window.VOCAB_B1_RAW = (window.VOCAB_B1_RAW || []).concat([
   ["unterwegs","","في الطريق","Ich bin gerade unterwegs nach Hause.","أنا الآن في الطريق إلى البيت.","كلمات أساسية","B1",""],
   ["Verkehrsmittel","das","وسيلة نقل","Das Fahrrad ist mein liebstes Verkehrsmittel.","الدراجة هي وسيلة النقل المفضلة لدي.","المواصلات","B1","die Verkehrsmittel"],
   ["Visitenkarte","die","بطاقة زيارة","Er gab mir seine Visitenkarte.","أعطاني بطاقة زيارته.","العمل","B1","die Visitenkarten"],
-  ["Vorfahrt","die","حق الأولوية","An dieser Kreuzung hat die Hauptstraße Vorfahrt.","في هذا التقاطع الطريق الرئيسي له حق الأولوية.","المواصلات","B1","-"],
+  ["Vorfahrt", "die", "حق الأولوية", "An dieser Kreuzung hat die Hauptstraße Vorfahrt.", "في هذا التقاطع الطريق الرئيسي له حق الأولوية.", "المواصلات", "B1", "die Vorfahrten"],
   ["Weg","der","طريق","Kennen Sie den Weg zum Bahnhof?","هل تعرفون الطريق إلى المحطة؟","المواصلات","B1","die Wege"],
   ["wandern","","يتنزه سيرا","Am Wochenende wandern wir in den Bergen.","في نهاية الأسبوع نتنزه في الجبال.","السفر","B1",""],
   ["Wanderung","die","نزهة سيرا","Die Wanderung dauert vier Stunden.","النزهة تدوم أربع ساعات.","السفر","B1","die Wanderungen"],
