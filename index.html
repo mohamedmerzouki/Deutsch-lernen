@@ -7,6 +7,7 @@
 <meta name="description" content="بطاقات لحفظ الكلمات الألمانية بطريقة التكرار المتباعد — للمغاربة المقبلين على الأوسبيلدونغ في ألمانيا">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f2a4a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://thumb.wikimedia.org; media-src 'self' data: blob: https://radiodownloaddw-a.akamaihd.net; connect-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -512,6 +513,7 @@ ol.tight li{margin-bottom:4px}
   تعلّم الألمانية بالبطاقات • صُنع للمغاربة المقبلين على الأوسبيلدونغ<br>
   يعمل دون إنترنت بعد أول زيارة • ausbildungmorocco.com
 </footer>
+<script src="helpers.js"></script>
 <script src="srs.js"></script>
 <script src="skills.js"></script>
 <script src="dashboard.js"></script>
@@ -909,16 +911,71 @@ function defaultStore() {
 /* نجمة هدف اليوم — SVG وحدة كتستعمل فالكارت ديال الرئيسية وفكارت التقدم */
 const GOAL_STAR_SVG = '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>';
 
+/* حدود صارمة على أي ملف نسخة احتياطية: حتى ملف معدّل ما يقدر يدخّل HTML،
+   ولا قيم غريبة، ولا يكبر بلا حدود. */
+const BACKUP_MAX_BYTES = 2 * 1024 * 1024;
+function safeDateStr(v) {
+  const s = typeof v === 'string' ? v.slice(0, 40) : '';
+  return /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(s) ? s : '';
+}
+function safeBadges(v) {
+  if (!Array.isArray(v)) return [];
+  const out = [];
+  v.slice(0, 100).forEach(function (b) {
+    if (!b || typeof b !== 'object' || Array.isArray(b)) return;
+    const id = typeof b.id === 'string' ? b.id.slice(0, 40) : '';
+    if (!id) return;
+    for (let i = 0; i < out.length; i++) if (out[i].id === id) return;
+    out.push({ id: id, date: safeDateStr(b.date) });
+  });
+  return out;
+}
+function safeFavorites(v) {
+  if (!Array.isArray(v)) return [];
+  const seen = {};
+  const out = [];
+  v.slice(0, 500).forEach(function (x) {
+    const n = Number(x);
+    if (!isFinite(n) || Math.floor(n) !== n || n < 0 || n >= WORDS.length) return;
+    if (seen[n]) return;
+    seen[n] = 1;
+    out.push(n);
+  });
+  return out;
+}
+function safeReviewed(v) {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return {};
+  const out = {};
+  Object.keys(v).slice(0, 400).forEach(function (k) {
+    if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(k)) return;
+    const c = Number(v[k]);
+    if (!isFinite(c) || c < 0 || c > 10000) return;
+    out[k] = Math.floor(c);
+  });
+  return out;
+}
+function safePlacement(v) {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
+  if (typeof v.level !== 'string' || ['A1', 'A2', 'B1'].indexOf(v.level) === -1) return null;
+  const num = function (x) {
+    const n = Number(x);
+    return (isFinite(n) && n >= 0 && n <= 4) ? Math.floor(n) : 0;
+  };
+  return { level: v.level, date: safeDateStr(v.date), a1: num(v.a1), a2: num(v.a2), b1: num(v.b1) };
+}
+/* يبني مخزنا سليما من كائن مقروء (من التخزين المحلي أو من ملف نسخة احتياطية).
+   كل حقل كيدوز من الفلتر ديالو. يعيد null إذا ما كانش نسخة تقدم صالحة. */
 function storeFromObject(parsed) {
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
   if (!parsed.words || typeof parsed.words !== 'object' || Array.isArray(parsed.words)) return null;
   const s = defaultStore();
   const words = {};
-  Object.keys(parsed.words).forEach(function (k) {
+  Object.keys(parsed.words).slice(0, 20000).forEach(function (k) {
+    if (!/^[0-9]{1,6}$/.test(k)) return;
     const v = parsed.words[k];
-    if (!v || typeof v !== 'object') return;
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return;
     const l = Number(v.l), d = Number(v.d);
-    words[k] = Object.assign({}, v, { l: isFinite(l) ? l : 0, d: isFinite(d) ? d : 0 });
+    words[k] = { l: isFinite(l) ? Math.max(0, Math.min(5, Math.floor(l))) : 0, d: isFinite(d) ? d : 0 };
   });
   s.words = words;
   if (parsed.streak && typeof parsed.streak === 'object') {
@@ -930,13 +987,13 @@ function storeFromObject(parsed) {
     };
   }
   if (typeof parsed.xp === 'number' && isFinite(parsed.xp)) s.xp = parsed.xp;
-  if (Array.isArray(parsed.badges)) s.badges = parsed.badges;
-  if (Array.isArray(parsed.favorites)) s.favorites = parsed.favorites;
+  s.badges = safeBadges(parsed.badges);
+  s.favorites = safeFavorites(parsed.favorites);
   if (typeof parsed.goal === 'number' && GOAL_OPTIONS.indexOf(parsed.goal) !== -1) s.goal = parsed.goal;
-  if (parsed.reviewed && typeof parsed.reviewed === 'object' && !Array.isArray(parsed.reviewed)) s.reviewed = parsed.reviewed;
+  s.reviewed = safeReviewed(parsed.reviewed);
   if (typeof parsed.autoplay === 'boolean') s.autoplay = parsed.autoplay;
   if (typeof parsed.lastLevel === 'number' && isFinite(parsed.lastLevel)) s.lastLevel = parsed.lastLevel;
-  if (parsed.placement && typeof parsed.placement === 'object') s.placement = parsed.placement;
+  s.placement = safePlacement(parsed.placement);
   return s;
 }
 function loadStore() {
@@ -1143,9 +1200,8 @@ function shuffle(arr) {
   }
   return a;
 }
-function esc(s) {
-  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
+/* esc / ltrNum: التنفيذ الوحيد فـ helpers.js — هنا غير alias */
+function esc(s) { return window.H.esc(s); }
 function speak(text) {
   try {
     if (!('speechSynthesis' in window)) return;
@@ -1163,8 +1219,8 @@ function deFull(w) { return (w.art ? w.art + ' ' : '') + w.de; }
    app stays 100% text files and works offline. A chunk loads only when a word of
    that level is played for the first time. Decoded clips are cached as object URLs. */
 let currentAudio = null;
-/* ltrNum — يحمي الأرقام والنسب داخل جملة عربية من قلب الاتجاه */
-function ltrNum(s) { return '<span dir="ltr" style="display:inline-block;white-space:nowrap">' + s + '</span>'; }
+/* ltrNum — التنفيذ الوحيد فـ helpers.js */
+function ltrNum(s) { return window.H.ltrNum(s); }
 const audioUrlCache = {};    // key ('w12' / 'e12') -> blob: object URL
 const audioChunkLoaded = {}; // level -> true
 const audioChunkLoading = {}; // level -> Promise
@@ -1367,6 +1423,10 @@ function replaceStore(incoming) {
 }
 function importProgressFile(file) {
   if (!file) return;
+  if (file.size > BACKUP_MAX_BYTES) {
+    setBackupStatus('الملف كبير بزاف (' + Math.round(file.size / (1024 * 1024)) + ' ميغا). الحد الأقصى 2 ميغا لملف التقدم.');
+    return;
+  }
   const reader = new FileReader();
   reader.onload = function () {
     let parsed = null;
@@ -1382,10 +1442,13 @@ function importProgressFile(file) {
     }
     let learned = 0;
     Object.keys(incoming.words).forEach(function (k) { if (incoming.words[k].l >= LEARNED_LEVEL) learned++; });
-    const msg = 'غادي نبدل التقدم الحالي في هاد الهاتف بالملف اللي ختاريتي.\n\n' +
-      'الملف: ' + learned + ' كلمة محفوظة • ' + incoming.xp + ' XP\n' +
-      'دابا: ' + learnedCount() + ' كلمة محفوظة • ' + (store.xp || 0) + ' XP\n\n' +
-      'متأكد؟ ما يمكنش نرجعو للوراء من بعد هادشي.';
+    const inFav = (incoming.favorites || []).length;
+    const inBadges = (incoming.badges || []).length;
+    const inLevel = (incoming.placement && incoming.placement.level) ? incoming.placement.level : 'ما كاينش';
+    const msg = 'غادي نعوّضو التقدم اللي فهاد الهاتف بالملف اللي ختاريتي.\n\n' +
+      'فالملف: ' + learned + ' كلمة محفوظة • ' + incoming.xp + ' XP • ' + inFav + ' مفضلة • ' + inBadges + ' شارة • مستوى الاختبار: ' + inLevel + '\n' +
+      'دابا: ' + learnedCount() + ' كلمة محفوظة • ' + (store.xp || 0) + ' XP • ' + (store.favorites || []).length + ' مفضلة • ' + (store.badges || []).length + ' شارة\n\n' +
+      'هاد التبديل كيعوّض التخزين كامل وما يمكنش نرجعو منه. متأكد؟';
     let ok = false;
     try { ok = window.confirm(msg); } catch (e) { ok = false; }
     if (!ok) {
@@ -1618,7 +1681,7 @@ function renderProgress() {
     bh += '<div class="badge-item ' + (earned ? 'earned' : 'locked') + '">' +
       '<div class="bi">' + (earned ? b.icon : '🔒') + '</div>' +
       '<div class="bn">' + b.name + '</div>' +
-      '<div class="bd">' + b.desc + (earned && rec ? '<br><svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg> ' + rec.date : '') + '</div></div>';
+      '<div class="bd">' + b.desc + (earned && rec ? '<br><svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg> ' + esc(rec.date) : '') + '</div></div>';
   });
   el('badgesGrid').innerHTML = bh;
   let html = '';
@@ -1715,7 +1778,11 @@ function buildQueue(mode) {
   } else if (mode === 'all') {
     ids = WORDS.map(function (w) { return w.id; });
   } else if (mode === 'fav') {
-    ids = store.favorites.slice();
+    /* مفضلة قديمة ولا من ملف مستورد ممكن تشير لكلمة ما بقاتش — كنتجاهلوها بدل ما نطيحو */
+    ids = store.favorites.filter(function (i) {
+      const n = Number(i);
+      return isFinite(n) && Math.floor(n) === n && n >= 0 && n < WORDS.length;
+    });
   } else {
     ids = WORDS.filter(function (w) { return w.lvl === mode; }).map(function (w) { return w.id; });
   }

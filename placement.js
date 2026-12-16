@@ -4,9 +4,9 @@
 (function () {
   'use strict';
 /* أيقونات SVG صغيرة داخلية — الإيموجي يظهر كمربع فارغ على بعض الأجهزة */
-var ICO = (function () { var m = { eyeoff: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.2A9.7 9.7 0 0 1 12 5c5 0 9 4.6 9 7 0 .9-.6 2-1.7 3.2"/><path d="M6.7 6.7C4.6 8.1 3 10.1 3 12c0 2.4 4 7 9 7 1.6 0 3-.4 4.3-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>', eye: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.5-7 9-7 9 7 9 7-3.5 7-9 7-9-7-9-7z"/><circle cx="12" cy="12" r="3"/></svg>', globe: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z"/></svg>', check: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>', cross: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>' }; return function (n) { return m[n] || ''; }; })();
+var ICO = window.H.ICO;
 /* ltrNum — يحمي الأرقام والنسب داخل جملة عربية من قلب الاتجاه */
-function ltrNum(s) { return '<span dir="ltr" style="display:inline-block;white-space:nowrap">' + s + '</span>'; }
+function ltrNum(s) { return window.H.ltrNum(s); }
 
 
   /* كل سؤال: prompt بالألمانية، 3 خيارات بالألمانية، correct = رقم الجواب الصحيح (0-2) */
@@ -49,10 +49,7 @@ function ltrNum(s) { return '<span dir="ltr" style="display:inline-block;white-s
     return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
   }
 
-  function escHtml(s) {
-    if (typeof esc === 'function') return esc(s);
-    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  }
+  function escHtml(s) { return window.H.esc(s); }
 
   function render(container, onDone) {
     var state = { idx: 0, scores: { A1: 0, A2: 0, B1: 0 }, answered: false };
@@ -61,7 +58,7 @@ function ltrNum(s) { return '<span dir="ltr" style="display:inline-block;white-s
       var prev = (typeof store !== 'undefined' && store && store.placement) ? store.placement : null;
       var prevHtml = '';
       if (prev) {
-        prevHtml = '<p class="muted">آخر نتيجة لك: <b>' + escHtml(prev.level) + '</b> (' + escHtml(prev.date) + ') — A1: ' + prev.a1 + '/4، A2: ' + prev.a2 + '/4، B1: ' + prev.b1 + '/4.</p>';
+        prevHtml = '<p class="muted">آخر نتيجة لك: <b>' + escHtml(prev.level) + '</b> (' + escHtml(prev.date) + ') — A1: ' + escHtml(String(prev.a1)) + '/4، A2: ' + escHtml(String(prev.a2)) + '/4، B1: ' + escHtml(String(prev.b1)) + '/4.</p>';
       }
       container.innerHTML =
         '<div class="panel"><h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/><path d="M8 14h8"/><path d="M8 17h5"/></svg> اختبار تحديد المستوى</h2>' +

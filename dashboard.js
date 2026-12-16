@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 /* ltrNum — يحمي الأرقام والنسب داخل جملة عربية من قلب الاتجاه */
-function ltrNum(s) { return '<span dir="ltr" style="display:inline-block;white-space:nowrap">' + s + '</span>'; }
+function ltrNum(s) { return window.H.ltrNum(s); }
 
   var TITLES = { grammar: 'القواعد', vocabulary: 'المفردات', listening: 'الاستماع', speaking: 'التحدث', reading: 'القراءة', writing: 'الكتابة' };
   var HINTS = {
@@ -19,11 +19,7 @@ function ltrNum(s) { return '<span dir="ltr" style="display:inline-block;white-s
     writing: 'مهام Schreiben'
   };
 
-  function esc(s) {
-    return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
+  function esc(s) { return window.H.esc(s); }
 
   function pct(x) { return Math.round((x || 0) * 100); }
 
