@@ -47,11 +47,7 @@ window.FIREBASE_CONFIG = null;
   var pendingSync = false;
 
   /* ---------------- أدوات صغيرة ---------------- */
-  function esc(s) {
-    return String(s == null ? '' : s)
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  }
+  function esc(s) { return window.H.esc(s); }
 
   function setStatus(msg) {
     statusMessage = msg || '';

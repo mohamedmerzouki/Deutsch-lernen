@@ -17,11 +17,7 @@
   function packs() {
     return (typeof window !== 'undefined' && Array.isArray(window.SCENARIO_PACKS_B1)) ? window.SCENARIO_PACKS_B1 : [];
   }
-  function esc(s) {
-    return String(s == null ? '' : s)
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
+  function esc(s) { return window.H.esc(s); }
   function el(id) { return document.getElementById(id); }
   function results() {
     try { return JSON.parse(localStorage.getItem(RESULTS_KEY) || '{}') || {}; } catch (e) { return {}; }
