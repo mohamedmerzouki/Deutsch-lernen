@@ -906,6 +906,9 @@ function defaultStore() {
 }
 /* يبني مخزنا سليما من كائن مقروء (من التخزين المحلي أو من ملف نسخة احتياطية).
    يعيد null إذا لم يكن الكائن نسخة تقدم صالحة. */
+/* نجمة هدف اليوم — SVG وحدة كتستعمل فالكارت ديال الرئيسية وفكارت التقدم */
+const GOAL_STAR_SVG = '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>';
+
 function storeFromObject(parsed) {
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
   if (!parsed.words || typeof parsed.words !== 'object' || Array.isArray(parsed.words)) return null;
@@ -1551,9 +1554,9 @@ function renderHome() {
   // daily goal ring
   const done = reviewedToday(), goal = store.goal || 10;
   el('goalRingHome').innerHTML = ringSVG(done, goal, 84);
-  el('goalTextHome').textContent = done >= goal
-    ? '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg> برافو! حققت هدف اليوم (' + ltrNum(done + ' / ' + goal) + ')'
-    : 'راجعت ' + done + ' من ' + goal + ' كلمة اليوم';
+  el('goalTextHome').innerHTML = done >= goal
+    ? GOAL_STAR_SVG + ' برافو! حققت هدف اليوم (' + ltrNum(Number(done) + ' / ' + Number(goal)) + ')'
+    : 'راجعت ' + esc(String(done)) + ' من ' + esc(String(goal)) + ' كلمة اليوم';
   // placement test status
   const pl = store.placement;
   const ps = el('placementStatus');
@@ -1593,9 +1596,9 @@ function renderProgress() {
   el('xpProgress').innerHTML = xpBarHTML(levelFor(store.xp || 0));
   const done = reviewedToday(), goal = store.goal || 10;
   el('goalRingProgress').innerHTML = ringSVG(done, goal, 84);
-  el('goalTextProgress').textContent = done >= goal
-    ? '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg> برافو! حققت هدف اليوم (' + ltrNum(done + ' / ' + goal) + ')'
-    : 'راجعت ' + done + ' من ' + goal + ' كلمة اليوم';
+  el('goalTextProgress').innerHTML = done >= goal
+    ? GOAL_STAR_SVG + ' برافو! حققت هدف اليوم (' + ltrNum(Number(done) + ' / ' + Number(goal)) + ')'
+    : 'راجعت ' + esc(String(done)) + ' من ' + esc(String(goal)) + ' كلمة اليوم';
   let gp = '';
   GOAL_OPTIONS.forEach(function (g) {
     gp += '<button class="pill' + (goal === g ? ' active' : '') + '" data-goal="' + g + '">' + g + ' كلمات</button>';
@@ -2210,4 +2213,4 @@ window.__flashcards = {
 };
 </script>
 </body>
-</html>
+  </html>
