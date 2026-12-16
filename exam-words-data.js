@@ -70,7 +70,7 @@ window.EXAM_WORDS_RAW = [
   ["Luftverschmutzung", "die", "تلوث الهواء", "Die Luftverschmutzung in großen Städten ist ein Problem.", "تلوث الهواء في المدن الكبيرة مشكلة.", "البيئة", "B1-EXAM", "die Luftverschmutzungen"],
   ["Energiesparen", "das", "توفير الطاقة", "Energiesparen hilft der Umwelt und dem Geldbeutel.", "توفير الطاقة يساعد البيئة والجيب.", "البيئة", "B1-EXAM", "die —"],
   ["Verkehr", "der", "حركة المرور", "Am Morgen ist viel Verkehr auf den Straßen.", "في الصباح تكون حركة المرور كثيفة في الشوارع.", "البيئة", "B1-EXAM", "die Verkehre"],
-  ["Stau","der","الازدحام المروري","Wegen des Staus komme ich zu spät zur Arbeit.","بسبب الازدحام المروري سأتأخر عن العمل.","البيئة","B1-EXAM"],
+  ["Stau","der","الازدحام المروري","Wegen des Staus komme ich zu spät zur Arbeit.","بسبب الازدحام المروري سأتأخر عن العمل.","البيئة","B1-EXAM","die Staus"],
   ["Zeitung", "die", "جريدة", "Ich lese jeden Morgen die Zeitung.", "أقرأ الجريدة كل صباح.", "الإعلام والتكنولوجيا", "B1-EXAM", "die Zeitungen"],
   ["Zeitschrift", "die", "مجلة", "In der Zeitschrift stehen viele Artikel über Gesundheit.", "في المجلة مقالات كثيرة عن الصحة.", "الإعلام والتكنولوجيا", "B1-EXAM", "die Zeitschriften"],
   ["Werbung", "die", "الإعلانات", "Die Werbung im Fernsehen ist oft sehr laut.", "الإعلانات في التلفاز غالباً صاخبة جداً.", "الإعلام والتكنولوجيا", "B1-EXAM", "die Werbungen"],
