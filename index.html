@@ -33,7 +33,7 @@ header .row{margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wra
 .i-ok,.i-no{width:16px;height:16px;vertical-align:-3px;margin-inline-end:5px;flex:none}
 .badge .bi{vertical-align:-2px;margin-inline-end:4px}
 .badge.gold{background:var(--gold);border-color:var(--gold);color:#231a00;font-weight:700}
-main{max-width:640px;margin:0 auto;padding:14px 12px 110px}
+main{max-width:640px;margin:0 auto;padding:14px 12px calc(110px + env(safe-area-inset-bottom))}
 .view{display:none}
 .view.active{display:block}
 .panel{background:var(--card);border:1px solid #e3ddcc;border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(15,42,74,.08)}
@@ -1954,6 +1954,22 @@ function fitDeWord() {
   /* إلا بقات أطول حتى فـ 14px كنسمحو بالقطع عند المقطع (hyphens مع lang="de") */
   noun.style.whiteSpace = '';
 }
+/* كتخلّي بلوك الدراسة وسطر الاعتمادات فوق الـ nav ديال التحت (ما كيتغطاش) */
+function keepStudyVisible() {
+  const nav = document.querySelector('.bottomnav');
+  const navTop = nav ? nav.getBoundingClientRect().top : window.innerHeight;
+  const sa = el('studyArea');
+  if (!sa) return;
+  const attr = Array.prototype.slice.call(document.querySelectorAll('main p')).filter(function (p) { return /Wikimedia/.test(p.textContent); })[0];
+  const saTop = sa.getBoundingClientRect().top;
+  const lastBottom = Math.max(sa.getBoundingClientRect().bottom, attr ? attr.getBoundingClientRect().bottom : 0);
+  const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  const over = lastBottom - (navTop - 12);
+  let target = window.scrollY;
+  if (over > 0) target = Math.min(max, window.scrollY + over);
+  else if (saTop < 6) target = Math.max(0, window.scrollY + saTop - 6);
+  if (Math.abs(target - window.scrollY) > 1) window.scrollTo(0, target);
+}
 function renderCard() {
   if (!session || session.pos >= session.queue.length) { endSession(); return; }
   const w = WORDS[session.queue[session.pos]];
@@ -1990,6 +2006,8 @@ function renderCard() {
       '<button class="btn btn-green" id="btnKnown">✓ عرفتها</button>' +
     '</div>';
   fitDeWord();
+  keepStudyVisible();
+  setTimeout(keepStudyVisible, 350);
   const flip = el('flipCard');
   flip.addEventListener('click', function (ev) {
     if (ev.target.closest('.speak') || ev.target.closest('.star') || ev.target.closest('.ex-speak')) return;
