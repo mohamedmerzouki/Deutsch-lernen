@@ -232,11 +232,14 @@ function ltrNum(s) { return '<span dir="ltr" style="display:inline-block;white-s
       return { de: 'Lesen', ar: 'القراءة — امتحان كامل', min: LESE_FULL_MIN, desc: '5 أجزاء • 30 سؤالاً (نفس شكل ورقة ÖSD)' };
     }
     if (key === 'hoerenTts') {
-      return { de: 'Hören', ar: 'الاستماع — امتحان كامل', min: HOER_TTS_MIN, desc: '3 أجزاء • 15 سؤالاً (صوت المتصفح الألماني)' };
+      return { de: 'Hören', ar: 'الاستماع — امتحان كامل', min: HOER_TTS_MIN, desc: '3 أجزاء • 15 سؤالاً (صوت Google TTS — آلي)' };
     }
     if (key === 'hoeren') {
       var h = window.EXAM_HOEREN || {};
-      return { de: 'Hören', ar: 'الاستماع — تدريب سريع', min: HOER_MIN, desc: '3 أجزاء • 15 سؤالاً (بصوت مسجّل)' };
+      return { de: 'Hören', ar: 'الاستماع — تدريب سريع', min: HOER_MIN, desc: '3 أجزاء • 15 سؤالاً (صوت Google TTS — آلي)' };
+    }
+    if (key === 'echt') {
+      return { de: 'Hören · echt', ar: 'استماع حقيقي — أصوات رسمية', min: 0, desc: '' };
     }
     var s = d[key] || {};
     var count = key === 'lesen' ? 15 : (key === 'schreiben' ? 3 : 3);
@@ -251,6 +254,92 @@ function ltrNum(s) { return '<span dir="ltr" style="display:inline-block;white-s
     var ok = sc >= PASS;
     return '<div class="ex-status ' + (ok ? 'ok' : 'bad') + '">' + sc + ' / 100 — ' + (ok ? '<svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg> ناجح' : '<svg class="i-no" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> راسب') + '</div>';
   }
+  /* ================= استماع حقيقي (أصوات رسمية، خارج الامتحان) ================= */
+  /* تسجيلات بشرية حقيقية. كل ملف كيتقرا من سيرفر الناشر نفسه — ما كنعاودوش نرفعو حتى ملف. */
+  var ECHT_DW = [
+    {
+      t: 'Kann Musik unser Gehirn schützen?',
+      d: '15 دجنبر 2026',
+      min: '2:35',
+      page: 'https://learngerman.dw.com/de/kann-musik-unser-gehirn-sch%C3%BCtzen/l-80227638',
+      mp3: 'https://radiodownloaddw-a.akamaihd.net/Events/podcasts/de/2296_DKpodcast_topthemamitvokabeln_de/3B61CFA2_2-podcast-2296-80227638.mp3'
+    },
+    {
+      t: 'Warum Audi jetzt in die USA geht',
+      d: '3 نونبر 2026',
+      min: '2:49',
+      page: 'https://learngerman.dw.com/de/warum-audi-jetzt-in-die-usa-geht/l-79836372',
+      mp3: 'https://radiodownloaddw-a.akamaihd.net/Events/podcasts/de/2296_DKpodcast_topthemamitvokabeln_de/4530A1E2_2-podcast-2296-79836372.mp3'
+    },
+    {
+      t: 'Bezahlbarer Wohnraum für alle – aber wie?',
+      d: '29 شتنبر 2026',
+      min: '2:49',
+      page: 'https://learngerman.dw.com/de/bezahlbarer-wohnraum-f%C3%BCr-alle-aber-wie/l-79474016',
+      mp3: 'https://radiodownloaddw-a.akamaihd.net/Events/podcasts/de/2296_DKpodcast_topthemamitvokabeln_de/2B02F5F7_2-podcast-2296-79474016.mp3'
+    }
+  ];
+  var ECHT_GOETHE = [
+    { t: 'B1-Modellsatz Erwachsene', min: '37:21' },
+    { t: 'B1-Übungssatz Erwachsene', min: '39:13' },
+    { t: 'B1-Modellsatz Jugendliche', min: '36:38' }
+  ];
+  var ECHT_GOETHE_PAGE = 'https://www.goethe.de/ins/de/de/prf/prf/gzb1/ueb.html';
+  var ECHT_OSD_PAGE = 'https://osd.at/downloads/';
+
+  function echtCard() {
+    return '<div class="ex-card">' +
+      '<div class="ex-de">Hören · echt</div>' +
+      '<h3>استماع حقيقي — أصوات رسمية</h3>' +
+      '<div class="ex-meta">🎧 ناس حقيقيين من DW وGoethe • تدريب زايد، ماشي من الامتحان</div>' +
+      '<div class="ex-status">بلا نقط</div>' +
+      '<button class="btn btn-navy" data-action="open" data-section="echt">▶ افتح</button>' +
+      '</div>';
+  }
+
+  function renderEcht(container) {
+    stopTimer();
+    stopAudio();
+    stopTts();
+    var dw = ECHT_DW.map(function (e) {
+      return '<div style="border:1px solid #e3ddcc;border-radius:12px;padding:10px 12px;margin:10px 0">' +
+        '<div class="ex-de" dir="ltr" style="text-align:left">' + safeEsc(e.t) + '</div>' +
+        '<div class="ex-meta">' + safeEsc(e.d) + ' • ' + safeEsc(e.min) + ' دقيقة</div>' +
+        '<audio controls preload="metadata" dir="ltr" style="width:100%;margin-top:8px;display:block" src="' + e.mp3 + '"></audio>' +
+        '<div class="ex-note" style="margin:8px 0 0">© DW — Top-Thema mit Vokabeln. الصوت من عند DW مباشرة. ' +
+        '<a href="' + e.page + '" target="_blank" rel="noopener">النص والفوكابولير</a></div>' +
+        '</div>';
+    }).join('');
+    var goethe = ECHT_GOETHE.map(function (e) {
+      return '<li style="margin:6px 0"><span dir="ltr" style="display:inline-block">' + safeEsc(e.t) + ' · ' + safeEsc(e.min) + '</span></li>';
+    }).join('');
+    container.innerHTML =
+      '<div class="panel"><h2>🎧 استماع حقيقي — أصوات رسمية</h2>' +
+      '<p class="muted">هنا كتسمع ناس حقيقيين، ماشي صوت المتصفح. كلشي كيجي من عند الناشر نفسه: DW كتسمح بالربط والتضمين، وGoethe كنفتحو لصفحتهم باش تسمع من عندهم. هاد القسم تدريب زايد على السماع — ماشي جزء من الامتحان التجريبي، وما كاينش عليه نقط.</p>' +
+      '<h3 style="margin-top:14px">DW — Top-Thema mit Vokabeln (B1)</h3>' +
+      '<p class="muted">نصوص قصيرة بالصوت البشري، وكل واحد عندو الفوكابولير والنص مكتوبين فـ DW. المسموع بين 2 و3 دقائق.</p>' +
+      dw +
+      '<h3 style="margin-top:18px">Goethe-Institut — B1 Hören كامل</h3>' +
+      '<p class="muted">هاذي تسجيلات الامتحان الرسمي ديال Goethe-Zertifikat B1، كاملة (36–39 دقيقة). كنفتحو لصفحة Goethe، ومنها «direkt anhören» كتسمع بلا ما تحمّل شي حاجة.</p>' +
+      '<ul style="padding-inline-start:20px;margin:8px 0">' + goethe + '</ul>' +
+      '<div class="btn-row"><a class="btn btn-gold" style="text-decoration:none" href="' + ECHT_GOETHE_PAGE + '" target="_blank" rel="noopener">🎧 افتح صفحة Goethe</a></div>' +
+      '<h3 style="margin-top:18px">ÖSD — الموديلسات الرسمي</h3>' +
+      '<p class="muted">الصوت الرسمي ديال ÖSD ما عندوش رابط مباشر: كيجي غير داخل ملف ZIP مع الـ PDF (4 تسجيلات، حوالي 29 ميغا). حمّلو من صفحة التحميلات ديالهم.</p>' +
+      '<div class="btn-row"><a class="btn btn-outline" style="text-decoration:none" href="' + ECHT_OSD_PAGE + '" target="_blank" rel="noopener">📥 تحميلات ÖSD</a></div>' +
+      '<p class="ex-note" style="margin-top:14px">علاش ما كاينش صوت ÖSD هنا؟ حيت ما كاينش رابط صوت مباشر، وحقوق النشر ما كتسمحش لينا نرفعو ملفاتهم عندنا. الفرق كبير: هنا كتسمع بشر بلهجات وسرعات مختلفة، وديك هي الحاجة اللي كتحتاجها فـ الامتحان الحقيقي.</p>' +
+      '<p class="ex-note">ملاحظة بصراحة: قسم «الاستماع» داخل الامتحان التجريبي كيستعمل صوت Google TTS، ماشي تسجيل رسمي. هاد القسم هو البديل الحقيقي.</p>' +
+      '<div class="btn-row" style="margin-top:14px"><button class="btn btn-outline" data-action="menu">🏠 رجوع لقائمة الامتحان</button></div>' +
+      '</div>';
+    container.onclick = function (ev) {
+      var t = ev.target || ev.srcElement;
+      while (t && t !== container && !t.getAttribute) t = t.parentNode;
+      if (!t || t === container) return;
+      if (t.getAttribute && t.getAttribute('data-action') === 'menu') renderMenu(container);
+    };
+    container.oninput = null;
+    container.onchange = null;
+  }
+
   function renderMenu(container) {
     stopTimer();
     stopAudio();
@@ -275,8 +364,8 @@ function ltrNum(s) { return '<span dir="ltr" style="display:inline-block;white-s
     container.innerHTML =
       '<div class="panel"><h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/><path d="M8 14h8"/><path d="M8 17h5"/></svg> امتحان B1 التجريبي</h2>' +
       '<p class="muted">صيغة ÖSD Zertifikat B1 — كل قسم من 100 نقطة والنجاح 60 نقطة. افتح قسماً واحداً في كل مرة، وكل قسم مكتمل = 20 نقطة XP.</p>' +
-      '<p class="ex-note"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> «القراءة — امتحان كامل» = 5 أجزاء و30 سؤالاً في 65 دقيقة، بنفس شكل ورقة ÖSD. 🎧 «الاستماع — امتحان كامل» = 3 أجزاء و15 سؤالاً في 30 دقيقة بصوت المتصفح الألماني على نصوص كتبناها. الأقسام اللي مكتوب عليها «تدريب سريع» هي نسخ أقصر بنفس النوعيات. كلشي مكتوب عندنا للتدريب، ماشي ورقة رسمية من ÖSD.</p>' +
-      '<div class="ex-grid">' + cards + '</div>' +
+      '<p class="ex-note"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> «القراءة — امتحان كامل» = 5 أجزاء و30 سؤالاً في 65 دقيقة، بنفس شكل ورقة ÖSD. 🎧 «الاستماع — امتحان كامل» = 3 أجزاء و15 سؤالاً في 30 دقيقة بصوت Google Translate TTS (آلي، ماشي تسجيل رسمي) على نصوص كتبناها. الأقسام اللي مكتوب عليها «تدريب سريع» هي نسخ أقصر بنفس النوعيات. كلشي مكتوب عندنا للتدريب، ماشي ورقة رسمية من ÖSD.</p>' +
+      '<div class="ex-grid">' + cards + echtCard() + '</div>' +
       '<div class="btn-row" style="margin-top:14px">' +
       '<button class="btn btn-navy" data-action="results"' + (doneCount === 0 ? ' disabled' : '') + '>📊 عرض النتائج ' + ltrNum('(' + doneCount + ' / ' + keys.length + ')') + '</button>' +
       '<button class="btn btn-outline" data-action="reset"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.8-6.3"/><path d="M21 4v5h-5"/></svg> إعادة الامتحان من جديد</button>' +
@@ -330,6 +419,7 @@ function ltrNum(s) { return '<span dir="ltr" style="display:inline-block;white-s
     else if (key === 'hoerenTts') renderHoerenTts(container);
     else if (key === 'lesen') renderLesen(container);
     else if (key === 'hoeren') renderHoeren(container);
+    else if (key === 'echt') renderEcht(container);
     else if (key === 'schreiben') renderSchreiben(container);
     else if (key === 'sprechen') renderSprechen(container);
   }
@@ -575,7 +665,7 @@ function ltrNum(s) { return '<span dir="ltr" style="display:inline-block;white-s
     };
   }
 
-  /* ================= Hören كامل (صوت المتصفح) ================= */
+  /* ================= Hören كامل (Google TTS + احتياط المتصفح) ================= */
   function transcriptHtml(part) {
     return (part.script || []).map(function (seg) {
       return '<p style="margin:6px 0"><b>' + safeEsc(seg.s) + ':</b> ' + safeEsc(seg.t) + '</p>';
@@ -669,7 +759,7 @@ function ltrNum(s) { return '<span dir="ltr" style="display:inline-block;white-s
     }
     var html = '<div class="panel"><h2>🎧 Hören — امتحان كامل</h2>' +
       '<p class="muted">⏱ ' + minutes + ' دقيقة • 3 أجزاء • 15 سؤالاً • النجاح 60 / 100</p>' +
-      '<p class="ex-note">الصوت كيتولد من صوت المتصفح الألماني (SpeechSynthesis) على نصوص كتبناها. ما كنستعملوش ولا كنعاودو ننشرو أي تسجيل صوتي ديال غيرنا.</p>' +
+      '<p class="ex-note">الصوت هنا آلي: تسجيل Google Translate TTS (ماشي تسجيل رسمي ديال ÖSD)، والنطق ديال المتصفح (SpeechSynthesis) كيتستعمل غير كاحتياط إلا ما تحمّلش الملف. باش تسمع أصوات بشرية حقيقية، دخل لقسم «استماع حقيقي — أصوات رسمية».</p>' +
       (noVoiceNote ? '<p class="ex-note" id="exTtsVoiceNote" style="font-weight:700;color:#c0392b">' + safeEsc(noVoiceNote) + '</p>' : '<p class="ex-note" id="exTtsVoiceNote"></p>') +
       '<div class="ex-timer" id="exTimer-hoerenTts">' + fmtTime(timerRemaining('hoerenTts')) + '</div>' +
       '<div class="btn-row">' +
@@ -717,6 +807,7 @@ function ltrNum(s) { return '<span dir="ltr" style="display:inline-block;white-s
     var html = '<div class="panel"><h2>🎧 Hören — الاستماع</h2>' +
       '<p class="muted">⏱ ' + HOER_MIN + ' دقيقة • 15 سؤالاً • النجاح 60 / 100 — استمع إلى كل جزء ثم أجب عن أسئلته. بعد التصحيح يُعرض النص المكتوب للمراجعة.</p>' +
       '<p class="ex-note">نسخة مختصرة: 15 سؤالاً بدل 30، والمدة ' + HOER_MIN + ' دقيقة بدل حوالي 40.</p>' +
+      '<p class="ex-note">الصوت هنا آلي: تسجيل Google Translate TTS (ماشي تسجيل رسمي ديال ÖSD). باش تسمع أصوات بشرية حقيقية، دخل لقسم «استماع حقيقي — أصوات رسمية».</p>' +
       '<div class="ex-timer" id="exTimer-hoeren">' + fmtTime(timerRemaining('hoeren')) + '</div>' +
       '<div class="btn-row">' +
       '<button class="btn btn-gold" data-action="timer-start" data-part="hoeren" data-min="' + HOER_MIN + '">▶ ابدأ المؤقت (' + HOER_MIN + ' دقيقة)</button>' +
