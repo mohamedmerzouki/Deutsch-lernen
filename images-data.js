@@ -13,7 +13,7 @@
  * failed load, e.g. when offline) as a graceful fallback: show the card
  * without an image. Do not block the card on the image loading.
  *
- * Coverage: 125 of 300 words (A1: 43/100, A2: 58/100, B1: 24/100).
+ * Coverage: 142 of 2584 words (125 originally + 17 added 2026-12-16).
  *
  * Audit 2026-12-10: all 125 pictures were visually checked against the
  * word meaning AND a modernity rule (modern colour photos only — no
@@ -153,7 +153,25 @@ window.WORD_IMAGES = {
   261: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Nurse_and_patient_at_hospital_in_East_New_Britain%2C_PNG.jpg/500px-Nurse_and_patient_at_hospital_in_East_New_Britain%2C_PNG.jpg", // Krankenschwester
   262: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Workers_drive_Forklifts_laden_with_USAID_goods_inside_a_large_warehouse_-_20110826-FS-LSC-0138_-_Flickr_-_USDAgov.jpg/500px-Workers_drive_Forklifts_laden_with_USAID_goods_inside_a_large_warehouse_-_20110826-FS-LSC-0138_-_Flickr_-_USDAgov.jpg", // Lagerarbeiter
   265: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Construction_Worker_%28136988917%29.jpeg/500px-Construction_Worker_%28136988917%29.jpeg", // Arbeitskleidung
-  298: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Certificate_of_knowledge_of_the_Polish_language.jpg/500px-Certificate_of_knowledge_of_the_Polish_language.jpg", // Sprachzertifikat
+  298: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Certificate_of_knowledge_of_the_Polish_language.jpg/500px-Certificate_of_knowledge_of_the_Polish_language.jpg", // Sprachzertifikat,
+  /* ---- إضافات 2026-12-16: صور متحقق منها بالعين (B1) ---- */
+  599: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Biandintz_eta_zaldiak_-_modified2.jpg/500px-Biandintz_eta_zaldiak_-_modified2.jpg", // Pferd
+  600: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Apis_mellifera_flying.jpg/500px-Apis_mellifera_flying.jpg", // Biene
+  602: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/African_Bush_Elephant.jpg/500px-African_Bush_Elephant.jpg", // Elefant
+  605: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Hawaii_turtle_2.JPG/500px-Hawaii_turtle_2.JPG", // Schildkröte
+  607: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Fly_November_2007-10.jpg/500px-Fly_November_2007-10.jpg", // Fliege
+  468: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Big_Mac_hamburger.jpg/500px-Big_Mac_hamburger.jpg", // Hamburger
+  741: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Apricots.jpg/500px-Apricots.jpg", // Aprikose
+  1218: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/13-08-31-Kochtreffen-Wien-RalfR-N3S_7849-024.jpg/500px-13-08-31-Kochtreffen-Wien-RalfR-N3S_7849-024.jpg", // Brötchen
+  510: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Smartphone_display_screen.jpg/500px-Smartphone_display_screen.jpg", // Smartphone
+  1603: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Braekel.jpg/960px-Braekel.jpg", // Huhn
+  1120: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Zusammengelegte_Handt%C3%BCcher.jpg/960px-Zusammengelegte_Handt%C3%BCcher.jpg", // Handtuch
+  1847: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Typing_example.ogv/330px-Typing_example.ogv.jpg", // Tastatur
+  601: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Falkland_Islands_Penguins_36.jpg/960px-Falkland_Islands_Penguins_36.jpg", // Pinguin
+  608: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Pig_farm_Vampula_9.jpg/960px-Pig_farm_Vampula_9.jpg", // Schwein
+  609: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Giraffen.jpg/960px-Giraffen.jpg", // Giraffe
+  1217: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Heaps_of_beans.jpg/960px-Heaps_of_beans.jpg", // Bohne
+  1245: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Runny_hunny.jpg/960px-Runny_hunny.jpg", // Honig
 };
 
 window.wordImageFor = function (id) {
