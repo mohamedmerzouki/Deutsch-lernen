@@ -69,8 +69,8 @@ main{max-width:640px;margin:0 auto;padding:14px 12px 110px}
 .face.back{transform:rotateY(180deg);border-color:var(--gold);background:#fffdf4}
 .face .lvl{position:absolute;top:12px;inset-inline-start:12px;background:var(--navy);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px}
 .face .cat{position:absolute;top:12px;inset-inline-end:12px;background:#eee7cf;color:#6b5a1d;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px}
-.de-word{font-size:34px;font-weight:800;color:var(--navy);line-height:1.25}
-.de-word .art{color:var(--gold);font-size:26px}
+.de-word{font-size:34px;font-weight:800;color:var(--navy);line-height:1.25;max-width:100%;padding:0 10px;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.de-word .art{color:var(--gold);font-size:0.62em;display:block;line-height:1.1;margin-bottom:2px}
 .de-word small{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:4px}
 .ar-word{font-size:30px;font-weight:800;color:var(--navy)}
 .plural{margin-top:6px;font-size:14px;color:var(--muted)}
@@ -1935,6 +1935,25 @@ function showStudyEmpty(mode) {
         ? 'ما عندك حتى كلمة مفضلة دابا. اضغط على النجمة في أي بطاقة باش تزيدها للمفضلة.'
         : 'لا كلمات في هذه المجموعة.';
 }
+/* الكلمات الطويلة (Haftpflichtversicherung…) كتصغّر باش تبقى كاملة فسطر واحد داخل البطاقة */
+function fitDeWord() {
+  const d = el('deWord');
+  if (!d) return;
+  const noun = d.querySelector('.w-noun');
+  if (!noun) return;
+  noun.style.whiteSpace = 'nowrap';
+  let size = window.innerWidth < 380 ? 28 : 34;
+  d.style.fontSize = size + 'px';
+  const avail = d.clientWidth - 20;
+  let guard = 0;
+  while (noun.getBoundingClientRect().width > avail && size > 14 && guard < 40) {
+    size -= 1;
+    d.style.fontSize = size + 'px';
+    guard += 1;
+  }
+  /* إلا بقات أطول حتى فـ 14px كنسمحو بالقطع عند المقطع (hyphens مع lang="de") */
+  noun.style.whiteSpace = '';
+}
 function renderCard() {
   if (!session || session.pos >= session.queue.length) { endSession(); return; }
   const w = WORDS[session.queue[session.pos]];
@@ -1950,7 +1969,7 @@ function renderCard() {
         '<div class="face front">' +
           '<span class="lvl">' + w.lvl + '</span><span class="cat">' + esc(w.cat) + '</span>' +
           imgHtml +
-          '<div class="de-word" dir="ltr">' + (w.art ? '<span class="art">' + w.art + '</span> ' : '') + esc(w.de) +
+          '<div class="de-word" id="deWord" dir="ltr" lang="de">' + (w.art ? '<span class="art">' + w.art + '</span> ' : '') + '<span class="w-noun">' + esc(w.de) + '</span>' +
           '<small>اضغط على البطاقة لقلبها</small></div>' +
           '<button class="star' + (fav ? ' on' : '') + '" id="starBtn" title="أضف للمفضلة">' + (fav ? '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/></svg>' : '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/></svg>') + '</button>' +
           '<button class="speak" id="speakBtn" title="اسمع النطق">🔊</button>' +
@@ -1970,6 +1989,7 @@ function renderCard() {
       '<button class="btn btn-red" id="btnUnknown">✗ ما عرفتهاش</button>' +
       '<button class="btn btn-green" id="btnKnown">✓ عرفتها</button>' +
     '</div>';
+  fitDeWord();
   const flip = el('flipCard');
   flip.addEventListener('click', function (ev) {
     if (ev.target.closest('.speak') || ev.target.closest('.star') || ev.target.closest('.ex-speak')) return;
