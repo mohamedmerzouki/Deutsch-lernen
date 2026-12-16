@@ -44,6 +44,17 @@
   function recordAnswer(packId, exId, ok) {
     /* المحرّك الموحّد: التمرين عندو قوة وتاريخ استحقاق بحال الكلمات */
     if (window.Srs) window.Srs.record('ex:' + packId + ':' + exId, ok);
+    /* لوحة المهارات: تمرين المواقف كيمشي للمهارة المكتوبة فيه (قواعد/مفردات) */
+    if (window.Skills) {
+      var sk = 'vocabulary';
+      try {
+        var pack = packs().filter(function (x) { return x.id === packId; })[0];
+        var ex = ((pack && pack.exercises) || []).filter(function (x) { return x.id === exId; })[0];
+        if (ex && ex.skill === 'grammar') sk = 'grammar';
+        else if (ex && ex.skill === 'vocabulary') sk = 'vocabulary';
+      } catch (e) {}
+      window.Skills.log(sk, ok ? 1 : 0, 1);
+    }
     var r = results();
     if (!r[packId]) r[packId] = { answered: {}, correct: 0 };
     if (r[packId].answered[exId] === undefined) {

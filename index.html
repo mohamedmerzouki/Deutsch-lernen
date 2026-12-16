@@ -199,6 +199,34 @@ ol.tight li{margin-bottom:4px}
 .sc-rule{font-size:13px;font-weight:700;color:var(--navy);background:#f4f1e8;border-radius:8px;padding:4px 8px;margin:6px 0}
 .sc-ex{font-size:14px;margin:6px 0 0}
 @media (max-width:380px){.de-word{font-size:28px}.ar-word{font-size:26px}}
+
+/* ===== لوحة المهارات الست ===== */
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:360px){.dash-grid{grid-template-columns:1fr}}
+.dash-card{border:2px solid #e3ddcc;border-radius:14px;padding:12px;background:#faf8f1;display:flex;flex-direction:column;gap:6px}
+.dash-card.strong{border-color:#1e7d4f;background:#f2fbf6}
+.dash-card.weak{border-color:#c0392b;background:#fdf4f3}
+.dash-card.empty{border-style:dashed;background:#fff;opacity:.9}
+.dash-head{display:flex;flex-direction:column;gap:1px}
+.dash-head b{font-size:15px;color:var(--navy)}
+.dash-de{font-size:11px;color:var(--muted)}
+.dash-hint{font-size:11px;color:var(--muted);margin:0}
+.dash-row{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.dash-acc{font-size:24px;font-weight:800;color:var(--navy)}
+.dash-stand{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#eee;color:#555}
+.dash-stand.strong{background:#d9f2e4;color:#1e7d4f}
+.dash-stand.ok{background:#fff3cd;color:#7a5c00}
+.dash-stand.weak{background:#fadbd8;color:#c0392b}
+.dash-bar{height:6px;border-radius:999px;background:#e6e1d3;overflow:hidden}
+.dash-bar span{display:block;height:100%;background:var(--gold);border-radius:999px}
+.dash-chip{font-size:11px;font-weight:700;padding:4px 8px;border-radius:10px;display:block;line-height:1.5}
+.dash-chip.up{background:#d9f2e4;color:#1e7d4f}
+.dash-chip.down{background:#fadbd8;color:#c0392b}
+.dash-chip.flat{background:#eee9dc;color:#6b6350}
+.dash-chip.thin{background:#fff;border:1px dashed #cfc7b2;color:#6b6350}
+.dash-empty{font-size:12px;color:var(--muted);margin:0}
+.dash-meta{font-size:11px;color:var(--muted);margin:0}
+.dash-note{font-size:11px;color:var(--muted);margin:10px 0 0;line-height:1.6}
 </style>
 </head>
 <body>
@@ -378,6 +406,7 @@ ol.tight li{margin-bottom:4px}
 
   <!-- ============ PROGRESS ============ -->
   <section id="view-progress" class="view">
+    <div id="dashArea"></div>
     <div class="stats">
       <div class="stat"><div class="num" id="pLearned">0</div><div class="lbl">كلمة محفوظة <svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true" ><path d="M20 6L9 17l-5-5"/></svg></div></div>
       <div class="stat"><div class="num" id="pDue">0</div><div class="lbl">تنتظر المراجعة 🔁</div></div>
@@ -483,6 +512,8 @@ ol.tight li{margin-bottom:4px}
   يعمل دون إنترنت بعد أول زيارة • ausbildungmorocco.com
 </footer>
 <script src="srs.js"></script>
+<script src="skills.js"></script>
+<script src="dashboard.js"></script>
 <script src="images-data.js"></script>
 <script src="games.js"></script>
 <script src="placement.js"></script>
@@ -1539,6 +1570,7 @@ function renderHome() {
 
 /* ================= Progress ================= */
 function renderProgress() {
+  if (window.Dashboard) { try { window.Dashboard.render(el('dashArea')); } catch (e) {} }
   el('pLearned').textContent = learnedCount();
   el('pDue').textContent = dueCount();
   el('pStreak').textContent = store.streak.count;
@@ -1771,6 +1803,7 @@ function grade(knew) {
   const id = session.queue[session.pos];
   const st = wstate(id);
   const rec = window.Srs ? window.Srs.record('w:' + id, knew) : null;
+  if (window.Skills) window.Skills.log('vocabulary', knew ? 1 : 0, 1);
   if (knew) {
     const nl = rec ? rec.strength : Math.min(st.l + 1, 5);
     setState(id, { l: nl, d: rec ? rec.due : Date.now() + INTERVALS[nl] });
@@ -1972,6 +2005,7 @@ function wordWhyHtml(w) {
 }
 function recordWordAnswer(w, ok) {
   if (window.Srs && w && typeof w.id !== 'undefined') window.Srs.record('w:' + w.id, ok);
+  if (window.Skills) window.Skills.log('vocabulary', ok ? 1 : 0, 1);
 }
 function answerQuiz(btn) {
   const q = quiz.qs[quiz.pos];

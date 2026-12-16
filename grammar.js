@@ -249,6 +249,7 @@
     }
     if (answered < total) return;
     state.finished = true;
+    if (window.Skills) window.Skills.log('grammar', correct, total);
     var gotXP = awardXP(topic.id);
     var res = container.querySelector('#grResult');
     if (res) {
