@@ -77,6 +77,10 @@ main{max-width:640px;margin:0 auto;padding:14px 12px calc(110px + env(safe-area-
 .example{margin-top:14px;font-size:15px;background:#f4f1e8;border-radius:12px;padding:10px 12px;width:100%}
 .example .ex-de{font-weight:700}
 .example .ex-ar{color:var(--muted);font-size:14px}
+.report-row{display:flex;gap:8px;justify-content:center;margin:6px 0 2px}
+.report-btn{background:#fff;border:1px solid var(--line,#d9d3c2);color:var(--muted);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.report-btn:active{background:#f4f1e8}
+.report-btn.copied{color:var(--navy);border-color:var(--gold)}
 .hint{font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
 .speak{position:absolute;bottom:12px;inset-inline-end:12px;border:0;background:var(--gold);color:#231a00;width:46px;height:46px;border-radius:50%;font-size:22px;cursor:pointer}
 .star{position:absolute;bottom:12px;inset-inline-start:12px;border:0;background:#fff;border:2px solid var(--gold);width:46px;height:46px;border-radius:50%;font-size:22px;cursor:pointer;color:#b9b2a0;line-height:1}
@@ -1970,6 +1974,41 @@ function keepStudyVisible() {
   else if (saTop < 6) target = Math.max(0, window.scrollY + saTop - 6);
   if (Math.abs(target - window.scrollY) > 1) window.scrollTo(0, target);
 }
+/* ===== التبليغ على خطأ فـ كلمة ===== */
+function reportText(w) {
+  return 'الكلمة: ' + (w.art ? w.art + ' ' : '') + w.de + '\n' +
+    'المستوى: ' + w.lvl + '\n' +
+    'الجمع: ' + (w.plural && w.plural !== '-' ? w.plural : '—') + '\n' +
+    'الترجمة: ' + (w.ar || '—') + '\n' +
+    'المثال: ' + (w.ex || '—') + '\n' +
+    'id: ' + w.id + '\n\n' +
+    'شنو الخطأ؟ (الإملاء / الأداة / الجمع / الترجمة / الصوت / الصورة)\n';
+}
+function reportIssueUrl(w) {
+  const title = 'خطأ فـ الكلمة: ' + w.de + ' (' + w.lvl + ')';
+  return 'https://github.com/mohamedmerzouki/Deutsch-lernen/issues/new' +
+    '?title=' + encodeURIComponent(title) +
+    '&body=' + encodeURIComponent(reportText(w));
+}
+function copyReport(w, btn) {
+  const txt = reportText(w);
+  const done = function () {
+    btn.classList.add('copied');
+    const old = btn.textContent;
+    btn.textContent = '✓ تنسخ';
+    setTimeout(function () { btn.textContent = old; btn.classList.remove('copied'); }, 1600);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done, fallback);
+  } else fallback();
+  function fallback() {
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    ta.remove();
+  }
+}
 function renderCard() {
   if (!session || session.pos >= session.queue.length) { endSession(); return; }
   const w = WORDS[session.queue[session.pos]];
@@ -2001,6 +2040,10 @@ function renderCard() {
       '</div>' +
     '</div>' +
     '<div class="hint">👆 اضغط على البطاقة لقلبها، أو اضغط 🔊 لتسمع النطق</div>' +
+    '<div class="report-row">' +
+      '<button class="report-btn" id="reportErr">⚑ بلّغ على خطأ</button>' +
+      '<button class="report-btn" id="copyReport">⧉ نسخ التقرير</button>' +
+    '</div>' +
     '<div class="grade" id="gradeRow">' +
       '<button class="btn btn-red" id="btnUnknown">✗ ما عرفتهاش</button>' +
       '<button class="btn btn-green" id="btnKnown">✓ عرفتها</button>' +
@@ -2008,6 +2051,10 @@ function renderCard() {
   fitDeWord();
   keepStudyVisible();
   setTimeout(keepStudyVisible, 350);
+  const rep = el('reportErr');
+  if (rep) rep.addEventListener('click', function (ev) { ev.stopPropagation(); window.open(reportIssueUrl(w), '_blank', 'noopener'); });
+  const cp = el('copyReport');
+  if (cp) cp.addEventListener('click', function (ev) { ev.stopPropagation(); copyReport(w, cp); });
   const flip = el('flipCard');
   flip.addEventListener('click', function (ev) {
     if (ev.target.closest('.speak') || ev.target.closest('.star') || ev.target.closest('.ex-speak')) return;
