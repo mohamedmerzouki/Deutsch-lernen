@@ -244,7 +244,7 @@
     var sc = state.scores[key];
     if (sc === null || sc === undefined) return '<div class="ex-status">لم يبدأ بعد</div>';
     var ok = sc >= PASS;
-    return '<div class="ex-status ' + (ok ? 'ok' : 'bad') + '">' + sc + ' / 100 — ' + (ok ? '✅ ناجح' : '❌ راسب') + '</div>';
+    return '<div class="ex-status ' + (ok ? 'ok' : 'bad') + '">' + sc + ' / 100 — ' + (ok ? '<svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg> ناجح' : '<svg class="i-no" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> راسب') + '</div>';
   }
   function renderMenu(container) {
     stopTimer();
@@ -376,7 +376,7 @@
       });
     });
     html += '<div id="exResult"></div>' +
-      (state.checked.lesen ? '' : '<button class="btn btn-gold" data-action="check-lesen" style="margin-top:14px">✅ صحّح إجاباتي</button>') +
+      (state.checked.lesen ? '' : '<button class="btn btn-gold" data-action="check-lesen" style="margin-top:14px"><svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg> صحّح إجاباتي</button>') +
       backButton() + '</div>';
     container.innerHTML = html;
     if (state.checked.lesen) showSectionScore(container, 'lesen', 'القراءة');
@@ -438,7 +438,7 @@
     var score = state.scores[section];
     var ok = score >= PASS;
     var adv = adviceFor(section, score);
-    res.innerHTML = '<div class="ex-score">نتيجتك في ' + nameAr + ': <span class="' + (ok ? 'pass' : 'fail') + '">' + score + ' / 100 — ' + (ok ? '✅ ناجح' : '❌ راسب') + '</span></div>' +
+    res.innerHTML = '<div class="ex-score">نتيجتك في ' + nameAr + ': <span class="' + (ok ? 'pass' : 'fail') + '">' + score + ' / 100 — ' + (ok ? '<svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg> ناجح' : '<svg class="i-no" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> راسب') + '</span></div>' +
       (state.detail[section] ? '<p class="ex-advice">' + safeEsc(state.detail[section]) + '</p>' : '') +
       '<p class="ex-advice">' + safeEsc(adv) + '</p>';
   }
@@ -498,7 +498,7 @@
       return '<div class="ex-rev"><b>' + q.n + '.</b> <span dir="ltr">' + safeEsc(fullAnswerText(q, part)) + '</span>' +
         (q.why ? '<br><span>' + safeEsc(q.why) + '</span>' : '') + '</div>';
     }).join('');
-    return '<div class="ex-review"><h4>✅ التصحيح: الجواب الصحيح وشرحه</h4>' + rows + '</div>';
+    return '<div class="ex-review"><h4><svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg> التصحيح: الجواب الصحيح وشرحه</h4>' + rows + '</div>';
   }
   function renderLesenFull(container) {
     var d = lesenFullData();
@@ -537,7 +537,7 @@
       if (state.checked.lesenFull) html += fullReviewHtml(part);
     });
     html += '<div id="exResult"></div>' +
-      (state.checked.lesenFull ? '' : '<button class="btn btn-gold" data-action="check-lesen-full" style="margin-top:14px">✅ صحّح إجاباتي</button>') +
+      (state.checked.lesenFull ? '' : '<button class="btn btn-gold" data-action="check-lesen-full" style="margin-top:14px"><svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg> صحّح إجاباتي</button>') +
       backButton() + '</div>';
     container.innerHTML = html;
     if (state.checked.lesenFull) showSectionScore(container, 'lesenFull', 'القراءة (امتحان كامل)');
@@ -687,7 +687,7 @@
       if (state.checked.hoerenTts) html += fullReviewHtml(part);
     });
     html += '<div id="exResult"></div>' +
-      (state.checked.hoerenTts ? '' : '<button class="btn btn-gold" data-action="check-hoeren-tts" style="margin-top:14px">✅ صحّح إجاباتي</button>') +
+      (state.checked.hoerenTts ? '' : '<button class="btn btn-gold" data-action="check-hoeren-tts" style="margin-top:14px"><svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg> صحّح إجاباتي</button>') +
       backButton() + '</div>';
     container.innerHTML = html;
     if (state.checked.hoerenTts) showSectionScore(container, 'hoerenTts', 'الاستماع (امتحان كامل)');
@@ -735,7 +735,7 @@
       }
     });
     html += '<div id="exResult"></div>' +
-      (state.checked.hoeren ? '' : '<button class="btn btn-gold" data-action="check-hoeren" style="margin-top:14px">✅ صحّح إجاباتي</button>') +
+      (state.checked.hoeren ? '' : '<button class="btn btn-gold" data-action="check-hoeren" style="margin-top:14px"><svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg> صحّح إجاباتي</button>') +
       backButton() + '</div>';
     container.innerHTML = html;
     if (state.checked.hoeren) showSectionScore(container, 'hoeren', 'الاستماع');
@@ -756,7 +756,7 @@
     if (n === 0) hint = ' — اكتب نصك دابا';
     else if (n < min) hint = ' — باقي ' + (min - n) + ' كلمة على الأقل';
     else if (n > max) hint = ' — زايد ' + (n - max) + ' كلمة، اختصر';
-    else hint = ' ✅ داخل المجال';
+    else hint = ' <svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg> داخل المجال';
     return 'الكلمات: ' + n + ' (المطلوب ' + min + '–' + max + ')' + hint;
   }
   function renderSchreiben(container) {
@@ -775,14 +775,14 @@
         '<p class="ex-wc" id="exWc-' + task.id + '">' + wordCountLabel(txt, task) + '</p>' +
         '<button class="btn btn-navy" data-action="toggle-model" data-task="' + task.id + '">' + (showModel ? '🙈 أخفِ نموذج الإجابة' : '👁️ أظهر نموذج الإجابة') + '</button>' +
         '<div class="ex-model" id="exModel-' + task.id + '" style="display:' + (showModel ? '' : 'none') + '">' + nl2br(task.modelAnswer) + '</div>' +
-        '<h4 style="color:#0f2a4a;margin-top:12px">✅ لائحة التحقق — حدّد ما حققته في نصك:</h4>';
+        '<h4 style="color:#0f2a4a;margin-top:12px"><svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg> لائحة التحقق — حدّد ما حققته في نصك:</h4>';
       task.checklist.forEach(function (item, ci) {
         html += '<label class="ex-check"><input type="checkbox" data-task="' + task.id + '" data-check="' + ci + '"' + (checks[ci] ? ' checked' : '') + '> <span>' + safeEsc(item) + '</span></label>';
       });
     });
     html += '<div id="exResult"></div>' +
       '<p class="ex-wc" id="exSchreibScore"></p>' +
-      '<button class="btn btn-gold" data-action="check-schreiben" style="margin-top:10px">✅ احسب نقاطي</button>' +
+      '<button class="btn btn-gold" data-action="check-schreiben" style="margin-top:10px"><svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg> احسب نقاطي</button>' +
       backButton() + '</div>';
     container.innerHTML = html;
     updateSchreibenPreview(container);
@@ -863,14 +863,14 @@
           : '') +
         '<h4 style="color:#0f2a4a;margin-top:12px">💡 نصائح:</h4><ul class="ex-tips">' +
         part.tips.map(function (tip) { return '<li>' + safeEsc(tip) + '</li>'; }).join('') + '</ul>' +
-        '<h4 style="color:#0f2a4a;margin-top:12px">✅ التقييم الذاتي — حدّد ما حققته:</h4>';
+        '<h4 style="color:#0f2a4a;margin-top:12px"><svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg> التقييم الذاتي — حدّد ما حققته:</h4>';
       SPRECH_SELFCHECK.forEach(function (item, ci) {
         html += '<label class="ex-check"><input type="checkbox" data-sprech="' + part.id + '" data-check="' + ci + '"' + (checks[ci] ? ' checked' : '') + '> <span>' + safeEsc(item) + '</span></label>';
       });
     });
     html += '<div id="exResult"></div>' +
       '<p class="ex-wc" id="exSprechScore"></p>' +
-      '<button class="btn btn-gold" data-action="check-sprechen" style="margin-top:10px">✅ احسب نقاطي</button>' +
+      '<button class="btn btn-gold" data-action="check-sprechen" style="margin-top:10px"><svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg> احسب نقاطي</button>' +
       backButton() + '</div>';
     container.innerHTML = html;
     updateSprechenPreview(container);
@@ -973,7 +973,7 @@
       sum += sc;
       if (sc < PASS) allPass = false;
       return '<div class="ex-res-row"><span><b>' + names[k] + '</b><br><span style="font-size:14px;color:#5b6b7c">' + safeEsc(adviceFor(k, sc)) + '</span></span>' +
-        '<span style="font-weight:800;color:' + (sc >= PASS ? '#1e7d4f' : '#c0392b') + '">' + sc + ' / 100 ' + (sc >= PASS ? '✅' : '❌') + '</span></div>';
+        '<span style="font-weight:800;color:' + (sc >= PASS ? '#1e7d4f' : '#c0392b') + '">' + sc + ' / 100 ' + (sc >= PASS ? '<svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg>' : '<svg class="i-no" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>') + '</span></div>';
     }).join('');
     var avg = done ? Math.round(sum / done) : 0;
     var verdict = done === keys.length

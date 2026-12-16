@@ -7,6 +7,9 @@
    -------------------------------------------------------------------------- */
 (function () {
   'use strict';
+  var ICO_OK = '<svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg>';
+  var ICO_NO = '<svg class="i-no" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  var ICO_CHAT = '<svg class="sc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H8l-5 3 1.5-5A8 8 0 1 1 21 12z"/></svg>';
 
   var RESULTS_KEY = 'deKarten.scenarios.v1';
   var view = { packId: null };
@@ -62,10 +65,10 @@
   function renderPackList(container) {
     var list = packs();
     if (!list.length) {
-      container.innerHTML = '<div class="panel"><h2>🗣️ مواقف B1</h2><p class="muted">ما قدرناش نحمّلوا المواقف. أعد فتح التطبيق.</p></div>';
+      container.innerHTML = '<div class="panel"><h2>' + ICO_CHAT + ' مواقف B1</h2><p class="muted">ما قدرناش نحمّلوا المواقف. أعد فتح التطبيق.</p></div>';
       return;
     }
-    var html = '<div class="panel"><h2>🗣️ مواقف من الحياة الحقيقية</h2>' +
+    var html = '<div class="panel"><h2>' + ICO_CHAT + ' مواقف من الحياة الحقيقية</h2>' +
       '<p class="muted">خمس حالات (مقابلة عمل، فندق، طبيب، مطار، الجيران) — حوار كامل بالترجمة، جمل جاهزة، وتمارين كل جواب فيها بشرحو ومثال ثاني.</p>';
     list.forEach(function (p) {
       var sc = packScore(p);
@@ -74,7 +77,7 @@
         '<span class="sc-pack-d" dir="ltr">' + esc(p.title.de) + '</span>' +
         '<span class="sc-pack-g">' + esc(p.goal.ar) + '</span>' +
         '<span class="sc-pack-m">' + (p.dialogue || []).length + ' سطر حوار • ' + (p.phrases || []).length + ' جملة • ' + (p.exercises || []).length + ' تمرين' +
-        (sc.done ? ' • ✅ ' + sc.correct + '/' + sc.total : '') + '</span>' +
+        (sc.done ? ' • ' + ICO_OK + ' ' + sc.correct + '/' + sc.total : '') + '</span>' +
         '</button>';
     });
     html += '</div>';
@@ -93,18 +96,20 @@
     var accepted = [ex.answer].concat(ex.alt_answers || []);
     var altLine = accepted.length > 1 ? '<p class="muted" style="margin:4px 0 0">كيتقبل حتى: ' + accepted.map(function (a) { return '<b dir="ltr">' + esc(a) + '</b>'; }).join(' • ') + '</p>' : '';
     return '<div class="sc-fb ' + (ok ? 'ok' : 'bad') + '">' +
-      '<p class="sc-verdict">' + (ok ? '✅ صحيح' : '❌ ماشي صحيح — الجواب: <b dir="ltr">' + esc(ex.answer) + '</b>') + '</p>' +
+      '<p class="sc-verdict">' + (ok ? ICO_OK + ' صحيح' : ICO_NO + ' ماشي صحيح — الجواب: <b dir="ltr">' + esc(ex.answer) + '</b>') + '</p>' +
       altLine +
       '<p class="sc-why">' + esc(ex.explanation_ar || '') + '</p>' +
       (ex.rule ? '<p class="sc-rule" dir="ltr">' + esc(ex.rule) + '</p>' : '') +
-      (ex.example ? '<p class="sc-ex"><b>مثال ثاني:</b> <span dir="ltr">' + esc(ex.example.de) + '</span><br>' + esc(ex.example.ar) + '</p>' : '') +
+      (ex.example ? '<div class="sc-ex"><b>مثال ثاني:</b>'
+        + '<div class="sc-exm" dir="ltr">' + esc(ex.example.de) + '</div>'
+        + '<div class="sc-exm-ar">' + esc(ex.example.ar) + '</div></div>' : '') +
       '</div>';
   }
 
   function exerciseHtml(ex, idx, answered) {
     var q = ex.question || ex.sentence || {};
     var html = '<div class="sc-ex-item" id="sc-ex-' + esc(ex.id) + '">' +
-      '<p class="sc-ex-q"><b>' + (idx + 1) + '.</b> <span dir="ltr">' + esc(q.de) + '</span></p>' +
+      '<p class="sc-ex-q" dir="ltr"><b>' + (idx + 1) + '.</b> <span dir="ltr">' + esc(q.de) + '</span></p>' +
       (q.ar ? '<p class="sc-ex-ar">' + esc(q.ar) + '</p>' : '');
     if (ex.type === 'multiple_choice') {
       html += '<div class="ex-opts">';
@@ -122,7 +127,7 @@
       html += '<div class="sc-gap">' +
         '<input class="type-input" id="sc-in-' + esc(ex.id) + '" type="text" lang="de" dir="ltr" placeholder="..." autocomplete="off"' +
         (answered ? ' disabled value="' + esc(answered.value) + '"' : '') + '>' +
-        (answered ? '' : '<button class="btn btn-gold" data-check="' + esc(ex.id) + '">✅ تأكيد</button>') +
+        (answered ? '' : '<button class="btn btn-gold" data-check="' + esc(ex.id) + '">تأكيد</button>') +
         '</div>';
     }
     html += '<div id="sc-fb-' + esc(ex.id) + '">' + (answered ? feedbackHtml(ex, answered.ok, answered.value) : '') + '</div>' +
@@ -144,7 +149,7 @@
       '</div>';
 
     /* الحوار */
-    html += '<div class="panel"><h2>💬 الحوار</h2>';
+    html += '<div class="panel"><h2>' + ICO_CHAT + ' الحوار</h2>';
     (pack.dialogue || []).forEach(function (turn) {
       html += '<div class="sc-turn">' +
         '<div class="sc-who">' + esc(roleName(pack, turn.speaker)) + '</div>' +

@@ -28,6 +28,8 @@ header .brand{font-size:24px;font-weight:800}
 header .sub{font-size:13px;opacity:.85;margin-top:2px}
 header .row{margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:12px;padding:4px 10px;border-radius:999px}
+.i-ok,.i-no{width:16px;height:16px;vertical-align:-3px;margin-inline-end:5px;flex:none}
+.badge .bi{vertical-align:-2px;margin-inline-end:4px}
 .badge.gold{background:var(--gold);border-color:var(--gold);color:#231a00;font-weight:700}
 main{max-width:640px;margin:0 auto;padding:14px 12px 110px}
 .view{display:none}
@@ -179,6 +181,10 @@ ol.tight li{margin-bottom:4px}
 .sc-phrase:last-child{border-bottom:0}
 .sc-note{font-size:13px;color:#8a5a00;background:#fff7dd;border-radius:8px;padding:6px 8px;margin-top:4px}
 .sc-ex-item{border-top:1px solid #ece7d8;padding-top:12px;margin-top:12px}
+.sc-ico{width:20px;height:20px;vertical-align:-4px;margin-inline-end:6px;flex:none}
+.sc-exm{text-align:left;font-weight:600;color:var(--navy);margin:3px 0}
+.sc-exm-ar{color:var(--muted);margin:0}
+
 .sc-ex-q{font-weight:700;color:var(--navy);margin:0 0 4px}
 .sc-ex-ar{font-size:14px;color:var(--muted);margin:0 0 8px}
 .sc-gap{display:flex;gap:8px;align-items:center}
@@ -200,8 +206,8 @@ ol.tight li{margin-bottom:4px}
   <div class="sub">بطاقات الكلمات • التكرار المتباعد • الأوسبيلدونغ في ألمانيا</div>
   <div class="row">
     <button class="badge gold" id="installBtn" style="display:none;cursor:pointer;border:0;font-family:inherit">⬇️ ثبّت التطبيق على هاتفك</button>
-    <span class="badge" id="offlineBadge" style="display:none">📶 يعمل دون إنترنت</span>
-    <span class="badge" id="onlineBadge">🌐 متصل</span>
+    <span class="badge" id="offlineBadge" style="display:none"><svg class="bi" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.8a16 16 0 0 1 4.3-2.4"/><path d="M12 5c3.6 0 6.9 1.4 9.4 3.8"/><path d="M5.6 12.4A11 11 0 0 1 12 10c1 0 2 .1 2.9.4"/><path d="M8.9 15.9A6 6 0 0 1 12 15c.6 0 1.2.1 1.7.3"/><path d="M12 19h.01"/><path d="M3 3l18 18"/></svg> يعمل دون إنترنت</span>
+    <span class="badge" id="onlineBadge"><svg class="bi" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.7 2.6 15.3 0 18"/><path d="M12 3c-2.6 2.7-2.6 15.3 0 18"/></svg> متصل</span>
   </div>
 </header>
 <div id="iosInstallHint" class="ios-hint" style="display:none">📲 للتثبيت على iPhone: اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية»</div>
@@ -1266,9 +1272,9 @@ function exportProgress() {
     a.click();
     document.body.removeChild(a);
     setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
-    setBackupStatus('✅ تصدّرت النسخة: ' + name + ' — حطها في مكان آمن.');
+    setBackupStatus('تصدّرت النسخة: ' + name + ' — حطها في مكان آمن.');
   } catch (e) {
-    setBackupStatus('❌ ما قدرناش نصدّروا الملف. جرّب من متصفح آخر.');
+    setBackupStatus('ما قدرناش نصدّروا الملف. جرّب من متصفح آخر.');
   }
 }
 /* Keep the same store object so every closure and test hook still sees it. */
@@ -1283,12 +1289,12 @@ function importProgressFile(file) {
     let parsed = null;
     try { parsed = JSON.parse(String(reader.result || '')); } catch (e) { parsed = null; }
     if (!parsed || typeof parsed !== 'object') {
-      setBackupStatus('❌ الملف ماشي JSON صحيح.');
+      setBackupStatus('الملف ماشي JSON صحيح.');
       return;
     }
     const incoming = storeFromObject(parsed.store && typeof parsed.store === 'object' ? parsed.store : parsed);
     if (!incoming) {
-      setBackupStatus('❌ هاد الملف ماشي نسخة ديال تقدم التطبيق.');
+      setBackupStatus('هاد الملف ماشي نسخة ديال تقدم التطبيق.');
       return;
     }
     let learned = 0;
@@ -1309,9 +1315,9 @@ function importProgressFile(file) {
     saveStore();
     renderHome();
     renderProgress();
-    setBackupStatus('✅ رجعنا التقدم من الملف: ' + learnedCount() + ' كلمة محفوظة.');
+    setBackupStatus('رجعنا التقدم من الملف: ' + learnedCount() + ' كلمة محفوظة.');
   };
-  reader.onerror = function () { setBackupStatus('❌ ما قدرناش نقراو الملف.'); };
+  reader.onerror = function () { setBackupStatus('ما قدرناش نقراو الملف.'); };
   reader.readAsText(file);
 }
 el('btnExportProgress').addEventListener('click', function () { exportProgress(); });
@@ -1524,7 +1530,7 @@ function renderProgress() {
     bh += '<div class="badge-item ' + (earned ? 'earned' : 'locked') + '">' +
       '<div class="bi">' + (earned ? b.icon : '🔒') + '</div>' +
       '<div class="bn">' + b.name + '</div>' +
-      '<div class="bd">' + b.desc + (earned && rec ? '<br>✅ ' + rec.date : '') + '</div></div>';
+      '<div class="bd">' + b.desc + (earned && rec ? '<br><svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg> ' + rec.date : '') + '</div></div>';
   });
   el('badgesGrid').innerHTML = bh;
   let html = '';
@@ -1739,7 +1745,7 @@ function endSession() {
     '<div class="panel" style="text-align:center">' +
     '<h2>🎉 أحسنت!</h2>' +
     '<p>راجعت <b>' + s.total + '</b> بطاقة.</p>' +
-    '<p>✅ عرفتها: <b>' + s.known + '</b> &nbsp;•&nbsp; ❌ ما عرفتهاش: <b>' + s.unknown + '</b></p>' +
+    '<p><svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg> عرفتها: <b>' + s.known + '</b> &nbsp;•&nbsp; <svg class="i-no" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> ما عرفتهاش: <b>' + s.unknown + '</b></p>' +
     '<p>⭐ ربحت <b>' + s.xp + '</b> نقطة XP في هاد الجلسة.</p>' +
     '<p class="muted">الكلمات الصعبة رجعت ليك متباعدة خلال الجلسة، والمحفوظة ترجع بعد مدة أطول.</p>' +
     '<button class="btn btn-gold" id="btnAgain">🔁 جلسة أخرى</button>' +
@@ -1859,7 +1865,7 @@ function renderQuestion() {
       '<p style="text-align:center" class="muted">كتب الكلمة الألمانية (تقدر تكتبها بلا أداة der/die/das):</p>' +
       '<button class="btn btn-outline" id="qListenBtn">🔊 استمع</button>' +
       '<input class="type-input" id="typeInput" type="text" lang="de" dir="ltr" placeholder="...die Antwort" autocomplete="off">' +
-      '<button class="btn btn-gold" id="btnSubmitType">✅ تأكيد الجواب</button>' +
+      '<button class="btn btn-gold" id="btnSubmitType"><svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg> تأكيد الجواب</button>' +
       '<div id="qFeed" style="margin-top:10px"></div>';
   } else {
     prompt = q.dir === 'de-ar'
@@ -1909,10 +1915,10 @@ function answerQuiz(btn) {
   if (correct) {
     quiz.score += 1;
     addXP(XP_PER_CORRECT);
-    el('qFeed').innerHTML = '<p style="color:var(--green);font-weight:700">✅ صحيح! +10 نقاط XP.</p>';
+    el('qFeed').innerHTML = '<p style="color:var(--green);font-weight:700"><svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg> صحيح! +10 نقاط XP.</p>';
   } else {
     quiz.mistakes.push(q);
-    el('qFeed').innerHTML = '<p style="color:var(--red);font-weight:700">❌ الجواب الصحيح: <b>' + esc(q.answer) + '</b></p>' +
+    el('qFeed').innerHTML = '<p style="color:var(--red);font-weight:700"><svg class="i-no" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> الجواب الصحيح: <b>' + esc(q.answer) + '</b></p>' +
       '<p class="muted"><span dir="ltr">' + esc(deFull(q.w)) + '</span> = ' + esc(q.w.ar) + '</p>';
   }
   markReviewed();
@@ -1933,10 +1939,10 @@ function answerTyping() {
   if (correct) {
     quiz.score += 1;
     addXP(XP_PER_CORRECT);
-    el('qFeed').innerHTML = '<p style="color:var(--green);font-weight:700">✅ صحيح! +10 نقاط XP.<br>الكلمة: <span dir="ltr"><b>' + esc(deFull(q.w)) + '</b></span></p>';
+    el('qFeed').innerHTML = '<p style="color:var(--green);font-weight:700"><svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg> صحيح! +10 نقاط XP.<br>الكلمة: <span dir="ltr"><b>' + esc(deFull(q.w)) + '</b></span></p>';
   } else {
     quiz.mistakes.push(q);
-    el('qFeed').innerHTML = '<p style="color:var(--red);font-weight:700">❌ الجواب الصحيح: <span dir="ltr"><b>' + esc(deFull(q.w)) + '</b></span> = ' + esc(q.w.ar) + '</p>';
+    el('qFeed').innerHTML = '<p style="color:var(--red);font-weight:700"><svg class="i-no" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> الجواب الصحيح: <span dir="ltr"><b>' + esc(deFull(q.w)) + '</b></span> = ' + esc(q.w.ar) + '</p>';
   }
   markReviewed();
   touchStreak();
