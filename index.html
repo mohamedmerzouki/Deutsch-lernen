@@ -95,7 +95,8 @@ ol.tight li{margin-bottom:4px}
 /* bottom navigation */
 .bottomnav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid var(--navy);display:flex;z-index:50;padding-bottom:env(safe-area-inset-bottom)}
 .bottomnav button{flex:1;background:none;border:0;padding:8px 2px 10px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:2px}
-.bottomnav button .ic{font-size:20px;line-height:1}
+.bottomnav button .ic{font-size:20px;line-height:1;display:flex;width:22px;height:22px}
+.ic-svg{width:1em;height:1em;display:inline-block;vertical-align:-0.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bottomnav button.active{color:var(--navy)}
 .bottomnav button.active .ic{color:var(--gold)}
 /* level-up celebration */
@@ -168,9 +169,9 @@ ol.tight li{margin-bottom:4px}
   <section id="view-home" class="view active">
     <div class="stats">
       <div class="stat"><div class="num" id="stTotal">0</div><div class="lbl">كلمة في التطبيق</div></div>
-      <div class="stat"><div class="num gold" id="stLearned">0</div><div class="lbl">كلمة محفوظة ✅</div></div>
-      <div class="stat"><div class="num" id="stDue">0</div><div class="lbl">كلمة تنتظر المراجعة 🔁</div></div>
-      <div class="stat"><div class="num" id="stStreak">0</div><div class="lbl">يوم متتالي 🔥</div></div>
+      <div class="stat"><div class="num gold" id="stLearned">0</div><div class="lbl">كلمة محفوظة <svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true" ><path d="M20 6L9 17l-5-5"/></svg></div></div>
+      <div class="stat"><div class="num" id="stDue">0</div><div class="lbl">كلمة تنتظر المراجعة <svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true" ><path d="M4 10V8a4 4 0 0 1 4-4h9"/><path d="M14 1l3 3-3 3"/><path d="M20 14v2a4 4 0 0 1-4 4H7"/><path d="M10 23l-3-3 3-3"/></svg></div></div>
+      <div class="stat"><div class="num" id="stStreak">0</div><div class="lbl">يوم متتالي <svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true" ><path d="M12 3s5 4.6 5 9a5 5 0 0 1-10 0c0-1.6.6-3.1 1.6-4.6C9.4 10 12 9 12 3z"/></svg></div></div>
     </div>
 
     <div class="panel">
@@ -179,7 +180,7 @@ ol.tight li{margin-bottom:4px}
     </div>
 
     <div class="panel">
-      <h2>🌟 كلمة اليوم</h2>
+      <h2><svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true" ><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.3 9.4l6.1-.8z"/></svg> كلمة اليوم</h2>
       <div id="wodBody"></div>
     </div>
 
@@ -309,9 +310,9 @@ ol.tight li{margin-bottom:4px}
   <!-- ============ PROGRESS ============ -->
   <section id="view-progress" class="view">
     <div class="stats">
-      <div class="stat"><div class="num" id="pLearned">0</div><div class="lbl">كلمة محفوظة ✅</div></div>
+      <div class="stat"><div class="num" id="pLearned">0</div><div class="lbl">كلمة محفوظة <svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true" ><path d="M20 6L9 17l-5-5"/></svg></div></div>
       <div class="stat"><div class="num" id="pDue">0</div><div class="lbl">تنتظر المراجعة 🔁</div></div>
-      <div class="stat"><div class="num" id="pStreak">0</div><div class="lbl">يوم متتالي 🔥</div></div>
+      <div class="stat"><div class="num" id="pStreak">0</div><div class="lbl">يوم متتالي <svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true" ><path d="M12 3s5 4.6 5 9a5 5 0 0 1-10 0c0-1.6.6-3.1 1.6-4.6C9.4 10 12 9 12 3z"/></svg></div></div>
       <div class="stat"><div class="num gold" id="pXp">0</div><div class="lbl">نقاط XP ⭐</div></div>
     </div>
     <p class="muted" id="pBestStreak" style="text-align:center;margin:0 0 12px;display:none"></p>
@@ -395,11 +396,11 @@ ol.tight li{margin-bottom:4px}
 </main>
 
 <nav class="bottomnav">
-  <button data-view="home" class="active"><span class="ic">🏠</span><span>الرئيسية</span></button>
-  <button data-view="study"><span class="ic">🃏</span><span>البطاقات</span></button>
-  <button data-view="quiz"><span class="ic">✏️</span><span>الاختبار</span></button>
-  <button data-view="exam"><span class="ic">📝</span><span>الامتحان</span></button>
-  <button data-view="progress"><span class="ic">📊</span><span>التقدم</span></button>
+  <button data-view="home" class="active"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span>الرئيسية</span></button>
+  <button data-view="study"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="12" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-2"/></svg></span><span>البطاقات</span></button>
+  <button data-view="quiz"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M14 6l4 4"/></svg></span><span>الاختبار</span></button>
+  <button data-view="exam"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></span><span>الامتحان</span></button>
+  <button data-view="progress"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-6M10 20V5M16 20v-9M22 20H2"/></svg></span><span>التقدم</span></button>
 </nav>
 
 <footer>
@@ -414,6 +415,7 @@ ol.tight li{margin-bottom:4px}
 <script src="exam-data.js"></script>
 <script src="exam-hoeren-data.js"></script>
 <script src="exam-lesen-full-data.js"></script>
+<script src="exam-hoeren-tts-data.js"></script>
 <script src="exam.js"></script>
 <script src="grammar-data-a1.js"></script>
 <script src="grammar-data-a2.js"></script>

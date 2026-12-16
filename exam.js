@@ -32,6 +32,7 @@
   var LESE_MIN = 33;   /* 65 دقيقة لـ 30 سؤالاً ← 33 دقيقة لـ 15 سؤالاً */
   var HOER_MIN = 20;   /* حوالي 40 دقيقة لـ 30 سؤالاً ← 20 دقيقة لـ 15 سؤالاً */
   var LESE_FULL_MIN = 65; /* امتحان القراءة الكامل: نفس ورقة ÖSD */
+  var HOER_TTS_MIN = 30;  /* Hören بالصوت التلقائي: 3 أجزاء، 30 دقيقة */
 
   /* عناصر التقييم الذاتي لقسم Sprechen (3 لكل جزء) */
   var SPRECH_SELFCHECK = [
@@ -43,11 +44,11 @@
   function freshState() {
     return {
       section: null,
-      answers: { lesen: {}, hoeren: {}, lesenFull: {} },
-      checked: { lesen: false, hoeren: false, lesenFull: false },
+      answers: { lesen: {}, hoeren: {}, lesenFull: {}, hoerenTts: {} },
+      checked: { lesen: false, hoeren: false, lesenFull: false, hoerenTts: false },
       detail: {},        // section -> سطر تفصيلي يُعرض مع النتيجة (مثل عدد الإجابات الصحيحة)
-      scores: { lesen: null, hoeren: null, lesenFull: null, schreiben: null, sprechen: null },
-      xpGiven: { lesen: false, hoeren: false, lesenFull: false, schreiben: false, sprechen: false },
+      scores: { lesen: null, hoeren: null, lesenFull: null, hoerenTts: null, schreiben: null, sprechen: null },
+      xpGiven: { lesen: false, hoeren: false, lesenFull: false, hoerenTts: false, schreiben: false, sprechen: false },
       playsUsed: {},      // partId -> عدد مرات التشغيل المستعملة
       trainMode: {},      // partId -> true عند انتهاء مرات التشغيل (استماع حر للتدريب)
       schreibText: {},    // taskId -> نص المتعلم
@@ -55,6 +56,11 @@
       schreibChecks: {},  // taskId -> [bool, ...]
       sprechModel: {},    // partId -> true إذا أُظهر نموذج الإجابة
       sprechChecks: {},   // partId -> [bool, ...]
+      ttsTranscript: {},  // partId -> true إذا كان النص ظاهر
+      ttsPlaying: null,   // partId اللي كيتقرا دابا
+      ttsNoVoice: false,  // ما كاينش صوت ألماني ولا فشل الوسط التلاوة
+      ttsVoicesHooked: false,
+      ttsVoiceChecks: 0,
       timer: { partId: null, remaining: 0, total: 0, running: false }
     };
   }
@@ -72,6 +78,10 @@
   function stopTimer() {
     if (timerId !== null) { clearInterval(timerId); timerId = null; }
     state.timer.running = false;
+  }
+  function stopTts() {
+    try { if (typeof window !== 'undefined' && window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    state.ttsPlaying = null;
   }
   function stopAudio() {
     if (currentAudio) { try { currentAudio.pause(); } catch (e) {} currentAudio = null; }
@@ -208,14 +218,20 @@
   function lesenFullData() {
     return (typeof window !== 'undefined' && window.EXAM_LESEN_FULL) || { parts: [], totalItems: 30, durationMin: 65 };
   }
+  function hoerenTtsData() {
+    return (typeof window !== 'undefined' && window.EXAM_HOEREN_TTS) || { parts: [], totalItems: 15, durationMin: 30 };
+  }
   function sectionMeta(key) {
     var d = window.EXAM_DATA || {};
     if (key === 'lesenFull') {
       return { de: 'Lesen', ar: 'القراءة — امتحان كامل', min: LESE_FULL_MIN, desc: '5 أجزاء • 30 سؤالاً (نفس شكل ورقة ÖSD)' };
     }
+    if (key === 'hoerenTts') {
+      return { de: 'Hören', ar: 'الاستماع — امتحان كامل', min: HOER_TTS_MIN, desc: '3 أجزاء • 15 سؤالاً (صوت المتصفح الألماني)' };
+    }
     if (key === 'hoeren') {
       var h = window.EXAM_HOEREN || {};
-      return { de: 'Hören', ar: 'الاستماع', min: HOER_MIN, desc: '3 أجزاء • 15 سؤالاً (مختصر: الحقيقي 30 سؤالاً)' };
+      return { de: 'Hören', ar: 'الاستماع — تدريب سريع', min: HOER_MIN, desc: '3 أجزاء • 15 سؤالاً (بصوت مسجّل)' };
     }
     var s = d[key] || {};
     var count = key === 'lesen' ? 15 : (key === 'schreiben' ? 3 : 3);
@@ -233,9 +249,12 @@
   function renderMenu(container) {
     stopTimer();
     stopAudio();
+    stopTts();
     state.section = null;
-    var keys = ['lesenFull', 'lesen', 'hoeren', 'schreiben', 'sprechen'].filter(function (k) {
-      return k !== 'lesenFull' || !!window.EXAM_LESEN_FULL;
+    var keys = ['lesenFull', 'lesen', 'hoerenTts', 'hoeren', 'schreiben', 'sprechen'].filter(function (k) {
+      if (k === 'lesenFull') return !!window.EXAM_LESEN_FULL;
+      if (k === 'hoerenTts') return !!window.EXAM_HOEREN_TTS;
+      return true;
     });
     var cards = keys.map(function (k) {
       var m = sectionMeta(k);
@@ -251,7 +270,7 @@
     container.innerHTML =
       '<div class="panel"><h2>📝 امتحان B1 التجريبي</h2>' +
       '<p class="muted">صيغة ÖSD Zertifikat B1 — كل قسم من 100 نقطة والنجاح 60 نقطة. افتح قسماً واحداً في كل مرة، وكل قسم مكتمل = 20 نقطة XP.</p>' +
-      '<p class="ex-note">📖 «القراءة — امتحان كامل» = 5 أجزاء و30 سؤالاً في 65 دقيقة، بنفس شكل ورقة ÖSD (مكتوبة عندنا للتدريب، ماشي ورقة رسمية). 📖 «القراءة — تدريب سريع» = 3 نصوص و15 سؤالاً في 33 دقيقة. 🎧 Hören هنا مختصر: 15 سؤالاً بدل 30.</p>' +
+      '<p class="ex-note">📖 «القراءة — امتحان كامل» = 5 أجزاء و30 سؤالاً في 65 دقيقة، بنفس شكل ورقة ÖSD. 🎧 «الاستماع — امتحان كامل» = 3 أجزاء و15 سؤالاً في 30 دقيقة بصوت المتصفح الألماني على نصوص كتبناها. الأقسام اللي مكتوب عليها «تدريب سريع» هي نسخ أقصر بنفس النوعيات. كلشي مكتوب عندنا للتدريب، ماشي ورقة رسمية من ÖSD.</p>' +
       '<div class="ex-grid">' + cards + '</div>' +
       '<div class="btn-row" style="margin-top:14px">' +
       '<button class="btn btn-navy" data-action="results"' + (doneCount === 0 ? ' disabled' : '') + '>📊 عرض النتائج (' + doneCount + ' / ' + keys.length + ')</button>' +
@@ -301,7 +320,9 @@
     state.section = key;
     stopTimer();
     stopAudio();
+    stopTts();
     if (key === 'lesenFull') renderLesenFull(container);
+    else if (key === 'hoerenTts') renderHoerenTts(container);
     else if (key === 'lesen') renderLesen(container);
     else if (key === 'hoeren') renderHoeren(container);
     else if (key === 'schreiben') renderSchreiben(container);
@@ -376,6 +397,10 @@
       (lesenFullData().parts || []).forEach(function (p) {
         (p.questions || []).forEach(function (q) { out.push({ q: q, id: p.id + '-' + q.n, part: p }); });
       });
+    } else if (section === 'hoerenTts') {
+      (hoerenTtsData().parts || []).forEach(function (p) {
+        (p.questions || []).forEach(function (q) { out.push({ q: q, id: p.id + '-' + q.n, part: p }); });
+      });
     } else if (section === 'lesen') {
       ((window.EXAM_DATA && window.EXAM_DATA.lesen && window.EXAM_DATA.lesen.parts) || []).forEach(function (p) {
         p.questions.forEach(function (q, i) { out.push({ q: q, id: p.id + '-' + i }); });
@@ -394,7 +419,7 @@
     qs.forEach(function (item) {
       var c = state.answers[section][item.id];
       if (c !== null && c !== undefined && c !== '') answered++;
-      var ok = (section === 'lesenFull') ? fullCorrect(item.q, c) : isCorrect(item.q, c);
+      var ok = (section === 'lesenFull' || section === 'hoerenTts') ? fullCorrect(item.q, c) : isCorrect(item.q, c);
       if (ok) correct++;
     });
     var score = Math.round((correct / total) * 100);
@@ -402,7 +427,8 @@
     state.checked[section] = true;
     state.detail[section] = 'أجبت صحيحاً على ' + correct + ' من ' + total + ' سؤالاً.' +
       (section === 'hoeren' ? ' النصوص المكتوبة ظهرت أعلاه للمراجعة.' : '') +
-      (section === 'lesenFull' ? ' شرح كل سؤال كاين تحت الجزء ديالو.' : '');
+      (section === 'lesenFull' ? ' شرح كل سؤال كاين تحت الجزء ديالو.' : '') +
+      (section === 'hoerenTts' ? ' شرح كل سؤال كاين تحت الجزء ديالو.' : '');
     awardXP(section);
     return { correct: correct, total: total, answered: answered, score: score };
   }
@@ -538,6 +564,142 @@
     };
   }
 
+  /* ================= Hören كامل (صوت المتصفح) ================= */
+  function transcriptHtml(part) {
+    return (part.script || []).map(function (seg) {
+      return '<p style="margin:6px 0"><b>' + safeEsc(seg.s) + ':</b> ' + safeEsc(seg.t) + '</p>';
+    }).join('');
+  }
+  function allVoices() {
+    try { return (window.speechSynthesis && window.speechSynthesis.getVoices()) || []; } catch (e) { return []; }
+  }
+  function germanVoice() {
+    var vs = allVoices();
+    var any = null;
+    for (var i = 0; i < vs.length; i++) {
+      var l = String(vs[i].lang || '').toLowerCase().replace('_', '-');
+      if (l === 'de-de' || l === 'de-at' || l === 'de-ch') return vs[i];
+      if (!any && l.indexOf('de') === 0) any = vs[i];
+    }
+    return any;
+  }
+  /* واش المتصفح يقدر ينطق بالألمانية؟ three states: ok / loading / no-german / no-api */
+  function ttsSupport() {
+    if (typeof window === 'undefined' || !window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') {
+      return { ok: false, reason: 'no-api' };
+    }
+    if (state.ttsNoVoice) return { ok: false, reason: 'no-german' };
+    var vs = allVoices();
+    if (!vs.length) return { ok: false, reason: 'loading' };
+    var v = germanVoice();
+    return v ? { ok: true, voice: v, reason: 'ok' } : { ok: false, reason: 'no-german' };
+  }
+  function playPartTts(container, part) {
+    stopTts();
+    var support = ttsSupport();
+    if (!support.ok) { state.ttsNoVoice = true; renderHoerenTts(container); return; }
+    var i = 0;
+    state.ttsPlaying = part.id;
+    var run = function () {
+      if (state.ttsPlaying !== part.id) return;
+      if (i >= part.script.length) { state.ttsPlaying = null; renderHoerenTts(container); return; }
+      var seg = part.script[i++];
+      try {
+        var u = new SpeechSynthesisUtterance(seg.t);
+        try { if (support.voice) u.voice = support.voice; } catch (e) { /* voice غير صالح: كنكملو باللغة */ }
+        u.lang = (support.voice && support.voice.lang) || 'de-DE';
+        u.rate = 0.9;
+        u.onend = run;
+        /* إلا فشل الصوت في وسط الجملة (ماشي توقيف من عندنا): نوقف ونبيّن النص */
+        u.onerror = function (ev) {
+          var err = ev && ev.error;
+          if (err === 'interrupted' || err === 'canceled') return;
+          state.ttsNoVoice = true;
+          state.ttsPlaying = null;
+          renderHoerenTts(container);
+        };
+        window.speechSynthesis.speak(u);
+      } catch (e) { state.ttsNoVoice = true; state.ttsPlaying = null; renderHoerenTts(container); }
+    };
+    run();
+    renderHoerenTts(container);
+  }
+  function renderHoerenTts(container) {
+    var d = hoerenTtsData();
+    var total = d.totalItems || 15;
+    var minutes = d.durationMin || HOER_TTS_MIN;
+    var answered = Object.keys(state.answers.hoerenTts || {}).length;
+    var support = ttsSupport();
+    if (support.reason === 'loading' && !state.ttsVoicesHooked) {
+      state.ttsVoicesHooked = true;
+      try {
+        window.speechSynthesis.addEventListener('voiceschanged', function () {
+          if (state.section === 'hoerenTts') renderHoerenTts(container);
+        });
+      } catch (e) {}
+      var retry = function () {
+        if (state.section !== 'hoerenTts') return;
+        if (allVoices().length) { renderHoerenTts(container); return; }
+        if (state.ttsVoiceChecks < 1) { state.ttsVoiceChecks++; renderHoerenTts(container); return; }
+        /* بعد ما جربنا: ما كاين حتى صوت فالمتصفح → نعاملوها بحال «ما كاينش صوت ألماني» */
+        state.ttsNoVoice = true;
+        renderHoerenTts(container);
+      };
+      setTimeout(retry, 800);
+      setTimeout(retry, 2000);
+    }
+    var noVoiceNote = '';
+    if (support.reason === 'no-german') {
+      noVoiceNote = '⚠️ هاد الجهاز ما عندوش صوت ألماني فالمتصفح — النصوص مكتوبة تحت وتقدر تقراها، وتقدر تسمعها من متصفح آخر (Chrome ولا Safari) ولا من الرابط الرسمي.';
+    } else if (support.reason === 'no-api') {
+      noVoiceNote = '⚠️ هاد المتصفح ما كيدعمش النطق (SpeechSynthesis) — النصوص مكتوبة تحت وتقدر تقراها.';
+    } else if (support.reason === 'loading') {
+      noVoiceNote = '… كنشوفو واش كاين صوت ألماني فالمتصفح.';
+    }
+    var html = '<div class="panel"><h2>🎧 Hören — امتحان كامل</h2>' +
+      '<p class="muted">⏱️ ' + minutes + ' دقيقة • 3 أجزاء • 15 سؤالاً • النجاح 60 / 100</p>' +
+      '<p class="ex-note">الصوت كيتولد من صوت المتصفح الألماني (SpeechSynthesis) على نصوص كتبناها. ما كنستعملوش ولا كنعاودو ننشرو أي تسجيل صوتي ديال غيرنا.</p>' +
+      (noVoiceNote ? '<p class="ex-note" id="exTtsVoiceNote" style="font-weight:700;color:#c0392b">' + safeEsc(noVoiceNote) + '</p>' : '<p class="ex-note" id="exTtsVoiceNote"></p>') +
+      '<div class="ex-timer" id="exTimer-hoerenTts">' + fmtTime(timerRemaining('hoerenTts')) + '</div>' +
+      '<div class="btn-row">' +
+      '<button class="btn btn-gold" data-action="timer-start" data-part="hoerenTts" data-min="' + minutes + '">▶️ ابدأ المؤقت (' + minutes + ' دقيقة)</button>' +
+      '<button class="btn btn-outline" data-action="timer-reset" data-part="hoerenTts">🔄 صفّر المؤقت</button>' +
+      '</div>' +
+      (d.credit ? '<p class="ex-note" id="exTtsStatus">' + safeEsc(d.credit.labelAr || d.credit.label || '') +
+        (d.credit.url ? ' <a href="' + safeEsc(d.credit.url) + '" target="_blank" rel="noopener">نموذج ÖSD الرسمي ↗</a>' : '') + '</p>' : '<p class="ex-note" id="exTtsStatus"></p>') +
+      '<p class="ex-wc" id="exTtsCount">أجبت على ' + answered + ' من ' + total + ' سؤالاً</p>';
+    (d.parts || []).forEach(function (part) {
+      var showT = !!state.ttsTranscript[part.id] || (support.reason !== 'ok');
+      var playing = state.ttsPlaying === part.id;
+      html += '<h3 style="color:#0f2a4a;margin-top:22px">' + safeEsc(part.title) + '</h3>' +
+        (part.titleAr ? '<p class="ex-note" style="text-align:right">' + safeEsc(part.titleAr) + '</p>' : '') +
+        '<p class="muted"><span dir="ltr">' + safeEsc(part.instructions || '') + '</span><br>' + safeEsc(part.instructionsAr || '') + '</p>' +
+        '<div class="btn-row">' +
+        (support.ok
+          ? '<button class="btn btn-gold" data-action="tts-play" data-part="' + part.id + '">' + (playing ? '⏹ وقّف الصوت' : '▶️ شغّل الجزء') + '</button>'
+          : '<button class="btn btn-gold" disabled>' + (support.reason === 'loading' ? '… كنشوفو الصوت' : '🔇 ما كاينش صوت ألماني') + '</button>') +
+        '<button class="btn btn-outline" data-action="tts-transcript" data-part="' + part.id + '">' + (showT ? '🙈 خبّي النص' : '📄 النص (Transcript)') + '</button>' +
+        '</div>' +
+        '<div class="ex-text" id="exTtsScript-' + part.id + '" style="display:' + (showT ? '' : 'none') + '">' + transcriptHtml(part) + '</div>';
+      (part.questions || []).forEach(function (q) {
+        html += fullQuestionHtml({ id: part.id, type: 'mc' }, q, 'hoerenTts');
+      });
+      if (state.checked.hoerenTts) html += fullReviewHtml(part);
+    });
+    html += '<div id="exResult"></div>' +
+      (state.checked.hoerenTts ? '' : '<button class="btn btn-gold" data-action="check-hoeren-tts" style="margin-top:14px">✅ صحّح إجاباتي</button>') +
+      backButton() + '</div>';
+    container.innerHTML = html;
+    if (state.checked.hoerenTts) showSectionScore(container, 'hoerenTts', 'الاستماع (امتحان كامل)');
+    bindCommon(container);
+    var updateCount = function () {
+      var wc = container.querySelector('#exTtsCount');
+      if (wc) wc.textContent = 'أجبت على ' + Object.keys(state.answers.hoerenTts || {}).length + ' من ' + total + ' سؤالاً';
+    };
+    var prevClick = container.onclick;
+    container.onclick = function (ev) { if (prevClick) prevClick(ev); updateCount(); };
+  }
+
   /* ================= Hören ================= */
   function renderHoeren(container) {
     var h = window.EXAM_HOEREN || { parts: [] };
@@ -585,6 +747,18 @@
     var t = (text || '').trim();
     return t ? t.split(/\s+/).length : 0;
   }
+  /* عدّاد الكلمات: كيبيّن المجال (80–120) وكينبّه إلا كان النص قصير ولا طويل */
+  function wordCountLabel(text, task) {
+    var n = wordCount(text);
+    var min = task.minWords || 80;
+    var max = task.maxWords || 120;
+    var hint = '';
+    if (n === 0) hint = ' — اكتب نصك دابا';
+    else if (n < min) hint = ' — باقي ' + (min - n) + ' كلمة على الأقل';
+    else if (n > max) hint = ' — زايد ' + (n - max) + ' كلمة، اختصر';
+    else hint = ' ✅ داخل المجال';
+    return 'الكلمات: ' + n + ' (المطلوب ' + min + '–' + max + ')' + hint;
+  }
   function renderSchreiben(container) {
     var d = (window.EXAM_DATA && window.EXAM_DATA.schreiben) || { tasks: [] };
     var html = '<div class="panel"><h2>✍️ Schreiben — الكتابة</h2>' +
@@ -598,7 +772,7 @@
         '<div class="ex-text">' + nl2br(task.prompt) + '</div>' +
         (task.promptAr ? '<p class="muted">' + safeEsc(task.promptAr) + '</p>' : '') +
         '<textarea class="ex-area" data-task="' + task.id + '" placeholder="اكتب نصك هنا بالألمانية...">' + safeEsc(txt) + '</textarea>' +
-        '<p class="ex-wc" id="exWc-' + task.id + '">الكلمات: ' + wordCount(txt) + ' (المطلوب حوالي ' + (task.minWords || 80) + ' كلمة)</p>' +
+        '<p class="ex-wc" id="exWc-' + task.id + '">' + wordCountLabel(txt, task) + '</p>' +
         '<button class="btn btn-navy" data-action="toggle-model" data-task="' + task.id + '">' + (showModel ? '🙈 أخفِ نموذج الإجابة' : '👁️ أظهر نموذج الإجابة') + '</button>' +
         '<div class="ex-model" id="exModel-' + task.id + '" style="display:' + (showModel ? '' : 'none') + '">' + nl2br(task.modelAnswer) + '</div>' +
         '<h4 style="color:#0f2a4a;margin-top:12px">✅ لائحة التحقق — حدّد ما حققته في نصك:</h4>';
@@ -621,7 +795,7 @@
         state.schreibText[taskId] = t.value;
         var wc = container.querySelector('#exWc-' + taskId);
         var task = (window.EXAM_DATA.schreiben.tasks.filter(function (x) { return x.id === taskId; }))[0];
-        if (wc && task) wc.textContent = 'الكلمات: ' + wordCount(t.value) + ' (المطلوب حوالي ' + (task.minWords || 80) + ' كلمة)';
+        if (wc && task) wc.textContent = wordCountLabel(t.value, task);
       }
     };
     container.onchange = function (ev) {
@@ -683,6 +857,10 @@
         '</div>' +
         '<button class="btn btn-navy" data-action="toggle-sprech-model" data-part="' + part.id + '">' + (showModel ? '🙈 أخفِ نموذج الإجابة' : '👁️ أظهر نموذج الإجابة بعد المحاولة') + '</button>' +
         '<div class="ex-model" id="exSprechModel-' + part.id + '" style="display:' + (showModel ? '' : 'none') + '">' + nl2br(part.modelAnswer) + '</div>' +
+        (part.phrases && part.phrases.length
+          ? '<h4 style="color:#0f2a4a;margin-top:12px">🗣️ جمل جاهزة (Redemittel):</h4><ul class="ex-tips">' +
+            part.phrases.map(function (ph) { return '<li dir="ltr" style="text-align:left">' + safeEsc(ph) + '</li>'; }).join('') + '</ul>'
+          : '') +
         '<h4 style="color:#0f2a4a;margin-top:12px">💡 نصائح:</h4><ul class="ex-tips">' +
         part.tips.map(function (tip) { return '<li>' + safeEsc(tip) + '</li>'; }).join('') + '</ul>' +
         '<h4 style="color:#0f2a4a;margin-top:12px">✅ التقييم الذاتي — حدّد ما حققته:</h4>';
@@ -737,6 +915,7 @@
   /* ثواني المؤقت الافتراضية: Lesen/Hören بالمدة المختصرة، وأجزاء Sprechen من بياناتها. */
   function timerSecondsFor(partId) {
     if (partId === 'lesenFull') return LESE_FULL_MIN * 60;
+    if (partId === 'hoerenTts') return HOER_TTS_MIN * 60;
     if (partId === 'lesen') return LESE_MIN * 60;
     if (partId === 'hoeren') return HOER_MIN * 60;
     var parts = (window.EXAM_DATA && window.EXAM_DATA.sprechen && window.EXAM_DATA.sprechen.parts) || [];
@@ -781,8 +960,8 @@
   function renderResults(container) {
     stopTimer();
     stopAudio();
-    var keys = ['lesenFull', 'lesen', 'hoeren', 'schreiben', 'sprechen'];
-    var names = { lesenFull: 'القراءة — امتحان كامل (Lesen)', lesen: 'القراءة — تدريب سريع (Lesen)', hoeren: 'الاستماع (Hören)', schreiben: 'الكتابة (Schreiben)', sprechen: 'التحدث (Sprechen)' };
+    var keys = ['lesenFull', 'lesen', 'hoerenTts', 'hoeren', 'schreiben', 'sprechen'];
+    var names = { lesenFull: 'القراءة — امتحان كامل (Lesen)', lesen: 'القراءة — تدريب سريع (Lesen)', hoerenTts: 'الاستماع — امتحان كامل (Hören)', hoeren: 'الاستماع — تدريب سريع (Hören)', schreiben: 'الكتابة (Schreiben)', sprechen: 'التحدث (Sprechen)' };
     var done = 0, sum = 0, allPass = true;
     var rows = keys.map(function (k) {
       var sc = state.scores[k];
@@ -826,6 +1005,25 @@
       for (var i = 0; i < btns.length; i++) {
         btns[i].classList.toggle('sel', btns[i] === t);
       }
+      return;
+    }
+    if (action === 'tts-play') {
+      var ttsId = t.getAttribute('data-part');
+      var ttsPart = (hoerenTtsData().parts || []).filter(function (p) { return p.id === ttsId; })[0];
+      if (state.ttsPlaying === ttsId) { stopTts(); renderHoerenTts(container); }
+      else if (ttsPart) playPartTts(container, ttsPart);
+      return;
+    }
+    if (action === 'tts-transcript') {
+      var trId = t.getAttribute('data-part');
+      state.ttsTranscript[trId] = !state.ttsTranscript[trId];
+      renderHoerenTts(container);
+      return;
+    }
+    if (action === 'check-hoeren-tts') {
+      stopTts();
+      checkSection(container, 'hoerenTts', 15);
+      renderHoerenTts(container);
       return;
     }
     if (action === 'check-lesen-full') {
