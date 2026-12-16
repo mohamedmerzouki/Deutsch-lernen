@@ -202,7 +202,8 @@
       "example": {
         "de": "Brauche ich einen Termin?",
         "ar": "هل أحتاج موعدًا؟"
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "al-02",
@@ -218,7 +219,8 @@
       "example": {
         "de": "Könnten Sie mir bitte helfen?",
         "ar": "هل يمكنكم مساعدتي من فضلكم؟"
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "al-03",
@@ -231,7 +233,7 @@
       "options": [
         "geht",
         "gehen",
-        "ist",
+        "macht",
         "hat"
       ],
       "answer_index": 0,
@@ -241,7 +243,8 @@
       "example": {
         "de": "Wann geht das Konzert los?",
         "ar": "متى تبدأ الحفلة الموسيقية؟"
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "al-04",
@@ -257,7 +260,8 @@
       "example": {
         "de": "Danke, dass du mir geholfen hast.",
         "ar": "شكرًا لأنك ساعدتني."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "al-05",
@@ -280,7 +284,8 @@
       "example": {
         "de": "Der Arzt kommt in fünf Minuten.",
         "ar": "الطبيب سيأتي بعد خمس دقائق."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "al-06",
@@ -303,7 +308,8 @@
       "example": {
         "de": "Würde es Ihnen um zwei passen?",
         "ar": "هل يناسبكم في الثانية؟"
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "al-07",
@@ -319,7 +325,8 @@
       "example": {
         "de": "Ich arbeite von Montag bis Freitag.",
         "ar": "أعمل من الاثنين إلى الجمعة."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "al-08",
@@ -342,7 +349,8 @@
       "example": {
         "de": "Soll ich einen Kuchen mitbringen?",
         "ar": "هل أحضر كعكة؟"
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "al-09",
@@ -358,7 +366,8 @@
       "example": {
         "de": "Rufen Sie mich bitte an.",
         "ar": "اتصل بي من فضلك."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "al-10",
@@ -381,7 +390,8 @@
       "example": {
         "de": "Entschuldigung, ich habe mich verwählt.",
         "ar": "عذرًا، لقد أخطأت في الرقم."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "al-11",
@@ -404,7 +414,8 @@
       "example": {
         "de": "Ich rufe dich heute Abend an.",
         "ar": "سأتصل بك هذا المساء."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "al-12",
@@ -416,11 +427,12 @@
       },
       "answer": "verschieben",
       "explanation_ar": "verschieben تعني «يؤجل» أو «يزحزح». بعد muss يأتي المصدر في نهاية الجملة، والسابقة ver- غير منفصلة.",
-      "rule": "verschieben = تأجيل",
+      "rule": "Wortschatz: den Termin verschieben",
       "example": {
         "de": "Können wir das Treffen auf Freitag verschieben?",
         "ar": "هل يمكننا تأجيل اللقاء إلى الجمعة؟"
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "al-13",
@@ -443,7 +455,8 @@
       "example": {
         "de": "Ich rufe Sie in einer Stunde zurück.",
         "ar": "سأعاود الاتصال بك بعد ساعة."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "al-14",
@@ -455,7 +468,7 @@
       },
       "options": [
         "Könnten",
-        "Konnten",
+        "Konnte",
         "Kann",
         "Können Sie"
       ],
@@ -466,7 +479,8 @@
       "example": {
         "de": "Könnten Sie das bitte wiederholen?",
         "ar": "هل يمكنكم إعادة ذلك من فضلكم؟"
-      }
+      },
+      "alt_answers": []
     }
   ]
 }

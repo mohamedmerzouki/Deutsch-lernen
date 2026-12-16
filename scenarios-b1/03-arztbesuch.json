@@ -99,8 +99,8 @@
     },
     {
       "speaker": "patient",
-      "de": "Vielen Dank, Frau Doktor. Auf Wiedersehen.",
-      "ar": "شكرًا جزيلًا، دكتورة. إلى اللقاء."
+      "de": "Vielen Dank, Frau Doktor Weber. Auf Wiedersehen.",
+      "ar": "شكرًا جزيلًا، دكتورة فيبر. إلى اللقاء."
     }
   ],
   "phrases": [
@@ -203,7 +203,8 @@
       "example": {
         "de": "Fühlst du dich besser?",
         "ar": "هل تشعر بتحسن؟"
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "ar-02",
@@ -219,7 +220,8 @@
       "example": {
         "de": "Seit wann wohnen Sie in Deutschland?",
         "ar": "منذ متى تسكن في ألمانيا؟"
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "ar-03",
@@ -242,7 +244,8 @@
       "example": {
         "de": "Sie ist bei ihrer Mutter versichert.",
         "ar": "هي مؤمّنة عند والدتها."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "ar-04",
@@ -258,7 +261,8 @@
       "example": {
         "de": "Hast du etwas gegen Husten?",
         "ar": "هل عندك شيء ضد السعال؟"
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "ar-05",
@@ -281,7 +285,8 @@
       "example": {
         "de": "Der Termin ist um halb neun.",
         "ar": "الموعد في الثامنة والنصف."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "ar-06",
@@ -295,7 +300,7 @@
         "ist",
         "bin",
         "hat",
-        "wird"
+        "habe"
       ],
       "answer_index": 0,
       "answer": "ist",
@@ -304,7 +309,8 @@
       "example": {
         "de": "Mir ist übel, ich brauche frische Luft.",
         "ar": "أشعر بالغثيان، أحتاج هواءً نقيًا."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "ar-07",
@@ -320,7 +326,10 @@
       "example": {
         "de": "Ich gehe nicht zur Arbeit, weil ich krank bin.",
         "ar": "لا أذهب إلى العمل لأنني مريض."
-      }
+      },
+      "alt_answers": [
+        "da"
+      ]
     },
     {
       "id": "ar-08",
@@ -343,25 +352,22 @@
       "example": {
         "de": "Ich gehe täglich eine halbe Stunde spazieren.",
         "ar": "أتمشى نصف ساعة يوميًا."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "ar-09",
-      "type": "multiple_choice",
+      "type": "gap_fill",
       "skill": "grammar",
-      "question": {
+      "sentence": {
         "de": "Die Ärztin sagt, ich ___ drei Tage im Bett bleiben.",
         "ar": "الطبيبة تقول إنني يجب أن أبقى في السرير ثلاثة أيام."
       },
-      "options": [
-        "soll",
-        "sollst",
-        "sollte ich",
-        "sollen"
-      ],
-      "answer_index": 0,
       "answer": "soll",
-      "explanation_ar": "لنقل طلب شخص آخر نستعمل sollen: Die Ärztin sagt, ich soll ... bleiben. الفعل soll يأتي في المكان الثاني لأن الجملة بعد sagt جملة رئيسية، والفاعل ich هو المتكلم.",
+      "alt_answers": [
+        "muss"
+      ],
+      "explanation_ar": "لنقل طلب شخص آخر نستعمل sollen: Die Ärztin sagt, ich soll ... bleiben. الفعل soll يأتي في المكان الثاني لأن الجملة بعد sagt جملة رئيسية، والفاعل ich هو المتكلم. ويمكن أيضًا أن نقول muss، لأن الطبيبة تُلزمك: Die Ärztin sagt, ich muss drei Tage im Bett bleiben.",
       "rule": "indirekte Aufforderung mit sollen",
       "example": {
         "de": "Mein Chef sagt, ich soll früher kommen.",
@@ -382,7 +388,11 @@
       "example": {
         "de": "Die Krankmeldung muss ich am ersten Tag abgeben.",
         "ar": "يجب أن أسلّم شهادة المرض في اليوم الأول."
-      }
+      },
+      "alt_answers": [
+        "Krankschreibung",
+        "Arbeitsunfähigkeitsbescheinigung"
+      ]
     },
     {
       "id": "ar-11",
@@ -405,7 +415,8 @@
       "example": {
         "de": "Mein Kopf tut weh.",
         "ar": "رأسي يؤلمني."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "ar-12",
@@ -419,9 +430,10 @@
       "explanation_ar": "الأفعال التي تبدأ بسابقة غير منفصلة مثل er- أو be- أو ver- لا تأخذ ge- في التصريف الثالث: erkälten → erkältet. ونستعمل معها haben.",
       "rule": "Perfekt ohne ge- (untrennbare Vorsilbe)",
       "example": {
-        "de": "Sie hat sich bei dem Regen erkältet.",
+        "de": "Sie hat sich im Regen erkältet.",
         "ar": "أصيبت بالزكام بسبب المطر."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "ar-13",
@@ -444,7 +456,8 @@
       "example": {
         "de": "Ich muss morgen wiederkommen.",
         "ar": "يجب أن أعود غدًا."
-      }
+      },
+      "alt_answers": []
     }
   ]
 }

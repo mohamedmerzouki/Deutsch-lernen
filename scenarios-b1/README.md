@@ -32,7 +32,7 @@ into the UI yet. Wiring is a separate task; everything needed for it is below.
 | `setting` | `{de, ar}` | Where the situation takes place |
 | `roles` | array | `{key, de, ar}`. `key` is what `dialogue[].speaker` points to |
 | `dialogue` | array | Turns: `{speaker, de, ar}` |
-| `phrases` | array | `{de, ar}`. Key phrases to memorise before the exercises |
+| `phrases` | array | `{de, ar}` plus an optional `note_ar`. Key phrases to memorise before the exercises |
 | `exercises` | array | See below |
 
 Every pack has 14 dialogue turns, 18 to 20 phrases, and 13 to 14 exercises.
@@ -47,6 +47,7 @@ Both types share these fields:
 | `type` | string | `"multiple_choice"` or `"gap_fill"` |
 | `skill` | string | `"grammar"` or `"vocabulary"`. For the progress dashboard |
 | `answer` | string | The correct answer, exactly as it should appear in the gap |
+| `alt_answers` | string[] | Other answers the grader must accept. Empty when there is none |
 | `explanation_ar` | string | Arabic: why this answer is right and which rule it follows |
 | `rule` | string | Short German label of the rule, e.g. `sich bewerben um + Akkusativ` |
 | `example` | `{de, ar}` | A second sentence that shows the same rule |
@@ -68,6 +69,16 @@ Both types share these fields:
 For `gap_fill`, put the answer where the `___` is. Where the hint in brackets shows
 an infinitive, e.g. `___ (bestehen)`, the learner has to supply the inflected or
 participle form: `bestanden`.
+
+Grade a typed answer against `answer` plus every entry in `alt_answers`, trimmed and
+case-insensitive. Five exercises carry alternatives, for example `ar-10` accepts
+`Krankmeldung`, `Krankschreibung` or `Arbeitsunfähigkeitsbescheinigung`, and `ho-14`
+accepts `liegt`, `ist` or `befindet sich`. `alt_answers` is always present, so the
+grader does not need a fallback.
+
+`phrases[].note_ar` is optional. It appears where a phrase needs a warning, for
+example the pack 1 note explaining why `vergleichbar mit dem Abitur` is the safe way
+to describe a Moroccan baccalauréat.
 
 ## Conventions
 

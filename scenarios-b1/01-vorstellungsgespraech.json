@@ -54,8 +54,8 @@
     },
     {
       "speaker": "bewerber",
-      "de": "Ich habe das Abitur. In Casablanca habe ich einen Deutschkurs bis Niveau B1 besucht und im Januar die B1-Prüfung bestanden.",
-      "ar": "لدي شهادة البكالوريا. تابعت دورة في اللغة الألمانية بالدار البيضاء حتى مستوى B1، ونجحت في امتحان B1 في يناير."
+      "de": "Ich habe das Baccalauréat, das ist vergleichbar mit dem Abitur. In Casablanca habe ich einen Deutschkurs bis Niveau B1 besucht und im Januar die B1-Prüfung bestanden.",
+      "ar": "لدي شهادة البكالوريا المغربية، وهي تعادل الأبيتور الألماني. تابعت دورة في اللغة الألمانية بالدار البيضاء حتى مستوى B1، ونجحت في امتحان B1 في يناير."
     },
     {
       "speaker": "chef",
@@ -116,8 +116,9 @@
       "ar": "لدي سنتان من الخبرة المهنية في مطعم."
     },
     {
-      "de": "Ich habe das Abitur und einen Deutschkurs bis B1 besucht.",
-      "ar": "لدي شهادة البكالوريا وتابعت دورة ألمانية حتى مستوى B1."
+      "de": "Ich habe das Baccalauréat, das ist vergleichbar mit dem Abitur.",
+      "ar": "لدي شهادة البكالوريا، وهي تعادل الأبيتور الألماني.",
+      "note_ar": "لا تقل «Ich habe das Abitur» إذا كانت شهادتك بكالوريا مغربية، لأن صاحب العمل قد يتحقق من المعادلة في قاعدة anabin. الصيغة الصحيحة هي «vergleichbar mit dem Abitur»، أي «مقارَبة بالأبيتور»."
     },
     {
       "de": "Ich habe die B1-Prüfung bestanden.",
@@ -194,7 +195,8 @@
       "example": {
         "de": "Sie hat sich um einen Ausbildungsplatz in der Pflege beworben.",
         "ar": "تقدمت بطلب للحصول على مقعد تكوين في مجال التمريض."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "vg-02",
@@ -217,7 +219,8 @@
       "example": {
         "de": "Wir freuen uns auf die Reise im Sommer.",
         "ar": "ننتظر رحلة الصيف بفارغ الصبر."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "vg-03",
@@ -233,7 +236,8 @@
       "example": {
         "de": "Er hat die Fahrprüfung beim ersten Mal bestanden.",
         "ar": "نجح في امتحان السياقة من المرة الأولى."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "vg-04",
@@ -256,7 +260,8 @@
       "example": {
         "de": "Am liebsten würde ich in Deutschland arbeiten.",
         "ar": "أفضّل أن أعمل في ألمانيا."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "vg-05",
@@ -279,7 +284,8 @@
       "example": {
         "de": "Am Samstag habe ich keine Zeit.",
         "ar": "يوم السبت ليس لدي وقت."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "vg-06",
@@ -295,7 +301,8 @@
       "example": {
         "de": "Nach dem Studium sucht er eine Stelle.",
         "ar": "بعد الدراسة يبحث عن وظيفة."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "vg-07",
@@ -311,7 +318,8 @@
       "example": {
         "de": "Sie hat drei Jahre in einem Hotel gearbeitet.",
         "ar": "عملت ثلاث سنوات في فندق."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "vg-08",
@@ -334,7 +342,8 @@
       "example": {
         "de": "Wenn ich Zeit habe, komme ich mit.",
         "ar": "إذا كان عندي وقت، سآتي معك."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "vg-09",
@@ -357,7 +366,8 @@
       "example": {
         "de": "Können Sie mir sagen, wann der Kurs anfängt?",
         "ar": "هل يمكن أن تخبرني متى تبدأ الدورة؟"
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "vg-10",
@@ -380,7 +390,8 @@
       "example": {
         "de": "Er interessiert sich für Technik.",
         "ar": "يهتم بالتقنية."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "vg-11",
@@ -392,7 +403,7 @@
       },
       "options": [
         "dass",
-        "wenn",
+        "wer",
         "ob",
         "weil"
       ],
@@ -403,7 +414,8 @@
       "example": {
         "de": "Ich hoffe, dass wir uns bald sehen.",
         "ar": "أتمنى أن نلتقي قريبًا."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "vg-12",
@@ -426,7 +438,8 @@
       "example": {
         "de": "Sie wohnt seit zwei Jahren in München.",
         "ar": "تسكن في ميونخ منذ سنتين."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "vg-13",
@@ -442,7 +455,8 @@
       "example": {
         "de": "Wir sind letztes Jahr nach Berlin gefahren.",
         "ar": "سافرنا إلى برلين العام الماضي."
-      }
+      },
+      "alt_answers": []
     }
   ]
 }

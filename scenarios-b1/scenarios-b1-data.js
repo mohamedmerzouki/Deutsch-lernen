@@ -60,8 +60,8 @@ window.SCENARIO_PACKS_B1 = [
       },
       {
         "speaker": "bewerber",
-        "de": "Ich habe das Abitur. In Casablanca habe ich einen Deutschkurs bis Niveau B1 besucht und im Januar die B1-Prüfung bestanden.",
-        "ar": "لدي شهادة البكالوريا. تابعت دورة في اللغة الألمانية بالدار البيضاء حتى مستوى B1، ونجحت في امتحان B1 في يناير."
+        "de": "Ich habe das Baccalauréat, das ist vergleichbar mit dem Abitur. In Casablanca habe ich einen Deutschkurs bis Niveau B1 besucht und im Januar die B1-Prüfung bestanden.",
+        "ar": "لدي شهادة البكالوريا المغربية، وهي تعادل الأبيتور الألماني. تابعت دورة في اللغة الألمانية بالدار البيضاء حتى مستوى B1، ونجحت في امتحان B1 في يناير."
       },
       {
         "speaker": "chef",
@@ -122,8 +122,9 @@ window.SCENARIO_PACKS_B1 = [
         "ar": "لدي سنتان من الخبرة المهنية في مطعم."
       },
       {
-        "de": "Ich habe das Abitur und einen Deutschkurs bis B1 besucht.",
-        "ar": "لدي شهادة البكالوريا وتابعت دورة ألمانية حتى مستوى B1."
+        "de": "Ich habe das Baccalauréat, das ist vergleichbar mit dem Abitur.",
+        "ar": "لدي شهادة البكالوريا، وهي تعادل الأبيتور الألماني.",
+        "note_ar": "لا تقل «Ich habe das Abitur» إذا كانت شهادتك بكالوريا مغربية، لأن صاحب العمل قد يتحقق من المعادلة في قاعدة anabin. الصيغة الصحيحة هي «vergleichbar mit dem Abitur»، أي «مقارَبة بالأبيتور»."
       },
       {
         "de": "Ich habe die B1-Prüfung bestanden.",
@@ -200,7 +201,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Sie hat sich um einen Ausbildungsplatz in der Pflege beworben.",
           "ar": "تقدمت بطلب للحصول على مقعد تكوين في مجال التمريض."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "vg-02",
@@ -223,7 +225,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Wir freuen uns auf die Reise im Sommer.",
           "ar": "ننتظر رحلة الصيف بفارغ الصبر."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "vg-03",
@@ -239,7 +242,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Er hat die Fahrprüfung beim ersten Mal bestanden.",
           "ar": "نجح في امتحان السياقة من المرة الأولى."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "vg-04",
@@ -262,7 +266,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Am liebsten würde ich in Deutschland arbeiten.",
           "ar": "أفضّل أن أعمل في ألمانيا."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "vg-05",
@@ -285,7 +290,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Am Samstag habe ich keine Zeit.",
           "ar": "يوم السبت ليس لدي وقت."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "vg-06",
@@ -301,7 +307,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Nach dem Studium sucht er eine Stelle.",
           "ar": "بعد الدراسة يبحث عن وظيفة."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "vg-07",
@@ -317,7 +324,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Sie hat drei Jahre in einem Hotel gearbeitet.",
           "ar": "عملت ثلاث سنوات في فندق."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "vg-08",
@@ -340,7 +348,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Wenn ich Zeit habe, komme ich mit.",
           "ar": "إذا كان عندي وقت، سآتي معك."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "vg-09",
@@ -363,7 +372,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Können Sie mir sagen, wann der Kurs anfängt?",
           "ar": "هل يمكن أن تخبرني متى تبدأ الدورة؟"
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "vg-10",
@@ -386,7 +396,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Er interessiert sich für Technik.",
           "ar": "يهتم بالتقنية."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "vg-11",
@@ -398,7 +409,7 @@ window.SCENARIO_PACKS_B1 = [
         },
         "options": [
           "dass",
-          "wenn",
+          "wer",
           "ob",
           "weil"
         ],
@@ -409,7 +420,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Ich hoffe, dass wir uns bald sehen.",
           "ar": "أتمنى أن نلتقي قريبًا."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "vg-12",
@@ -432,7 +444,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Sie wohnt seit zwei Jahren in München.",
           "ar": "تسكن في ميونخ منذ سنتين."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "vg-13",
@@ -448,7 +461,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Wir sind letztes Jahr nach Berlin gefahren.",
           "ar": "سافرنا إلى برلين العام الماضي."
-        }
+        },
+        "alt_answers": []
       }
     ]
   },
@@ -538,8 +552,8 @@ window.SCENARIO_PACKS_B1 = [
       },
       {
         "speaker": "gast",
-        "de": "Vielen Dank. Und wann muss ich am Samstag auschecken?",
-        "ar": "شكرًا جزيلًا. ومتى يجب أن أُخلي الغرفة يوم السبت؟"
+        "de": "Vielen Dank. Und bis wann muss ich am Abreisetag auschecken?",
+        "ar": "شكرًا جزيلًا. ومتى آخر موعد لإخلاء الغرفة يوم المغادرة؟"
       },
       {
         "speaker": "rezeption",
@@ -648,7 +662,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Ich habe einen Tisch für vier Personen reserviert.",
           "ar": "حجزت طاولة لأربعة أشخاص."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "ho-02",
@@ -664,7 +679,10 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Die Kurtaxe ist im Preis inbegriffen.",
           "ar": "ضريبة الإقامة مشمولة في السعر."
-        }
+        },
+        "alt_answers": [
+          "enthalten"
+        ]
       },
       {
         "id": "ho-03",
@@ -687,7 +705,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Der Kurs läuft vom dritten bis zum zwanzigsten Juni.",
           "ar": "الدورة تمتد من الثالث إلى العشرين من يونيو."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "ho-04",
@@ -710,7 +729,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Ich würde gern mitkommen.",
           "ar": "أريد أن آتي معكم."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "ho-05",
@@ -726,7 +746,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Der Zug fährt um sieben Uhr ab.",
           "ar": "ينطلق القطار في الساعة السابعة."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "ho-06",
@@ -749,7 +770,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Wir checken morgen früh aus.",
           "ar": "نُخلي الغرفة غدًا صباحًا."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "ho-07",
@@ -762,7 +784,7 @@ window.SCENARIO_PACKS_B1 = [
         "options": [
           "mit",
           "bei",
-          "per",
+          "von",
           "durch"
         ],
         "answer_index": 0,
@@ -772,7 +794,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Kann ich mit Bargeld bezahlen?",
           "ar": "هل يمكنني الدفع نقدًا؟"
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "ho-08",
@@ -788,7 +811,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Die Rezeption ist von sechs bis zweiundzwanzig Uhr besetzt.",
           "ar": "الاستقبال مفتوح من السادسة إلى الثانية والعشرين."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "ho-09",
@@ -811,7 +835,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Ich stehe früh auf, um den Bus zu bekommen.",
           "ar": "أستيقظ مبكرًا لألحق بالحافلة."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "ho-10",
@@ -834,7 +859,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "In der Nähe gibt es einen Supermarkt.",
           "ar": "يوجد سوبرماركت بالقرب من هنا."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "ho-11",
@@ -857,7 +883,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Rufen Sie mich bitte morgen an.",
           "ar": "اتصل بي من فضلك غدًا."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "ho-12",
@@ -880,7 +907,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Können Sie mir den Weg zeigen?",
           "ar": "هل يمكنكم أن تدلوني على الطريق؟"
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "ho-13",
@@ -903,7 +931,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Bevor ich buche, lese ich die Bewertungen.",
           "ar": "قبل أن أحجز، أقرأ التقييمات."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "ho-14",
@@ -919,7 +948,11 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Das Restaurant liegt im Erdgeschoss.",
           "ar": "المطعم يقع في الطابق الأرضي."
-        }
+        },
+        "alt_answers": [
+          "ist",
+          "befindet sich"
+        ]
       }
     ]
   },
@@ -1024,8 +1057,8 @@ window.SCENARIO_PACKS_B1 = [
       },
       {
         "speaker": "patient",
-        "de": "Vielen Dank, Frau Doktor. Auf Wiedersehen.",
-        "ar": "شكرًا جزيلًا، دكتورة. إلى اللقاء."
+        "de": "Vielen Dank, Frau Doktor Weber. Auf Wiedersehen.",
+        "ar": "شكرًا جزيلًا، دكتورة فيبر. إلى اللقاء."
       }
     ],
     "phrases": [
@@ -1128,7 +1161,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Fühlst du dich besser?",
           "ar": "هل تشعر بتحسن؟"
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "ar-02",
@@ -1144,7 +1178,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Seit wann wohnen Sie in Deutschland?",
           "ar": "منذ متى تسكن في ألمانيا؟"
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "ar-03",
@@ -1167,7 +1202,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Sie ist bei ihrer Mutter versichert.",
           "ar": "هي مؤمّنة عند والدتها."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "ar-04",
@@ -1183,7 +1219,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Hast du etwas gegen Husten?",
           "ar": "هل عندك شيء ضد السعال؟"
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "ar-05",
@@ -1206,7 +1243,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Der Termin ist um halb neun.",
           "ar": "الموعد في الثامنة والنصف."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "ar-06",
@@ -1220,7 +1258,7 @@ window.SCENARIO_PACKS_B1 = [
           "ist",
           "bin",
           "hat",
-          "wird"
+          "habe"
         ],
         "answer_index": 0,
         "answer": "ist",
@@ -1229,7 +1267,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Mir ist übel, ich brauche frische Luft.",
           "ar": "أشعر بالغثيان، أحتاج هواءً نقيًا."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "ar-07",
@@ -1245,7 +1284,10 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Ich gehe nicht zur Arbeit, weil ich krank bin.",
           "ar": "لا أذهب إلى العمل لأنني مريض."
-        }
+        },
+        "alt_answers": [
+          "da"
+        ]
       },
       {
         "id": "ar-08",
@@ -1268,25 +1310,22 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Ich gehe täglich eine halbe Stunde spazieren.",
           "ar": "أتمشى نصف ساعة يوميًا."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "ar-09",
-        "type": "multiple_choice",
+        "type": "gap_fill",
         "skill": "grammar",
-        "question": {
+        "sentence": {
           "de": "Die Ärztin sagt, ich ___ drei Tage im Bett bleiben.",
           "ar": "الطبيبة تقول إنني يجب أن أبقى في السرير ثلاثة أيام."
         },
-        "options": [
-          "soll",
-          "sollst",
-          "sollte ich",
-          "sollen"
-        ],
-        "answer_index": 0,
         "answer": "soll",
-        "explanation_ar": "لنقل طلب شخص آخر نستعمل sollen: Die Ärztin sagt, ich soll ... bleiben. الفعل soll يأتي في المكان الثاني لأن الجملة بعد sagt جملة رئيسية، والفاعل ich هو المتكلم.",
+        "alt_answers": [
+          "muss"
+        ],
+        "explanation_ar": "لنقل طلب شخص آخر نستعمل sollen: Die Ärztin sagt, ich soll ... bleiben. الفعل soll يأتي في المكان الثاني لأن الجملة بعد sagt جملة رئيسية، والفاعل ich هو المتكلم. ويمكن أيضًا أن نقول muss، لأن الطبيبة تُلزمك: Die Ärztin sagt, ich muss drei Tage im Bett bleiben.",
         "rule": "indirekte Aufforderung mit sollen",
         "example": {
           "de": "Mein Chef sagt, ich soll früher kommen.",
@@ -1307,7 +1346,11 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Die Krankmeldung muss ich am ersten Tag abgeben.",
           "ar": "يجب أن أسلّم شهادة المرض في اليوم الأول."
-        }
+        },
+        "alt_answers": [
+          "Krankschreibung",
+          "Arbeitsunfähigkeitsbescheinigung"
+        ]
       },
       {
         "id": "ar-11",
@@ -1330,7 +1373,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Mein Kopf tut weh.",
           "ar": "رأسي يؤلمني."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "ar-12",
@@ -1344,9 +1388,10 @@ window.SCENARIO_PACKS_B1 = [
         "explanation_ar": "الأفعال التي تبدأ بسابقة غير منفصلة مثل er- أو be- أو ver- لا تأخذ ge- في التصريف الثالث: erkälten → erkältet. ونستعمل معها haben.",
         "rule": "Perfekt ohne ge- (untrennbare Vorsilbe)",
         "example": {
-          "de": "Sie hat sich bei dem Regen erkältet.",
+          "de": "Sie hat sich im Regen erkältet.",
           "ar": "أصيبت بالزكام بسبب المطر."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "ar-13",
@@ -1369,7 +1414,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Ich muss morgen wiederkommen.",
           "ar": "يجب أن أعود غدًا."
-        }
+        },
+        "alt_answers": []
       }
     ]
   },
@@ -1507,7 +1553,7 @@ window.SCENARIO_PACKS_B1 = [
         "ar": "متى يبدأ الصعود إلى الطائرة؟"
       },
       {
-        "de": "Von welchem Gate fliegt der Flug?",
+        "de": "Von welchem Gate geht der Flug?",
         "ar": "من أي بوابة تنطلق الرحلة؟"
       },
       {
@@ -1569,7 +1615,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Wir fliegen nach Wien.",
           "ar": "نسافر إلى فيينا."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "fl-02",
@@ -1585,7 +1632,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Ihr Handgepäckstück ist zu groß für die Kabine.",
           "ar": "قطعة أمتعتك اليدوية كبيرة جدًا على المقصورة."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "fl-03",
@@ -1599,16 +1647,17 @@ window.SCENARIO_PACKS_B1 = [
           "dürfen",
           "darf",
           "dürft",
-          "dürfte"
+          "gedurft"
         ],
         "answer_index": 0,
         "answer": "dürfen",
         "explanation_ar": "مع ضمير المخاطبة المهذبة Sie يأتي الفعل dürfen بدون نون إضافية: Sie dürfen. صيغة darf للمفرد الغائب، و dürft لضمير du.",
-        "rule": "Modalverb + Sie",
+        "rule": "Modalverb: Sie dürfen",
         "example": {
           "de": "Sie dürfen hier nicht rauchen.",
           "ar": "لا يُسمح لك بالتدخين هنا."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "fl-04",
@@ -1624,7 +1673,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Wann hebt der nächste Flug ab?",
           "ar": "متى تقلع الرحلة القادمة؟"
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "fl-05",
@@ -1637,7 +1687,7 @@ window.SCENARIO_PACKS_B1 = [
         "options": [
           "von",
           "aus",
-          "ab",
+          "nach",
           "bei"
         ],
         "answer_index": 0,
@@ -1647,7 +1697,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Der Zug fährt von Gleis drei ab.",
           "ar": "القطار ينطلق من الرصيف الثالث."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "fl-06",
@@ -1663,7 +1714,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Der Bus hat heute zehn Minuten Verspätung.",
           "ar": "الحافلة متأخرة اليوم عشر دقائق."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "fl-07",
@@ -1686,7 +1738,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Ich sitze gern am Gang.",
           "ar": "أحب الجلوس عند الممر."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "fl-08",
@@ -1702,7 +1755,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "An der Sicherheitskontrolle muss ich den Laptop auspacken.",
           "ar": "في التفتيش الأمني يجب أن أُخرج الحاسوب من الحقيبة."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "fl-09",
@@ -1716,7 +1770,7 @@ window.SCENARIO_PACKS_B1 = [
           "angekommen",
           "ankommen",
           "angekommt",
-          "gekommen"
+          "ankommt"
         ],
         "answer_index": 0,
         "answer": "angekommen",
@@ -1725,7 +1779,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Der Zug ist pünktlich angekommen.",
           "ar": "وصل القطار في الوقت المحدد."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "fl-10",
@@ -1741,7 +1796,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Darf ich hier sitzen?",
           "ar": "هل يمكنني الجلوس هنا؟"
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "fl-11",
@@ -1764,7 +1820,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Können Sie mir sagen, wie ich zum Bahnhof komme?",
           "ar": "هل يمكنكم أن تخبروني كيف أصل إلى المحطة؟"
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "fl-12",
@@ -1780,7 +1837,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Wir haben den Bus verpasst.",
           "ar": "فوّتنا الحافلة."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "fl-13",
@@ -1803,7 +1861,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Ich nehme nur einen Rucksack mit.",
           "ar": "آخذ حقيبة ظهر واحدة فقط."
-        }
+        },
+        "alt_answers": []
       }
     ]
   },
@@ -2011,7 +2070,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Brauche ich einen Termin?",
           "ar": "هل أحتاج موعدًا؟"
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "al-02",
@@ -2027,7 +2087,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Könnten Sie mir bitte helfen?",
           "ar": "هل يمكنكم مساعدتي من فضلكم؟"
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "al-03",
@@ -2040,7 +2101,7 @@ window.SCENARIO_PACKS_B1 = [
         "options": [
           "geht",
           "gehen",
-          "ist",
+          "macht",
           "hat"
         ],
         "answer_index": 0,
@@ -2050,7 +2111,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Wann geht das Konzert los?",
           "ar": "متى تبدأ الحفلة الموسيقية؟"
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "al-04",
@@ -2066,7 +2128,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Danke, dass du mir geholfen hast.",
           "ar": "شكرًا لأنك ساعدتني."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "al-05",
@@ -2089,7 +2152,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Der Arzt kommt in fünf Minuten.",
           "ar": "الطبيب سيأتي بعد خمس دقائق."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "al-06",
@@ -2112,7 +2176,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Würde es Ihnen um zwei passen?",
           "ar": "هل يناسبكم في الثانية؟"
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "al-07",
@@ -2128,7 +2193,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Ich arbeite von Montag bis Freitag.",
           "ar": "أعمل من الاثنين إلى الجمعة."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "al-08",
@@ -2151,7 +2217,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Soll ich einen Kuchen mitbringen?",
           "ar": "هل أحضر كعكة؟"
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "al-09",
@@ -2167,7 +2234,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Rufen Sie mich bitte an.",
           "ar": "اتصل بي من فضلك."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "al-10",
@@ -2190,7 +2258,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Entschuldigung, ich habe mich verwählt.",
           "ar": "عذرًا، لقد أخطأت في الرقم."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "al-11",
@@ -2213,7 +2282,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Ich rufe dich heute Abend an.",
           "ar": "سأتصل بك هذا المساء."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "al-12",
@@ -2225,11 +2295,12 @@ window.SCENARIO_PACKS_B1 = [
         },
         "answer": "verschieben",
         "explanation_ar": "verschieben تعني «يؤجل» أو «يزحزح». بعد muss يأتي المصدر في نهاية الجملة، والسابقة ver- غير منفصلة.",
-        "rule": "verschieben = تأجيل",
+        "rule": "Wortschatz: den Termin verschieben",
         "example": {
           "de": "Können wir das Treffen auf Freitag verschieben?",
           "ar": "هل يمكننا تأجيل اللقاء إلى الجمعة؟"
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "al-13",
@@ -2252,7 +2323,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Ich rufe Sie in einer Stunde zurück.",
           "ar": "سأعاود الاتصال بك بعد ساعة."
-        }
+        },
+        "alt_answers": []
       },
       {
         "id": "al-14",
@@ -2264,7 +2336,7 @@ window.SCENARIO_PACKS_B1 = [
         },
         "options": [
           "Könnten",
-          "Konnten",
+          "Konnte",
           "Kann",
           "Können Sie"
         ],
@@ -2275,7 +2347,8 @@ window.SCENARIO_PACKS_B1 = [
         "example": {
           "de": "Könnten Sie das bitte wiederholen?",
           "ar": "هل يمكنكم إعادة ذلك من فضلكم؟"
-        }
+        },
+        "alt_answers": []
       }
     ]
   }

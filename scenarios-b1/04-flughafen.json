@@ -132,7 +132,7 @@
       "ar": "متى يبدأ الصعود إلى الطائرة؟"
     },
     {
-      "de": "Von welchem Gate fliegt der Flug?",
+      "de": "Von welchem Gate geht der Flug?",
       "ar": "من أي بوابة تنطلق الرحلة؟"
     },
     {
@@ -194,7 +194,8 @@
       "example": {
         "de": "Wir fliegen nach Wien.",
         "ar": "نسافر إلى فيينا."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "fl-02",
@@ -210,7 +211,8 @@
       "example": {
         "de": "Ihr Handgepäckstück ist zu groß für die Kabine.",
         "ar": "قطعة أمتعتك اليدوية كبيرة جدًا على المقصورة."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "fl-03",
@@ -224,16 +226,17 @@
         "dürfen",
         "darf",
         "dürft",
-        "dürfte"
+        "gedurft"
       ],
       "answer_index": 0,
       "answer": "dürfen",
       "explanation_ar": "مع ضمير المخاطبة المهذبة Sie يأتي الفعل dürfen بدون نون إضافية: Sie dürfen. صيغة darf للمفرد الغائب، و dürft لضمير du.",
-      "rule": "Modalverb + Sie",
+      "rule": "Modalverb: Sie dürfen",
       "example": {
         "de": "Sie dürfen hier nicht rauchen.",
         "ar": "لا يُسمح لك بالتدخين هنا."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "fl-04",
@@ -249,7 +252,8 @@
       "example": {
         "de": "Wann hebt der nächste Flug ab?",
         "ar": "متى تقلع الرحلة القادمة؟"
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "fl-05",
@@ -262,7 +266,7 @@
       "options": [
         "von",
         "aus",
-        "ab",
+        "nach",
         "bei"
       ],
       "answer_index": 0,
@@ -272,7 +276,8 @@
       "example": {
         "de": "Der Zug fährt von Gleis drei ab.",
         "ar": "القطار ينطلق من الرصيف الثالث."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "fl-06",
@@ -288,7 +293,8 @@
       "example": {
         "de": "Der Bus hat heute zehn Minuten Verspätung.",
         "ar": "الحافلة متأخرة اليوم عشر دقائق."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "fl-07",
@@ -311,7 +317,8 @@
       "example": {
         "de": "Ich sitze gern am Gang.",
         "ar": "أحب الجلوس عند الممر."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "fl-08",
@@ -327,7 +334,8 @@
       "example": {
         "de": "An der Sicherheitskontrolle muss ich den Laptop auspacken.",
         "ar": "في التفتيش الأمني يجب أن أُخرج الحاسوب من الحقيبة."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "fl-09",
@@ -341,7 +349,7 @@
         "angekommen",
         "ankommen",
         "angekommt",
-        "gekommen"
+        "ankommt"
       ],
       "answer_index": 0,
       "answer": "angekommen",
@@ -350,7 +358,8 @@
       "example": {
         "de": "Der Zug ist pünktlich angekommen.",
         "ar": "وصل القطار في الوقت المحدد."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "fl-10",
@@ -366,7 +375,8 @@
       "example": {
         "de": "Darf ich hier sitzen?",
         "ar": "هل يمكنني الجلوس هنا؟"
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "fl-11",
@@ -389,7 +399,8 @@
       "example": {
         "de": "Können Sie mir sagen, wie ich zum Bahnhof komme?",
         "ar": "هل يمكنكم أن تخبروني كيف أصل إلى المحطة؟"
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "fl-12",
@@ -405,7 +416,8 @@
       "example": {
         "de": "Wir haben den Bus verpasst.",
         "ar": "فوّتنا الحافلة."
-      }
+      },
+      "alt_answers": []
     },
     {
       "id": "fl-13",
@@ -428,7 +440,8 @@
       "example": {
         "de": "Ich nehme nur einen Rucksack mit.",
         "ar": "آخذ حقيبة ظهر واحدة فقط."
-      }
+      },
+      "alt_answers": []
     }
   ]
 }
