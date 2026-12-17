@@ -70,7 +70,7 @@ window.VOCAB_B1_RAW = (window.VOCAB_B1_RAW || []).concat([
   ["Suppe","die","حساء","Die Suppe ist noch zu heiß.","الحساء ساخن جدا بعد.","الأكل","B1","die Suppen"],
   ["Tomate","die","طماطم","Die Tomaten sind heute im Sonderangebot.","الطماطم معروضة اليوم.","الأكل","B1","die Tomaten"],
   ["Torte","die","كعكة احتفال","Zur Geburtstagsfeier gibt es eine Torte.","في حفل عيد الميلاد توجد كعكة.","الأكل","B1","die Torten"],
-  ["Trinkgeld","das","بقشيش","In Deutschland gibt man oft Trinkgeld.","في ألمانيا يعطي المرء بقشيشا كثيرا.","الأكل","B1","die Trinkgelder"],
+  ["Trinkgeld","das","إكرامية (بقشيش)","In Deutschland gibt man oft Trinkgeld.","في ألمانيا تُعطى الإكرامية كثيراً.","الأكل","B1","die Trinkgelder"],
   ["trocken","","جاف","Das Brot ist schon trocken.","الخبز جاف بالفعل.","صفات","B1",""],
   ["trocknen","","يجفف","Die Wäsche trocknet auf dem Balkon.","الغسيل يجف في الشرفة.","أفعال","B1",""],
   ["Tüte","die","كيس","Ich brauche eine Tüte für das Obst.","أحتاج كيسا للفواكه.","التسوق","B1","die Tüten"],

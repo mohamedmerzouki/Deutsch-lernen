@@ -44,7 +44,7 @@ window.VOCAB_B1_RAW = (window.VOCAB_B1_RAW || []).concat([
   ["Freiheit", "die", "حرية", "Freiheit ist ein wichtiges Recht.", "الحرية حق مهم.", "السياسة", "B1", "die Freiheiten"],
   ["fremd","","غريب","Ich bin hier fremd.","أنا غريب هنا.","صفات","B1",""],
   ["frühstücken","","يفطر","Wir frühstücken um sieben Uhr.","نفطر في السابعة.","الأكل","B1",""],
-  ["fühlen","","يشعر","Ich fühle mich heute nicht gut.","لا أشعر بحال جيدة اليوم.","أفعال","B1",""],
+  ["fühlen","","يشعر","Ich fühle mich heute nicht gut.","لا أشعر أنني بحالة جيدة اليوم.","أفعال","B1",""],
   ["führen","","يقود","Er führt das Gespräch sehr gut.","يقود المحادثة جيدا جدا.","أفعال","B1",""],
   ["frieren","","يشعر بالبرد","Im Winter friere ich immer.","في الشتاء أشعر بالبرد دائما.","أفعال","B1",""],
   ["Führung","die","إدارة / جولة","Die Führung durch das Museum dauert eine Stunde.","الجولة في المتحف تدوم ساعة.","الحياة اليومية","B1","die Führungen"],

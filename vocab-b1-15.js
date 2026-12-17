@@ -76,7 +76,7 @@ window.VOCAB_B1_RAW = (window.VOCAB_B1_RAW || []).concat([
   ["verlassen","","يترك / يغادر","Sie hat das Haus um acht verlassen.","غادرت البيت في الثامنة.","أفعال","B1",""],
   ["verpflegen","","يوفر الطعام","Die Firma verpflegt die Arbeiter.","الشركة توفر الطعام للعمال.","أفعال","B1",""],
   ["verraten","","يفشي سرا","Verrate das Geheimnis nicht!","لا تفشِ السر!","أفعال","B1",""],
-  ["verreisen","","يسافر بعيدا","Wir verreisen im August.","نسافر في غشت.","أفعال","B1",""],
+  ["verreisen","","يسافر بعيدا","Wir verreisen im August.","نسافر في أغسطس.","أفعال","B1",""],
   ["verrückt","","مجنون","Bist du verrückt geworden?","هل جننت؟","صفات","B1",""],
   ["verschieden","","مختلف","Die Meinungen sind verschieden.","الآراء مختلفة.","صفات","B1",""],
   ["vermeiden","","يتجنب","Vermeide Zucker, wenn du kannst.","تجنب السكر إن أمكن.","أفعال","B1",""],

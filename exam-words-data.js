@@ -23,7 +23,7 @@ window.EXAM_WORDS_RAW = [
   ["Bewerbungsfrist", "die", "آخر أجل للترشيح", "Die Bewerbungsfrist endet am 31. Januar.", "آخر أجل للترشيح ينتهي في 31 يناير.", "العمل", "B1-EXAM", "die Bewerbungsfristen"],
   ["Bewerbungsgespräch", "das", "مقابلة التوظيف", "Das Bewerbungsgespräch findet am Montag statt.", "مقابلة التوظيف ستكون يوم الاثنين.", "العمل", "B1-EXAM", "die Bewerbungsgespräche"],
   ["Agentur für Arbeit","die","وكالة العمل","Die Agentur für Arbeit hilft bei der Stellensuche.","وكالة العمل تساعد في البحث عن وظيفة.","العمل","B1-EXAM"],
-  ["Jobcenter", "das", "مركز العمل", "Das Jobcenter berät Menschen ohne Arbeit.", "مركز العمل يقدّم المشورة للأشخاص بلا عمل.", "العمل", "B1-EXAM", "die Jobcenter"],
+  ["Jobcenter", "das", "مركز العمل", "Das Jobcenter berät Menschen ohne Arbeit.", "مركز العمل يقدّم المشورة للأشخاص بدون عمل.", "العمل", "B1-EXAM", "die Jobcenter"],
   ["Berufsberatung", "die", "الإرشاد المهني", "Die Berufsberatung hilft mir bei der Berufswahl.", "الإرشاد المهني يساعدني في اختيار المهنة.", "العمل", "B1-EXAM", "die Berufsberatungen"],
   ["Voraussetzung", "die", "شرط مسبق", "Eine Voraussetzung für den Beruf ist ein B1-Zertifikat.", "من الشروط المسبقة للمهنة شهادة B1.", "العمل", "B1-EXAM", "die Voraussetzungen"],
   ["Anforderung", "die", "متطلّب", "Die Anforderungen für diese Stelle sind hoch.", "متطلبات هذه الوظيفة عالية.", "العمل", "B1-EXAM", "die Anforderungen"],

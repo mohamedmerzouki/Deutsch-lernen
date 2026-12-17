@@ -1,9 +1,9 @@
 /* skills.js — سجل نتائج المهارات الست
    --------------------------------------------------------------------------
-   كل نتيجة كتتسجل مع الوقت والمهارة الذي جات منها:
+   كل نتيجة تُسجَّل مع الوقت والمهارة التي جاءت منها:
      grammar, vocabulary, listening, speaking, reading, writing
-   من هنا كيتحسب الاتجاه (كيطلع / واقف / محتاج خدمة) من آخر النتائج مقابل
-   الذي قبلها، ليس من معدل العمر كامل الذي كيخبّي الانحدار.
+   من هنا يُحسب الاتجاه (يرتفع / ثابت / يحتاج عملاً) من آخر النتائج مقابل
+   الذي قبلها، لا من معدل العمر كله الذي يخفي الانحدار.
 
    الاستعمال:
      Skills.log('reading', 22, 30)     // 22 صحيح من 30
@@ -14,7 +14,7 @@
   'use strict';
 
   var KEY = 'deKarten.skills.v1';
-  var MAX_EVENTS = 400;          // كافي لسنين، وماشي كبير فالتخزين
+  var MAX_EVENTS = 400;          // يكفي لسنين، وليس كبيراً في التخزين
   var RECENT_WINDOW = 2;         // آخر نتيجتين = "الآن"
   var THIN_RESULTS = 3;          // أقل من 3 نتائج: الصورة لا تزال ضعيفة (نتيجة أو اثنتان لا تكفيان)
   var DELTA = 0.08;              // 8 نقط مئوية = تحسّن/تراجع واضح
@@ -68,7 +68,7 @@
     KEY: KEY,
     SKILLS: SKILLS,
 
-    /** كتسجل نتيجة وحدة. n=عدد الأسئلة، c=عدد الصحيح. */
+    /** تسجّل نتيجة واحدة. n=عدد الأسئلة، c=عدد الصحيح. */
     log: function (skill, correct, total, when) {
       if (!isSkill(skill)) return false;
       var n = Number(total), c = Number(correct);
@@ -122,7 +122,7 @@
         var aR = acc(recent), aE = acc(earlier);
         if (aR !== null && aE !== null) {
           out.delta = aR - aE;
-          if (out.delta >= DELTA) out.direction = { key: 'up', ar: 'كيطلع', de: 'steigend' };
+          if (out.delta >= DELTA) out.direction = { key: 'up', ar: 'يرتفع', de: 'steigend' };
           else if (out.delta <= -DELTA) out.direction = { key: 'down', ar: 'نازل', de: 'fallend' };
           else out.direction = { key: 'flat', ar: 'واقف فبلاصتو', de: 'gleichbleibend' };
         }

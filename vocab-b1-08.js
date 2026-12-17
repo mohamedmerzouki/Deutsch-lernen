@@ -50,5 +50,5 @@ window.VOCAB_B1_RAW = (window.VOCAB_B1_RAW || []).concat([
   ["Empfänger","der","المرسل إليه","Der Empfänger wohnt in Hamburg.","المرسل إليه يسكن في هامبورغ.","التواصل","B1","die Empfänger"],
   ["Briefmarke","die","طابع بريدي","Eine Briefmarke kostet einen Euro.","طابع بريدي يكلف يورو.","التواصل","B1","die Briefmarken"],
   ["Briefträger","der","ساعي البريد","Der Briefträger kommt jeden Morgen.","ساعي البريد يأتي كل صباح.","المهن","B1","die Briefträger"],
-  ["Eigentum", "das", "ملكية", "Das Auto ist mein Eigentum.", "السيارة ملكيتي.", "الطلب والعقد", "B1", "die Eigentume"],
+  ["Eigentum", "das", "ملكية", "Das Auto ist mein Eigentum.", "السيارة ملكي.", "الطلب والعقد", "B1", "die Eigentume"],
 ]);
