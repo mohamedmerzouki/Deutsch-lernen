@@ -1,12 +1,12 @@
 /* Service worker — German flashcards PWA.
-   كيشدّ قشرة التطبيق (HTML/JS/الصور) لكي يخدم أوفلاين من بعد أول زيارة.
+   يخزّن قشرة التطبيق (HTML/JS/الصور) ليعمل دون إنترنت بعد أول زيارة.
 
-   الصوت ليس فالتثبيت: ملفات الصوت base64 (audio-data-a1/a2/b1.js,
+   الصوت ليس في التثبيت: ملفات الصوت base64 (audio-data-a1/a2/b1.js,
    audio-data-b1exam.js, exam-audio.js, stories-audio.js) مجموعها ~15 ميغا، وكانت
-   كتتحمّل كاملة فوقت تثبيت الـ service worker. الآن كتتحمّل غير عندما كيتطلبها
-   التطبيق (أول تشغيل للصوت)، ومن بعد كتبقى فالكاش — يعني أوفلاين باقي خدام،
-   ولكن بلا ما نجرّو 15 ميغا على كل واحد كيدخل. */
-const CACHE_NAME = 'deutsch-karten-v43';
+   تُحمَّل كاملة وقت تثبيت الـ service worker. الآن تُحمَّل فقط عندما يطلبها
+   التطبيق (أول تشغيل للصوت)، ثم تبقى في الكاش — أي أن العمل دون إنترنت يبقى
+   ممكناً، لكن دون تحميل 15 ميغا على كل من يدخل. */
+const CACHE_NAME = 'deutsch-karten-v44';
 const ASSETS = [
   './',
   './index.html',
@@ -61,8 +61,8 @@ const ASSETS = [
   './auth.js'
 ];
 
-/* التثبيت كيحمّل كل أصل بوحدو: إلا طاح أصل واحد (شبكة، 404) ما كيوقفش التثبيت
-   كامل بحال ما كان يفعل addAll. */
+/* التثبيت يحمّل كل أصل على حدة: إذا فشل أصل واحد (شبكة، 404) لا يتوقف التثبيت
+   كله كما كان يفعل addAll. */
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
@@ -79,11 +79,25 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+/* رسالة من الصفحة: امسح من الكاش هذه الملفات (يستعملها حارس تحميل الكلمات
+   عندما يفشل تحميل ملف كلمات من الكاش). */
+self.addEventListener('message', (event) => {
+  const data = event.data || {};
+  if (data.type !== 'purge' || !Array.isArray(data.urls)) return;
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(data.urls.map((u) => cache.delete(new URL(u, self.location.origin).href)))
+    ).catch(() => null)
+  );
+});
+
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   // Only handle same-origin requests; let everything else go to the network.
   if (url.origin !== self.location.origin) return;
+  /* ?swbypass=1: الطلب يمر مباشرة إلى الشبكة بلا كاش (إعادة تحميل ملفات الكلمات). */
+  if (url.searchParams.has('swbypass')) return;
 
   event.respondWith(
     caches.match(event.request, { ignoreSearch: true }).then((cached) => {

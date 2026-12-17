@@ -61,11 +61,11 @@ function ltrNum(s) { return window.H.ltrNum(s); }
     } else if (!s.direction) {
       dirHtml = '<span class="dash-chip thin">بقيت نتائج قليلة ليظهر الاتجاه</span>';
     } else if (s.direction.key === 'up') {
-      dirHtml = '<span class="dash-chip up">كيطلع بـ ' + num(pct(s.delta)) + ' نقطة عن السابق</span>';
+      dirHtml = '<span class="dash-chip up">يرتفع بـ ' + num(pct(s.delta)) + ' نقطة عن السابق</span>';
     } else if (s.direction.key === 'down') {
       dirHtml = '<span class="dash-chip down">نازل بـ ' + num(pct(s.delta)) + ' نقطة عن السابق</span>';
     } else {
-      dirHtml = '<span class="dash-chip flat">واقف فبلاصتو — الفرق ' + num(pct(s.delta)) + ' نقطة برك</span>';
+      dirHtml = '<span class="dash-chip flat">ثابت في مكانه — الفرق ' + num(pct(s.delta)) + ' نقطة فقط</span>';
     }
 
     return '<div class="dash-card ' + standCls + '">' + head + body +
@@ -91,10 +91,10 @@ function ltrNum(s) { return window.H.ltrNum(s); }
     if (withData === 0) {
       summary = 'لا توجد أي نتيجة مسجلة بعد. أدِّ أي تمرين في التطبيق وستظهر هنا مهارته.';
     } else {
-      summary = 'مسجل عندك نتائج فـ ' + withData + ' من 6 مهارات. ' +
+      summary = 'لديك نتائج مسجلة في ' + withData + ' من 6 مهارات. ' +
         (improving === 1 ? 'مهارة واحدة ترتفع. ' : improving ? improving + ' مهارات ترتفع. ' : '') +
         (dropping === 1 ? 'ومهارة واحدة تنخفض — هي أولوية المراجعة. ' : dropping ? dropping + ' مهارات تنخفض — هذه أولوية المراجعة. ' : '') +
-        (withData < 6 ? 'الباقي مازال بلا نتائج.' : '');
+        (withData < 6 ? 'الباقي لم تُسجَّل له نتائج بعد.' : '');
     }
 
     container.innerHTML =

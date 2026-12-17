@@ -95,7 +95,7 @@ window.EXAM_DATA = {
         questions: [
           {
             q: 'Was sagen Ärzte über das Leben ohne Sport?',
-            qAr: 'ماذا يقول الأطباء عن الحياة بلا رياضة؟',
+            qAr: 'ماذا يقول الأطباء عن الحياة بدون رياضة؟',
             type: 'mc',
             opts: ['Man soll abends fernsehen.', 'Man soll sich jeden Tag bewegen.', 'Man soll lange arbeiten.'],
             answer: 1

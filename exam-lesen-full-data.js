@@ -4,8 +4,8 @@
    والنجاح 60 من 100 أي 18 سؤالاً صحيحاً):
      Teil 1: نص شخصي (مدونة/بريد) — 6 أسئلة Richtig/Falsch        (الأسئلة 1–6)
      Teil 2: نصان صحفيان — 3 أسئلة اختيار من 3 لكل نص             (الأسئلة 7–12)
-     Teil 3: 7 حالات + 10 إعلانات صغيرة (a–j) — لكل حالة إعلانة واحدة،
-             وحالة واحدة بلا إعلانة مناسبة (الجواب 0)              (الأسئلة 13–19)
+     Teil 3: 7 حالات + 10 إعلانات صغيرة (a–j) — لكل حالة إعلان واحد،
+             وحالة واحدة بدون إعلان مناسب (الجواب 0)              (الأسئلة 13–19)
      Teil 4: 7 تعليقات قراء — هل الشخص مع الاقتراح (Ja) أم ضده (Nein)؟ (الأسئلة 20–26)
      Teil 5: نص قوانين (Hausordnung) — 4 أسئلة اختيار من 3        (الأسئلة 27–30)
    الأسئلة والنصوص مكتوبة عندنا للتدريب على مستوى B1، ليس نسخة رسمية من ÖSD.
@@ -16,7 +16,7 @@
    answer:
      - في أسئلة Richtig/Falsch: true أو false
      - في أسئلة الاختيار: فهرس الجواب في opts (0، 1، 2)
-     - في أسئلة الإعلانات (select): مفتاح الإعلانة مثل 'h'، أو '0' إذا ما كانتش إعلانة مناسبة
+     - في أسئلة الإعلانات (select): مفتاح الإعلان مثل 'h'، أو '0' إذا لم يوجد إعلان مناسب
    -------------------------------------------------------------------------- */
 window.EXAM_LESEN_FULL = {
   title: 'Lesen',
@@ -25,7 +25,7 @@ window.EXAM_LESEN_FULL = {
   maxPoints: 100,
   passPoints: 60,
   totalItems: 30,
-  instructionsAr: '5 أجزاء و30 سؤالاً في 65 دقيقة. لكل سؤال جواب صحيح واحد فقط. تقدر تبدا من أي جزء أردت.',
+  instructionsAr: '5 أجزاء و30 سؤالاً في 65 دقيقة. لكل سؤال جواب صحيح واحد فقط. يمكنك البدء من أي جزء تريد.',
   parts: [
     /* ================= Teil 1 ================= */
     {
@@ -46,44 +46,44 @@ window.EXAM_LESEN_FULL = {
         {
           n: 1,
           q: 'Amina lebt seit fünf Wochen in Graz.',
-          qAr: 'أمينة كتعيش في غراتس من خمسة أسابيع.',
+          qAr: 'أمينة تعيش في غراتس منذ خمسة أسابيع.',
           answer: true,
-          why: 'النص كيقول في السطر الأول: «Vor fünf Wochen bin ich … nach Graz gezogen».'
+          why: 'النص يقول في السطر الأول: «Vor fünf Wochen bin ich … nach Graz gezogen».'
         },
         {
           n: 2,
           q: 'In der ersten Woche hat sie oft im Restaurant gegessen.',
-          qAr: 'في الأسبوع الأول كانت كتأكل كثيراً في المطاعم.',
+          qAr: 'في الأسبوع الأول كانت تأكل كثيراً في المطاعم.',
           answer: false,
-          why: 'النص كيقول كانت كتأكل النودلز في الدار لأن ما لقاوش السوبر ماركت، لا يوجد أي ذكر للمطاعم.'
+          why: 'النص يقول إنها كانت تأكل النودلز في البيت لأنهم لم يجدوا السوبرماركت، ولا يوجد أي ذكر للمطاعم.'
         },
         {
           n: 3,
           q: 'Sie arbeitet von Montag bis Freitag.',
-          qAr: 'كتخدم من الاثنين حتى الجمعة.',
+          qAr: 'تعمل من الاثنين إلى الجمعة.',
           answer: false,
-          why: 'النص كيقول: «Ich arbeite von Dienstag bis Samstag» — من الثلاثاء حتى السبت.'
+          why: 'النص يقول: «Ich arbeite von Dienstag bis Samstag» — من الثلاثاء إلى السبت.'
         },
         {
           n: 4,
           q: 'Eva hat ihr geholfen, neue Wörter zu lernen.',
-          qAr: 'إيفا عاونتها لكي تتعلم كلمات جديدة.',
+          qAr: 'إيفا ساعدتها على تعلم كلمات جديدة.',
           answer: true,
-          why: 'النص كيقول: «Sie hat mir jeden Tag drei neue Wörter beigebracht».'
+          why: 'النص يقول: «Sie hat mir jeden Tag drei neue Wörter beigebracht».'
         },
         {
           n: 5,
           q: 'Der Dialekt in der Küche war am Anfang kein Problem für sie.',
-          qAr: 'اللهجة في المطبخ ما كانتش مشكل ليها في الأول.',
+          qAr: 'اللهجة في المطبخ لم تكن مشكلة لها في البداية.',
           answer: false,
-          why: 'النص كيقول بالعكس: «das hat mich am Anfang sehr verwirrt» — كانت كتخلطها.'
+          why: 'النص يقول العكس: «das hat mich am Anfang sehr verwirrt» — كانت تُربكها.'
         },
         {
           n: 6,
           q: 'Nächsten Monat beginnt sie einen Deutschkurs.',
-          qAr: 'الشهر الجاي سوف تبدا دورة في الألمانية.',
+          qAr: 'الشهر القادم ستبدأ دورة في الألمانية.',
           answer: true,
-          why: 'النص كيقول: «Nächsten Monat beginnt mein Deutschkurs B1».'
+          why: 'النص يقول: «Nächsten Monat beginnt mein Deutschkurs B1».'
         }
       ]
     },
@@ -96,7 +96,7 @@ window.EXAM_LESEN_FULL = {
       title: 'Teil 2 — Text A: Freie Fahrt für Lehrlinge',
       titleAr: 'الجزء 2 — النص A: تنقل مجاني للمتدربين',
       instructions: 'Lesen Sie den Text und die Aufgaben 7 bis 9. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.',
-      instructionsAr: 'اقرأ النص والأسئلة 7 حتى 9، واختار الجواب الصحيح a أو b أو c.',
+      instructionsAr: 'اقرأ النص والأسئلة من 7 إلى 9، واختر الجواب الصحيح a أو b أو c.',
       text:
         'Freie Fahrt für Lehrlinge\n\n' +
         'Seit dem 1. September fahren alle Lehrlinge in Linz kostenlos mit Bus und Straßenbahn. Die Stadt will damit Jugendliche unterstützen, die während der Ausbildung wenig Geld haben. Wer in Ausbildung ist, meldet sich einmal online an und bekommt die Fahrkarte dann mit der Post. Bisher haben sich rund 3.000 Jugendliche angemeldet, das ist etwa ein Drittel aller Lehrlinge in der Stadt.\n\n' +
@@ -105,15 +105,15 @@ window.EXAM_LESEN_FULL = {
         {
           n: 7,
           q: 'Wer kann kostenlos mit Bus und Straßenbahn fahren?',
-          qAr: 'شكون الذي كيقدر يركب البوس والطرامواي بالمجان؟',
+          qAr: 'من يستطيع أن يستقل الحافلة والترامواي مجاناً؟',
           opts: ['alle Schülerinnen und Schüler in Linz', 'Lehrlinge in Linz', 'alle Jugendlichen unter 18 Jahren'],
           answer: 1,
-          why: 'النص كيهضر على «alle Lehrlinge in Linz» — المتدربين فقط، ليس كل التلاميذ ولا كل الشباب.'
+          why: 'النص يتحدث عن «alle Lehrlinge in Linz» — المتدربين فقط، لا كل التلاميذ ولا كل الشباب.'
         },
         {
           n: 8,
           q: 'Wie bekommt man die Fahrkarte?',
-          qAr: 'كيف كيتاخد تيكي التنقل؟',
+          qAr: 'كيف تُستلم بطاقة التنقل؟',
           opts: ['Man holt sie im Rathaus ab.', 'Man meldet sich online an und bekommt sie mit der Post.', 'Man kauft sie beim Busfahrer.'],
           answer: 1,
           why: 'النص: «meldet sich einmal online an und bekommt die Fahrkarte dann mit der Post».'
@@ -121,7 +121,7 @@ window.EXAM_LESEN_FULL = {
         {
           n: 9,
           q: 'Was ist ein Problem für die Verkehrsbetriebe?',
-          qAr: 'شنو هو المشكل الخاص بـ شركة النقل؟',
+          qAr: 'ما المشكلة التي تواجه شركة النقل؟',
           opts: ['Es fahren zu viele Busse.', 'Sie verlieren Geld durch die Aktion.', 'Die Lehrlinge beschweren sich oft.'],
           answer: 1,
           why: 'النص: «Sie verlieren durch die Aktion jedes Jahr etwa zwei Millionen Euro».'
@@ -133,9 +133,9 @@ window.EXAM_LESEN_FULL = {
       teil: 2,
       type: 'mc',
       title: 'Teil 2 — Text B: Vier Tage arbeiten, drei Tage frei',
-      titleAr: 'الجزء 2 — النص B: أربعة أيام خدمة وثلاثة أيام راحة',
+      titleAr: 'الجزء 2 — النص B: أربعة أيام عمل وثلاثة أيام راحة',
       instructions: 'Lesen Sie den Text und die Aufgaben 10 bis 12. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.',
-      instructionsAr: 'اقرأ النص والأسئلة 10 حتى 12، واختار الجواب الصحيح a أو b أو c.',
+      instructionsAr: 'اقرأ النص والأسئلة من 10 إلى 12، واختر الجواب الصحيح a أو b أو c.',
       text:
         'Kürzer arbeiten, gleich viel verdienen\n\n' +
         'Die Firma Holzbau Ritter in Vorarlberg testet seit Januar die Vier-Tage-Woche. Die 24 Mitarbeiterinnen und Mitarbeiter arbeiten nur noch vier Tage pro Woche, bekommen aber denselben Lohn wie vorher. Dafür ist jeder Arbeitstag länger: Statt acht Stunden bleiben die meisten neun Stunden im Betrieb.\n\n' +
@@ -145,15 +145,15 @@ window.EXAM_LESEN_FULL = {
         {
           n: 10,
           q: 'Wie viel verdienen die Mitarbeiter jetzt?',
-          qAr: 'كم كيخلصو المستخدمين دابا؟',
+          qAr: 'كم يتقاضى العاملون الآن؟',
           opts: ['weniger als vorher', 'gleich viel wie vorher', 'mehr als vorher'],
           answer: 1,
-          why: 'النص: «bekommen aber denselben Lohn wie vorher» — نفس الأجر، غير الأيام قلّت.'
+          why: 'النص: «bekommen aber denselben Lohn wie vorher» — نفس الأجر، لكن عدد أيام العمل قلّ.'
         },
         {
           n: 11,
           q: 'Warum ist der Chef zufrieden?',
-          qAr: 'لماذا الشيف راضي؟',
+          qAr: 'لماذا المدير راضٍ؟',
           opts: ['Die Firma hat viele neue Mitarbeiter gefunden.', 'Die Mitarbeiter arbeiten konzentrierter und sind seltener krank.', 'Alle arbeiten nur noch acht Stunden am Tag.'],
           answer: 1,
           why: 'النص: «die Leute sind konzentrierter» و«die Zahl der Krankmeldungen ist um ein Drittel gesunken».'
@@ -161,7 +161,7 @@ window.EXAM_LESEN_FULL = {
         {
           n: 12,
           q: 'Was sagen zwei Mitarbeiter?',
-          qAr: 'شنو قالو جوج من المستخدمين؟',
+          qAr: 'ماذا يقول عاملان؟',
           opts: ['Sie möchten mehr Geld.', 'Sie sind abends zu müde für ihre Familien.', 'Sie wollen wieder fünf Tage arbeiten.'],
           answer: 1,
           why: 'النص: «dass sie abends zu müde für ihre Familien sind».'
@@ -177,14 +177,14 @@ window.EXAM_LESEN_FULL = {
       title: 'Teil 3 — Situationen und Anzeigen',
       titleAr: 'الجزء 3 — حالات وإعلانات',
       instructions: 'Lesen Sie die Situationen 13 bis 19 und die Anzeigen a bis j. Welche Anzeige passt zu welcher Situation? Jede Anzeige können Sie nur einmal verwenden. Die Anzeige aus dem Beispiel ist schon vergeben. Wenn keine Anzeige passt, wählen Sie 0.',
-      instructionsAr: 'اقرأ الحالات من 13 إلى 19 والإعلانات من a إلى j. أشمن إعلانة كتناسب كل حالة؟ كل إعلانة تُستخدم مرة واحدة. إعلانة المثال مستعملة. إذا ما كانتش إعلانة مناسبة، اختار 0.',
+      instructionsAr: 'اقرأ الحالات من 13 إلى 19 والإعلانات من a إلى j. أي إعلان يناسب كل حالة؟ كل إعلان يُستخدم مرة واحدة فقط. إعلان المثال مستعمل. إذا لم يوجد إعلان مناسب، اختر 0.',
       exampleAdKey: 'b',
       example: {
         n: 0,
         q: 'Beispiel: Herr Novak möchte einen Deutschkurs für Anfänger machen.',
-        qAr: 'مثال: السيد نوفاك يريد يدير دورة ألمانية للمبتدئين.',
+        qAr: 'مثال: السيد نوفاك يريد دورة ألمانية للمبتدئين.',
         answer: 'b',
-        why: 'الإعلانة b هي دورة A1 للمبتدئين — هذه مثال محلول، ما تُحسبش في النقط.'
+        why: 'الإعلان b هو دورة A1 للمبتدئين — هذا مثال محلول، لا يُحسب في النقاط.'
       },
       ads: [
         { key: 'a', text: 'Sprachcafé im Nachbarschaftszentrum: jeden Mittwoch von 18 bis 20 Uhr. Wer schon etwas Deutsch spricht, kann hier gratis üben. Ohne Anmeldung.' },
@@ -202,51 +202,51 @@ window.EXAM_LESEN_FULL = {
         {
           n: 13,
           q: 'Youssef zieht in eine neue Wohnung und braucht ein Sofa. Er hat im Moment fast kein Geld.',
-          qAr: 'يوسف كينتقل لدار جديدة ومحتاج صوفا. الآن ما عندوش فلوس.',
+          qAr: 'يوسف ينتقل إلى شقة جديدة ويحتاج أريكة. الآن ليس عنده مال.',
           answer: 'h',
-          why: 'الإعلانة h فيها صوفا وطابلة وكراسي بالمجان، غير خاصك تمشي تجيبهم.'
+          why: 'الإعلان h فيه أريكة وطاولة وكراسي بالمجان، لكن عليك أن تذهب لتأخذها.'
         },
         {
           n: 14,
           q: 'Fatima möchte mehr Deutsch sprechen. Sie hat kein Geld für einen Kurs und möchte nicht allein lernen.',
-          qAr: 'فاطمة باغية تهضر الألمانية أكثر. ما عندهاش فلوس لدورة وما باغياش تتعلم بوحدها.',
+          qAr: 'فاطمة تريد أن تتحدث الألمانية أكثر. ليس عندها مال لدورة ولا تريد أن تتعلم وحدها.',
           answer: 'a',
-          why: 'الإعلانة a: Sprachcafé بالمجان لكل من كيهضر شوية ألمانية، بلا تسجيل.'
+          why: 'الإعلان a: Sprachcafé بالمجان لكل من يتحدث قليلاً من الألمانية، بدون تسجيل.'
         },
         {
           n: 15,
           q: 'Der Reißverschluss an Karims Jacke ist kaputt. Er möchte die Jacke reparieren lassen und wenig bezahlen.',
-          qAr: 'السحاب الخاص بـ الجاكيط الخاص بـ كريم تخرب. يريد يصلح الجاكيط ويخلص شوية.',
+          qAr: 'معطف كريم تمزّق. يريد أن يصلحه ويدفع قليلاً.',
           answer: 'j',
-          why: 'الإعلانة j: Reparaturcafé كيعاون في إصلاح الملابس بالمجان نهار السبت.'
+          why: 'الإعلان j: Reparaturcafé يساعد في إصلاح الملابس بالمجان يوم السبت.'
         },
         {
           n: 16,
           q: 'Leila möchte am Wochenende Sport machen. Sie ist noch nie gelaufen und will mit anderen zusammen anfangen.',
-          qAr: 'ليلى باغية تدير رياضة في نهاية الأسبوع. عمرها ما جرات وباغية تبدا مع ناس آخرين.',
+          qAr: 'ليلى تريد أن تمارس الرياضة في نهاية الأسبوع. لم تركض في حياتها وتريد أن تبدأ مع أناس آخرين.',
           answer: 'e',
-          why: 'الإعلانة e: مجموعة الجري نهار السبت، للمبتدئين، بلا تسجيل.'
+          why: 'الإعلان e: مجموعة الجري يوم السبت، للمبتدئين، بدون تسجيل.'
         },
         {
           n: 17,
           q: 'Omar ist 68 Jahre alt. Er möchte lernen, wie man E-Mails schreibt und Fotos verschickt.',
-          qAr: 'عمر عندو 68 عام. يريد يتعلم كيف يكتب الإيميلات ويصيفط التصاور.',
+          qAr: 'عمر عمره 68 سنة. يريد أن يتعلم كتابة رسائل البريد الإلكتروني وإرسال الصور.',
           answer: 'g',
-          why: 'الإعلانة g: دورة حاسوب للمتقاعدين، فيها الإيميل والتصاور والإنترنت.'
+          why: 'الإعلان g: دورة حاسوب للمتقاعدين، فيها البريد الإلكتروني والصور والإنترنت.'
         },
         {
           n: 18,
           q: 'Saras Fahrrad hat einen platten Reifen. Sie braucht eine Werkstatt in der Nähe.',
-          qAr: 'البنكة الخاص بـ سارة خاوية. كتقلب على ورشة قريبة.',
+          qAr: 'بطاقة سارة البنكية فارغة. تبحث عن ورشة قريبة.',
           answer: 'c',
-          why: 'الإعلانة c: ورشة الدراجات، الإصلاح من 15 يورو.'
+          why: 'الإعلان c: ورشة الدراجات، الإصلاح من 15 يورو.'
         },
         {
           n: 19,
           q: 'Ali sucht eine kleine Wohnung mit Balkon für seine Familie, höchstens 500 Euro pro Monat.',
-          qAr: 'علي كيقلب على دار صغيرة فيها بلكون لعائلته، بحد أقصى 500 يورو في الشهر.',
+          qAr: 'علي يبحث عن شقة صغيرة فيها شرفة لعائلته، بحد أقصى 500 يورو في الشهر.',
           answer: '0',
-          why: 'ما كايناش إعلانة الخاص بـ السكن — كل الإعلانات دورات وخدمات وحوايج، إذن الجواب 0.'
+          why: 'لا يوجد إعلان للسكن — كل الإعلانات دورات وخدمات وأغراض، إذن الجواب 0.'
         }
       ]
     },
@@ -259,7 +259,7 @@ window.EXAM_LESEN_FULL = {
       title: 'Teil 4 — Meinungen: Handyverbot in der Schule',
       titleAr: 'الجزء 4 — آراء: منع الهاتف في المدرسة',
       instructions: 'Lesen Sie die Texte 20 bis 26. Ist die Person für das Handyverbot (Ja) oder dagegen (Nein)?',
-      instructionsAr: 'اقرأ التعليقات 20 حتى 26 وقرر: الشخص مع منع الهاتف (Ja) ولا ضدو (Nein)؟',
+      instructionsAr: 'اقرأ التعليقات من 20 إلى 26 وقرر: هل الشخص مع منع الهاتف (Ja) أم ضده (Nein)؟',
       intro:
         'Eine Schule in Wien hat beschlossen: Ab dem nächsten Jahr sind Handys im ganzen Gebäude verboten. Die Schülerinnen und Schüler geben ihre Geräte morgens ab und bekommen sie nach dem Unterricht zurück. Leserinnen und Leser haben dazu geschrieben.',
       questions: [
@@ -270,7 +270,7 @@ window.EXAM_LESEN_FULL = {
           qAr: 'هل الشخص مع منع الهاتف؟',
           opts: ['Ja', 'Nein'],
           answer: 0,
-          why: 'المعلمة كتقول «Für mich ist das Verbot ein Gewinn» — مع المنع.'
+          why: 'المعلمة تقول «Für mich ist das Verbot ein Gewinn» — مع المنع.'
         },
         {
           n: 21,
@@ -279,7 +279,7 @@ window.EXAM_LESEN_FULL = {
           qAr: 'هل الشخص مع منع الهاتف؟',
           opts: ['Ja', 'Nein'],
           answer: 1,
-          why: 'كيقول «ein totales Verbot löst kein Problem» — ضد المنع الكامل.'
+          why: 'يقول «ein totales Verbot löst kein Problem» — ضد المنع الكامل.'
         },
         {
           n: 22,
@@ -288,7 +288,7 @@ window.EXAM_LESEN_FULL = {
           qAr: 'هل الشخص مع منع الهاتف؟',
           opts: ['Ja', 'Nein'],
           answer: 0,
-          why: '«Endlich!» وكيقارن مع الشغل — مع المنع.'
+          why: '«Endlich!» ويقارن مع العمل — مع المنع.'
         },
         {
           n: 23,
@@ -297,7 +297,7 @@ window.EXAM_LESEN_FULL = {
           qAr: 'هل الشخص مع منع الهاتف؟',
           opts: ['Ja', 'Nein'],
           answer: 1,
-          why: 'يريد منع في الاستراحة فقط ليس النهار كامل — ضد المنع الكامل.'
+          why: 'يريد منعاً في الاستراحة فقط لا في اليوم كله — ضد المنع الكامل.'
         },
         {
           n: 24,
@@ -306,7 +306,7 @@ window.EXAM_LESEN_FULL = {
           qAr: 'هل الشخص مع منع الهاتف؟',
           opts: ['Ja', 'Nein'],
           answer: 0,
-          why: 'واخا النقط ما تحسناتش، كيقول «finde ich das Verbot richtig» — مع المنع.'
+          why: 'رغم أن النقاط لم تتحسن، يقول «finde ich das Verbot richtig» — مع المنع.'
         },
         {
           n: 25,
@@ -315,7 +315,7 @@ window.EXAM_LESEN_FULL = {
           qAr: 'هل الشخص مع منع الهاتف؟',
           opts: ['Ja', 'Nein'],
           answer: 1,
-          why: 'خايفة الولد ما يلقاش الطريق للدار — ضد المنع.'
+          why: 'خائفة أن الولد لن يجد الطريق إلى البيت — ضد المنع.'
         },
         {
           n: 26,
@@ -324,7 +324,7 @@ window.EXAM_LESEN_FULL = {
           qAr: 'هل الشخص مع منع الهاتف؟',
           opts: ['Ja', 'Nein'],
           answer: 1,
-          why: 'يريد هو الذي يقرر ليس المدرسة — ضد المنع.'
+          why: 'يريد أن يكون هو من يقرر لا المدرسة — ضد المنع.'
         }
       ]
     },
@@ -337,7 +337,7 @@ window.EXAM_LESEN_FULL = {
       title: 'Teil 5 — Hausordnung',
       titleAr: 'الجزء 5 — قوانين العمارة',
       instructions: 'Lesen Sie die Aufgaben 27 bis 30 und den Text. Wählen Sie bei jeder Aufgabe die richtige Lösung a, b oder c.',
-      instructionsAr: 'اقرأ الأسئلة 27 حتى 30 والنص، واختار الجواب الصحيح a أو b أو c.',
+      instructionsAr: 'اقرأ الأسئلة من 27 إلى 30 والنص، واختر الجواب الصحيح a أو b أو c.',
       text:
         'Hausordnung für das Haus Lindengasse 12\n\n' +
         '1. Ruhezeiten: Von 22 bis 7 Uhr und von 13 bis 15 Uhr ist im ganzen Haus Ruhe zu halten. In dieser Zeit sind laute Musik, Staubsaugen und laute Gespräche im Stiegenhaus nicht erlaubt.\n\n' +
@@ -352,15 +352,15 @@ window.EXAM_LESEN_FULL = {
         {
           n: 27,
           q: 'Wann muss es im Haus ruhig sein?',
-          qAr: 'امتى خاص السكات يكون في العمارة؟',
+          qAr: 'متى يجب أن يكون الهدوء في العمارة؟',
           opts: ['nur am Wochenende', 'von 22 bis 7 Uhr und von 13 bis 15 Uhr', 'nur von 22 bis 7 Uhr'],
           answer: 1,
-          why: 'النقطة 1 كتقول: من 22 حتى 7 ومن 13 حتى 15 — الجوج مع بعضهم.'
+          why: 'النقطة 1 تقول: من 22 إلى 7 ومن 13 إلى 15 — الفترتان معاً.'
         },
         {
           n: 28,
           q: 'Wo dürfen Fahrräder stehen?',
-          qAr: 'أين مسموح تحط الدراجات؟',
+          qAr: 'أين يُسمح بوضع الدراجات؟',
           opts: ['im Keller', 'im Hof', 'im Stiegenhaus'],
           answer: 0,
           why: 'النقطة 3: «Fahrräder und Kinderwagen gehören in den Keller» — في القبو.'
@@ -368,15 +368,15 @@ window.EXAM_LESEN_FULL = {
         {
           n: 29,
           q: 'Wofür braucht man keine Erlaubnis der Hausverwaltung?',
-          qAr: 'شنو ما خاصوش إذن من إدارة العمارة؟',
+          qAr: 'ماذا لا يحتاج إذناً من إدارة العمارة؟',
           opts: ['einen Hund', 'einen Hamster im Käfig', 'eine Katze'],
           answer: 1,
-          why: 'النقطة 5: الحيوانات الصغيرة في قفص «brauchen keine Erlaubnis» — بلا إذن.'
+          why: 'النقطة 5: الحيوانات الصغيرة في قفص «brauchen keine Erlaubnis» — بدون إذن.'
         },
         {
           n: 30,
           q: 'Bis wann darf man die Waschmaschine benutzen?',
-          qAr: 'حتى امتى مسموح تستعمل الماكينة الخاص بـ الغسيل؟',
+          qAr: 'إلى متى يُسمح باستعمال الغسالة؟',
           opts: ['bis 20 Uhr', 'bis 22 Uhr', 'jederzeit'],
           answer: 0,
           why: 'النقطة 4: «darf täglich von 8 bis 20 Uhr benutzt werden» — حتى 20:00.'

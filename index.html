@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>تعلّم الألمانية — بطاقات</title>
-<meta name="description" content="بطاقات لحفظ الكلمات الألمانية بطريقة التكرار المتباعد — للمغاربة المقبلين على الأوسبيلدونغ في ألمانيا">
+<meta name="description" content="بطاقات لحفظ الكلمات الألمانية بطريقة التكرار المتباعد — للمقبلين على التكوين المهني (Ausbildung) في ألمانيا">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f2a4a">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://thumb.wikimedia.org; media-src 'self' data: blob: https://radiodownloaddw-a.akamaihd.net; connect-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'">
@@ -110,6 +110,10 @@ ol.tight li{margin-bottom:4px}
 .bottomnav button.active .ic{color:var(--gold)}
 /* level-up celebration */
 .levelup{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--gold),var(--gold2));color:#231a00;font-weight:800;padding:12px 20px;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.25);z-index:100;animation:pop .4s ease;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+.vocabwarn{position:sticky;top:0;z-index:120;background:#fff6e6;border-bottom:2px solid var(--gold);padding:12px 14px;text-align:center;box-shadow:0 2px 10px rgba(15,42,74,.14)}
+.vocabwarn .vw-title{font-weight:800;color:#8a5a00;font-size:15px}
+.vocabwarn .vw-body{font-size:13px;color:#4a3b22;margin-top:4px}
+.vocabwarn .vw-btn{display:inline-block;width:auto;margin-top:10px;padding:10px 22px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:800;font-size:15px;font-family:inherit;cursor:pointer}
 @keyframes pop{0%{transform:translateX(-50%) scale(.7);opacity:0}100%{transform:translateX(-50%) scale(1);opacity:1}}
 /* search + browse */
 .searchbox{width:100%;padding:13px 14px;border:2px solid var(--navy);border-radius:14px;font-size:16px;font-family:inherit;background:#fff}
@@ -238,7 +242,7 @@ ol.tight li{margin-bottom:4px}
 <body>
 <header>
   <div class="brand">🎓 تعلّم الألمانية</div>
-  <div class="sub">بطاقات الكلمات • التكرار المتباعد • الأوسبيلدونغ في ألمانيا</div>
+  <div class="sub">بطاقات الكلمات • التكرار المتباعد • التكوين المهني (Ausbildung) في ألمانيا</div>
   <div class="row">
     <button class="badge gold" id="installBtn" style="display:none;cursor:pointer;border:0;font-family:inherit">⬇ ثبّت التطبيق على هاتفك</button>
     <span class="badge" id="offlineBadge" style="display:none"><svg class="bi" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.8a16 16 0 0 1 4.3-2.4"/><path d="M12 5c3.6 0 6.9 1.4 9.4 3.8"/><path d="M5.6 12.4A11 11 0 0 1 12 10c1 0 2 .1 2.9.4"/><path d="M8.9 15.9A6 6 0 0 1 12 15c.6 0 1.2.1 1.7.3"/><path d="M12 19h.01"/><path d="M3 3l18 18"/></svg> يعمل دون إنترنت</span>
@@ -261,7 +265,7 @@ ol.tight li{margin-bottom:4px}
 
     <div class="panel" id="levelPanel">
       <h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 16v-5"/><path d="M13 16V7"/><path d="M18 16v-3"/></svg> مستوى البداية</h2>
-      <p class="muted" style="margin:0 0 10px">اختار من أين تبدا. البطاقات و«درس اليوم» تتبع هذا المستوى — تقدر تبدلو فأي وقت، حتى إلا كنت ديجا A2 ولا B1 وإذا أردت البدء من A1.</p>
+      <p class="muted" style="margin:0 0 10px">اختر من أين تبدأ. البطاقات و«درس اليوم» تتبع هذا المستوى — ويمكنك تغييره في أي وقت، حتى إن كنت في A2 أو B1 وتريد البدء من A1.</p>
       <div class="pills" id="levelPills">
         <button class="pill" data-level="A1">A1</button>
         <button class="pill" data-level="A2">A2</button>
@@ -308,7 +312,7 @@ ol.tight li{margin-bottom:4px}
 
     <div class="panel" id="placementPanel">
       <h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M16 8l-2.5 5.5L8 16l2.5-5.5z"/></svg> اختبار تحديد المستوى</h2>
-      <p class="muted" id="placementStatus">اختبار اختياري: 12 سؤالا يقدرو يقترحو عليك مستوى (A1 / A2 / B1). غير إجباري — إذا عرفت مستواك، اختره من «مستوى البداية» وابدأ مباشرة.</p>
+      <p class="muted" id="placementStatus">اختبار اختياري: 12 سؤالاً يمكن أن تقترح عليك مستوى (A1 / A2 / B1). وهو ليس إجبارياً — إذا كنت تعرف مستواك، اختره من «مستوى البداية» وابدأ مباشرة.</p>
       <div class="btn-row">
         <button class="btn btn-gold" id="btnPlacement">▶ ابدأ اختبار تحديد المستوى (اختياري)</button>
         <button class="btn btn-outline" id="btnStartChosen">ابدأ مباشرة من <span id="chosenLevelLabel">A1</span></button>
@@ -369,7 +373,7 @@ ol.tight li{margin-bottom:4px}
       <h2>📚 المستويات</h2>
       <p><b>A1</b> — الحياة اليومية: تحيات، أرقام، أكل، عائلة، وقت.</p>
       <p><b>A2</b> — الحياة في ألمانيا: سكن، مواصلات، تسوق، صحة، شغل.</p>
-      <p><b>B1</b> — الأوسبيلدونغ والشغل: مهن، مكان العمل، الطلبات، العقود.</p>
+      <p><b>B1</b> — التكوين المهني والعمل: مهن، مكان العمل، الطلبات، العقود.</p>
     </div>
   </section>
 
@@ -390,7 +394,7 @@ ol.tight li{margin-bottom:4px}
     </label>
     <div id="studyArea"></div>
     <p class="muted" style="font-size:12px;text-align:center;line-height:1.8;margin:16px 0 28px;padding:0 12px">
-      الصوت: تسجيلات بشرية من <a href="https://commons.wikimedia.org/wiki/Category:German_pronunciation" target="_blank" rel="noopener">Wikimedia Commons</a>، رخصة CC BY-SA — الأسماء والمؤلفين فـ
+      الصوت: تسجيلات بشرية من <a href="https://commons.wikimedia.org/wiki/Category:German_pronunciation" target="_blank" rel="noopener">Wikimedia Commons</a>، رخصة CC BY-SA — الأسماء والمؤلفون في
       <a href="audio-words-credits.js" target="_blank" rel="noopener">ملف الاعتمادات</a>.
     </p>
     <div id="studyEmpty" class="panel" style="display:none">
@@ -405,7 +409,7 @@ ol.tight li{margin-bottom:4px}
   <section id="view-quiz" class="view">
     <div id="quizSetup" class="panel">
       <h2>✏ اختبار — 10 أسئلة</h2>
-      <p class="muted">اختار نوع الاختبار والمستوى:</p>
+      <p class="muted">اختر نوع الاختبار والمستوى:</p>
       <h3>نوع الاختبار</h3>
       <div class="pills" id="quizModePills">
         <button class="pill active" data-mode="mcq"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg> اختيار من متعدد</button>
@@ -462,7 +466,7 @@ ol.tight li{margin-bottom:4px}
     </div>
     <div class="panel">
       <h2><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v10"/><path d="M8 9l4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> نسخة احتياطية للتقدم</h2>
-      <p class="muted">تقدمك محفوظ في هذا الهاتف فقط. صدّر نسخة واحفظها، وإلا بدلت الهاتف ولا مسحت المتصفح تقدر ترجعها من هنا.</p>
+      <p class="muted">تقدمك محفوظ على هذا الهاتف فقط. صدّر نسخة واحفظها، وإذا غيّرت الهاتف أو مسحت بيانات المتصفح يمكنك استعادتها من هنا.</p>
       <button class="btn btn-navy" id="btnExportProgress">⬇ صدّر التقدم (ملف JSON)</button>
       <button class="btn btn-outline" id="btnImportProgress">⬆ استرجع من ملف</button>
       <input type="file" id="importProgressFile" accept=".json,application/json" style="display:none">
@@ -531,7 +535,7 @@ ol.tight li{margin-bottom:4px}
 </nav>
 
 <footer>
-  تعلّم الألمانية بالبطاقات • صُنع للمغاربة المقبلين على الأوسبيلدونغ<br>
+  تعلّم الألمانية بالبطاقات • لكل من يستعد للتكوين المهني في ألمانيا<br>
   يعمل دون إنترنت بعد أول زيارة • ausbildungmorocco.com
 </footer>
 <script src="helpers.js"></script>
@@ -542,26 +546,27 @@ ol.tight li{margin-bottom:4px}
 <script src="games.js"></script>
 <script src="placement.js"></script>
 <script src="stories-data.js"></script>
+<script>window.__vocabFail=function(s){window.__VOCAB_FAIL=window.__VOCAB_FAIL||[];var n=String(s||"").split("/").pop().split("?")[0];if(n&&window.__VOCAB_FAIL.indexOf(n)<0)window.__VOCAB_FAIL.push(n);};</script>
 <script src="exam-words-data.js"></script>
-<script src="vocab-b1-01.js"></script>
-<script src="vocab-b1-02.js"></script>
-<script src="vocab-b1-03.js"></script>
-<script src="vocab-b1-04.js"></script>
-<script src="vocab-b1-05.js"></script>
-<script src="vocab-b1-06.js"></script>
-<script src="vocab-b1-07.js"></script>
-<script src="vocab-b1-08.js"></script>
-<script src="vocab-b1-09.js"></script>
-<script src="vocab-b1-10.js"></script>
-<script src="vocab-b1-11.js"></script>
-<script src="vocab-b1-12.js"></script>
-<script src="vocab-b1-13.js"></script>
-<script src="vocab-b1-14.js"></script>
-<script src="vocab-b1-15.js"></script>
-<script src="vocab-supplement.js"></script>
+<script src="vocab-b1-01.js" onerror="window.__vocabFail &amp;&amp; window.__vocabFail(this.src)"></script>
+<script src="vocab-b1-02.js" onerror="window.__vocabFail &amp;&amp; window.__vocabFail(this.src)"></script>
+<script src="vocab-b1-03.js" onerror="window.__vocabFail &amp;&amp; window.__vocabFail(this.src)"></script>
+<script src="vocab-b1-04.js" onerror="window.__vocabFail &amp;&amp; window.__vocabFail(this.src)"></script>
+<script src="vocab-b1-05.js" onerror="window.__vocabFail &amp;&amp; window.__vocabFail(this.src)"></script>
+<script src="vocab-b1-06.js" onerror="window.__vocabFail &amp;&amp; window.__vocabFail(this.src)"></script>
+<script src="vocab-b1-07.js" onerror="window.__vocabFail &amp;&amp; window.__vocabFail(this.src)"></script>
+<script src="vocab-b1-08.js" onerror="window.__vocabFail &amp;&amp; window.__vocabFail(this.src)"></script>
+<script src="vocab-b1-09.js" onerror="window.__vocabFail &amp;&amp; window.__vocabFail(this.src)"></script>
+<script src="vocab-b1-10.js" onerror="window.__vocabFail &amp;&amp; window.__vocabFail(this.src)"></script>
+<script src="vocab-b1-11.js" onerror="window.__vocabFail &amp;&amp; window.__vocabFail(this.src)"></script>
+<script src="vocab-b1-12.js" onerror="window.__vocabFail &amp;&amp; window.__vocabFail(this.src)"></script>
+<script src="vocab-b1-13.js" onerror="window.__vocabFail &amp;&amp; window.__vocabFail(this.src)"></script>
+<script src="vocab-b1-14.js" onerror="window.__vocabFail &amp;&amp; window.__vocabFail(this.src)"></script>
+<script src="vocab-b1-15.js" onerror="window.__vocabFail &amp;&amp; window.__vocabFail(this.src)"></script>
+<script src="vocab-supplement.js" onerror="window.__vocabFail &amp;&amp; window.__vocabFail(this.src)"></script>
 <script src="audio-words-credits.js"></script>
-<script src="vocab-a1-01.js"></script>
-<script src="vocab-a2-01.js"></script>
+<script src="vocab-a1-01.js" onerror="window.__vocabFail &amp;&amp; window.__vocabFail(this.src)"></script>
+<script src="vocab-a2-01.js" onerror="window.__vocabFail &amp;&amp; window.__vocabFail(this.src)"></script>
 <script src="exam-data.js"></script>
 <script src="exam-hoeren-data.js"></script>
 <script src="exam-lesen-full-data.js"></script>
@@ -783,7 +788,7 @@ const RAW = [
 ["langsam","","بطيء","Ich lerne langsam, aber sicher.","أتعلم ببطء لكن بثبات.","التواصل","A2"],
 ["Regen", "der", "المطر", "Heute gibt es Regen.", "اليوم يوجد مطر.", "الحياة", "A2", "die Regen"],
 ["Schnee", "der", "الثلج", "Im Winter gibt es Schnee.", "في الشتاء يوجد ثلج.", "الحياة", "A2", "die —"],
-/* ---- B1: الأوسبيلدونغ والشغل ---- */
+/* ---- B1: التكوين المهني والعمل ---- */
 ["Auszubildende","der","المتدرب","Der Auszubildende lernt den Beruf.","المتدرب يتعلم المهنة.","التكوين","B1"],
 ["Ausbildung", "die", "التكوين المهني", "Die Ausbildung dauert drei Jahre.", "التكوين يدوم ثلاث سنوات.", "التكوين", "B1", "die Ausbildungen"],
 ["Betrieb", "der", "الشركة / المؤسسة", "Mein Betrieb ist in Hamburg.", "شركتي في هامبورغ.", "التكوين", "B1", "die Betriebe"],
@@ -887,19 +892,19 @@ const RAW = [
 ["Aufenthaltsdauer", "die", "مدة الإقامة", "Die Aufenthaltsdauer ist drei Jahre.", "مدة الإقامة ثلاث سنوات.", "الحياة في ألمانيا", "B1", "die Aufenthaltsdauern"]
 ];
 
-/* كلمات B1 للامتحان (150 كلمة من exam-words-data.js): تُلحق بـ RAW
+/* كلمات B1 للامتحان (150 كلمة من exam-words-data.js): تُلحق في RAW
    فتصبح ids 300-449 بمستوى "B1-EXAM" (الكلمات الأصلية 0-299 لا تتغير). */
 RAW.push.apply(RAW, window.EXAM_WORDS_RAW || []);
 
-/* كلمات B1 من لائحة Goethe/ÖSD (vocab-b1-01..15 + الملحق): كتلحق من بعد،
-   فـ ids 450+ أصبحت جديدة، والبيانات القديمة (0-449) لم تتغيّر — المفاتيح
+/* كلمات B1 من لائحة Goethe/ÖSD (vocab-b1-01..15 + الملحق): تُلحق في الآخر،
+   فتصبح ids 450+ جديدة، والبيانات القديمة (0-449) لا تتغيّر — مفاتيح
    تقدم المستخدم تبقى مربوطة بنفس الكلمات. */
 RAW.push.apply(RAW, (window.VOCAB_B1_RAW || []).filter(function (r) {
   return Array.isArray(r) && r.length >= 7; /* سطر تالف لا يوقف التطبيق كاملاً */
 }));
 
 /* كلمات A1 وA2 الجديدة (vocab-a1-01.js / vocab-a2-01.js): تُلحق في الأخير
-   لكي ids لكل الكلمات القديمة لا تتغيّر. */
+   حتى لا تتغيّر ids لكل الكلمات القديمة. */
 RAW.push.apply(RAW, (window.VOCAB_A1_RAW || []).filter(function (r) {
   return Array.isArray(r) && r.length >= 7;
 }));
@@ -910,6 +915,96 @@ RAW.push.apply(RAW, (window.VOCAB_A2_RAW || []).filter(function (r) {
 const WORDS = RAW.map(function (r, i) {
   return { id: i, de: r[0], art: r[1], ar: r[2], ex: r[3], exAr: r[4], cat: r[5], lvl: r[6], plural: r[7] || '' };
 });
+
+/* ================= حارس تحميل الكلمات =================
+   ملفات الكلمات تُحمَّل بـ <script> عادية. إذا فشل ملف (شبكة ضعيفة، 404، كاش قديم)
+   كان التطبيق يعمل بعدد ناقص دون أي تنبيه. هنا:
+   1) نحسب كم كلمة ناقصة،
+   2) نعيد محاولة تحميل الملفات الناقصة مرة أو مرتين بدون كاش،
+   3) إذا بقيت ناقصة، تظهر لافتة واضحة فيها العدد وزر «أعد التحميل». */
+const EXPECTED_WORDS = 2584; /* يتحدّث مع كل دفعة كلمات جديدة */
+const VOCAB_SCRIPTS = [
+  'vocab-b1-01.js','vocab-b1-02.js','vocab-b1-03.js','vocab-b1-04.js','vocab-b1-05.js',
+  'vocab-b1-06.js','vocab-b1-07.js','vocab-b1-08.js','vocab-b1-09.js','vocab-b1-10.js',
+  'vocab-b1-11.js','vocab-b1-12.js','vocab-b1-13.js','vocab-b1-14.js','vocab-b1-15.js',
+  'vocab-supplement.js','vocab-a1-01.js','vocab-a2-01.js'
+];
+const VOCAB_RETRY_KEY = 'deKarten.vocabRetry';
+const VOCAB_RETRY_MAX = 2;
+
+function purgeVocabCache(urls) {
+  try {
+    if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+      navigator.serviceWorker.controller.postMessage({ type: 'purge', urls: urls });
+    }
+  } catch (e) { /* لا يوجد service worker: لا مشكلة */ }
+}
+
+function showVocabWarning(missing, retrying) {
+  let box = document.getElementById('vocabWarn');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'vocabWarn';
+    box.className = 'vocabwarn';
+    box.setAttribute('role', 'alert');
+    document.body.insertBefore(box, document.body.firstChild);
+  }
+  const got = WORDS.length;
+  box.innerHTML =
+    '<div class="vw-title">⚠ لم تُحمَّل كل الكلمات</div>' +
+    '<div class="vw-body">التطبيق يعمل الآن بـ <b>' + got + '</b> كلمة من <b>' + EXPECTED_WORDS + '</b>' +
+    (missing > 0 ? ' — ناقص ' + missing + ' كلمة' : '') + '.</div>' +
+    '<div class="vw-body">' + (retrying
+      ? 'أعد التحميل كي تُستكمل الكلمات. لا تبدأ الدراسة الآن حتى لا يختلط تقدمك.'
+      : 'جارٍ إعادة تحميل الملفات الناقصة…') + '</div>' +
+    '<button type="button" class="vw-btn" id="vocabReloadBtn">أعد التحميل</button>';
+  const btn = document.getElementById('vocabReloadBtn');
+  if (btn) btn.onclick = function () {
+    btn.disabled = true;
+    btn.textContent = 'جارٍ التحميل…';
+    purgeVocabCache(VOCAB_SCRIPTS.map(function (f) { return './' + f; }));
+    try { sessionStorage.removeItem(VOCAB_RETRY_KEY); } catch (e) {}
+    /* نمسح كاش التطبيق كاملاً حتى تعود الملفات من الشبكة */
+    if (window.caches && caches.keys) {
+      caches.keys().then(function (keys) {
+        return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+      }).then(function () { location.reload(); }).catch(function () { location.reload(); });
+    } else {
+      location.reload();
+    }
+  };
+}
+
+function vocabLoadGuard() {
+  const missing = EXPECTED_WORDS - WORDS.length;
+  if (missing <= 0) {
+    try { sessionStorage.removeItem(VOCAB_RETRY_KEY); } catch (e) {}
+    return;
+  }
+  const failed = (window.__VOCAB_FAIL || []).slice();
+  /* إذا لم نعرف أي ملف فشل، نعيد طلب كل ملفات الكلمات */
+  const targets = failed.length ? failed : VOCAB_SCRIPTS.slice();
+  const urls = targets.map(function (f) { return './' + f; });
+  let tries = 0;
+  try { tries = parseInt(sessionStorage.getItem(VOCAB_RETRY_KEY) || '0', 10) || 0; } catch (e) {}
+  showVocabWarning(missing, tries >= VOCAB_RETRY_MAX);
+  if (tries >= VOCAB_RETRY_MAX) return;
+  try { sessionStorage.setItem(VOCAB_RETRY_KEY, String(tries + 1)); } catch (e) {}
+  purgeVocabCache(urls);
+  /* طلب من الشبكة مباشرة (bypass للـ service worker + كاش المتصفح) */
+  Promise.all(urls.map(function (u) {
+    return fetch(u + '?swbypass=1&r=' + Date.now(), { cache: 'reload' })
+      .then(function (r) { return !!r && r.ok; })
+      .catch(function () { return false; });
+  })).then(function (ok) {
+    if (ok.length && ok.every(Boolean)) {
+      location.reload();
+    } else {
+      showVocabWarning(missing, true);
+    }
+  });
+}
+vocabLoadGuard();
 
 /* ================= Storage & SRS ================= */
 const STORE_KEY = 'deKarten.v1';
@@ -944,8 +1039,8 @@ function defaultStore() {
 /* نجمة هدف اليوم — SVG وحدة تُستخدم في بطاقة الرئيسية وبطاقة التقدم */
 const GOAL_STAR_SVG = '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>';
 
-/* حدود صارمة على أي ملف نسخة احتياطية: حتى ملف معدّل ما يقدر يدخّل HTML،
-   ولا قيم غريبة، ولا يكبر بلا حدود. */
+/* حدود صارمة على أي ملف نسخة احتياطية: حتى الملف المعدّل لا يستطيع إدخال HTML،
+   ولا قيماً غريبة، ولا يكبر بلا حدود. */
 const BACKUP_MAX_BYTES = 2 * 1024 * 1024;
 function safeDateStr(v) {
   const s = typeof v === 'string' ? v.slice(0, 40) : '';
@@ -997,7 +1092,7 @@ function safePlacement(v) {
   return { level: v.level, date: safeDateStr(v.date), a1: num(v.a1), a2: num(v.a2), b1: num(v.b1) };
 }
 /* يبني مخزنا سليما من كائن مقروء (من التخزين المحلي أو من ملف نسخة احتياطية).
-   كل حقل يمر من الفلتر ديالو. يعيد null إذا ما كانش نسخة تقدم صالحة. */
+   كل حقل يمر من الفلتر الخاص به. يعيد null إذا لم يكن نسخة تقدم صالحة. */
 function storeFromObject(parsed) {
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
   if (!parsed.words || typeof parsed.words !== 'object' || Array.isArray(parsed.words)) return null;
@@ -1041,7 +1136,7 @@ function loadStore() {
   return defaultStore();
 }
 let store = loadStore();
-/* المحرّك الجديد: كنحوّلوا التقدم القديم (deKarten.v1) ونتائج المواقف مرة واحدة،
+/* المحرّك الجديد: نحوّل التقدم القديم (deKarten.v1) ونتائج المواقف مرة واحدة،
    حتى لا يضيع ما حفظه أحد. */
 if (window.Srs) {
   window.Srs.migrateWords(store.words);
@@ -1234,7 +1329,7 @@ function shuffle(arr) {
   }
   return a;
 }
-/* esc / ltrNum: التنفيذ الوحيد فـ helpers.js — هنا فقط alias */
+/* esc / ltrNum: التنفيذ الوحيد في helpers.js — هنا فقط alias */
 function esc(s) { return window.H.esc(s); }
 function speak(text) {
   try {
@@ -1253,7 +1348,7 @@ function deFull(w) { return (w.art ? w.art + ' ' : '') + w.de; }
    app stays 100% text files and works offline. A chunk loads only when a word of
    that level is played for the first time. Decoded clips are cached as object URLs. */
 let currentAudio = null;
-/* ltrNum — التنفيذ الوحيد فـ helpers.js */
+/* ltrNum — التنفيذ الوحيد في helpers.js */
 function ltrNum(s) { return window.H.ltrNum(s); }
 const audioUrlCache = {};    // key ('w12' / 'e12') -> blob: object URL
 const audioChunkLoaded = {}; // level -> true
@@ -1555,7 +1650,7 @@ function importProgressFile(file) {
     }
     replaceStore(incoming);
     saveStore();
-    /* المحرّك كيتبنى من جديد على أساس الملف المستورد */
+    /* المحرّك يُبنى من جديد على أساس الملف المستورد */
     if (window.Srs) {
       try { window.Srs.reset(); window.Srs.migrateWords(store.words); } catch (e) {}
     }
@@ -1583,8 +1678,8 @@ el('importProgressFile').addEventListener('change', function () {
 
 /* ================= اليوم: درس اليوم وطريق A1 → B1 ================= */
 function currentLevelName() {
-  /* المستوى الذي اختاره المستخدم هو الأساس (A1/A2/B1). إلا ما كانش، كنستعملو
-     أعلى مستوى فيه كلمات محفوظة بحال قبل. */
+  /* المستوى الذي اختاره المستخدم هو الأساس (A1/A2/B1). وإذا لم يكن محدداً، نستعمل
+     أعلى مستوى فيه كلمات محفوظة كما كان من قبل. */
   if (store && (store.startLevel === 'A1' || store.startLevel === 'A2' || store.startLevel === 'B1')) return store.startLevel;
   let lvl = 'A1';
   ['A1', 'A2', 'B1'].forEach(function (l) { if (levelStats(l).learned > 0) lvl = l; });
@@ -1648,7 +1743,7 @@ function renderToday() {
   });
   if (p.grammar) rows.push({ action: 'grammar', ic: '<svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>', t: 'قاعدة اليوم: ' + (p.grammar.titleAr || p.grammar.titleDe), s: (p.grammar.titleDe || '') + ' • ' + (p.grammar.level || '') });
   if (p.story) rows.push({ action: 'story', ic: '🎧', t: 'استمع: ' + (p.story.titleAr || p.story.title), s: 'نص قصير بالصوت — ' + (p.story.level || '') });
-  box.innerHTML = '<p class="muted" style="margin:0 0 10px">جلسة وحدة، حوالي <b>' + p.minutes + ' دقيقة</b> — كل شيء من هنا:</p>' +
+  box.innerHTML = '<p class="muted" style="margin:0 0 10px">جلسة واحدة، حوالي <b>' + p.minutes + ' دقيقة</b> — كل شيء من هنا:</p>' +
     rows.map(function (r) {
       return '<button class="today-row" data-today="' + r.action + '">' +
         '<span class="today-ic">' + r.ic + '</span>' +
@@ -1888,8 +1983,8 @@ function buildQueue(mode) {
   if (mode === 'due') {
     var dueIds = WORDS.filter(function (w) { return isDue(w.id, now); }).map(function (w) { return w.id; });
     if (window.Srs) {
-      /* ترتيب المحرّك: الذي فات موعده أقدم أولاً، ثم الأضعف قوة —
-         الكلمات المنسية كترجع قبل، والباقي كيبقى عشوائي. */
+      /* ترتيب المحرّك: ما فات موعده أقدم أولاً، ثم الأضعف قوة —
+         الكلمات المنسية ترجع أولاً، والباقي يبقى عشوائياً. */
       ids = window.Srs.dueKeys(dueIds.map(function (i) { return 'w:' + i; }))
         .map(function (k) { return Number(k.slice(2)); });
       return ids.slice(0, 20);
@@ -1898,7 +1993,7 @@ function buildQueue(mode) {
   } else if (mode === 'all') {
     ids = WORDS.map(function (w) { return w.id; });
   } else if (mode === 'fav') {
-    /* مفضلة قديمة ولا من ملف مستورد ممكن تشير لكلمة ما بقاتش — نتجاهلها بدل أن نقع */
+    /* مفضلة قديمة أو من ملف مستورد قد تشير إلى كلمة لم تبق — نتجاهلها بدل أن نقع */
     ids = store.favorites.filter(function (i) {
       const n = Number(i);
       return isFinite(n) && Math.floor(n) === n && n >= 0 && n < WORDS.length;
@@ -1955,10 +2050,10 @@ function fitDeWord() {
     d.style.fontSize = size + 'px';
     guard += 1;
   }
-  /* إلا بقات أطول حتى فـ 14px نسمح بالقطع عند المقطع (hyphens مع lang="de") */
+  /* إذا بقيت أطول حتى في 14px نسمح بالقطع عند المقطع (hyphens مع lang="de") */
   noun.style.whiteSpace = '';
 }
-/* كتخلّي بلوك الدراسة وسطر الاعتمادات فوق الـ nav السفلي (لا يُغطّى) */
+/* يُبقي بلوك الدراسة وسطر الاعتمادات فوق الـ nav السفلي (لا يُغطّى) */
 function keepStudyVisible() {
   const nav = document.querySelector('.bottomnav');
   const navTop = nav ? nav.getBoundingClientRect().top : window.innerHeight;
@@ -1974,7 +2069,7 @@ function keepStudyVisible() {
   else if (saTop < 6) target = Math.max(0, window.scrollY + saTop - 6);
   if (Math.abs(target - window.scrollY) > 1) window.scrollTo(0, target);
 }
-/* ===== التبليغ على خطأ فـ كلمة ===== */
+/* ===== التبليغ على خطأ في كلمة ===== */
 function reportText(w) {
   return 'الكلمة: ' + (w.art ? w.art + ' ' : '') + w.de + '\n' +
     'المستوى: ' + w.lvl + '\n' +
@@ -1985,7 +2080,7 @@ function reportText(w) {
     'ما الخطأ؟ (الإملاء / الأداة / الجمع / الترجمة / الصوت / الصورة)\n';
 }
 function reportIssueUrl(w) {
-  const title = 'خطأ فـ الكلمة: ' + w.de + ' (' + w.lvl + ')';
+  const title = 'خطأ في الكلمة: ' + w.de + ' (' + w.lvl + ')';
   return 'https://github.com/mohamedmerzouki/Deutsch-lernen/issues/new' +
     '?title=' + encodeURIComponent(title) +
     '&body=' + encodeURIComponent(reportText(w));
@@ -2182,8 +2277,8 @@ let quizMode = 'mcq';
 let quiz = null; // {mode, qs, pos, score, mistakes:[]}
 const QUIZ_MODE_DESC = {
   mcq: 'أسئلة في الاتجاهين: كلمة ألمانية ← معناها بالعربية، ومعنى عربي ← الكلمة الألمانية. كل جواب صحيح = 10 نقاط XP.',
-  listen: 'اسمع الكلمة الألمانية واختار معناها الصحيح بالعربية من 4 اختيارات. كل جواب صحيح = 10 نقاط XP.',
-  typing: 'شوف المعنى بالعربية وجملة المثال، وكتب الكلمة الألمانية (بالأداة أو بلا أداة، لا مشكلة). كل جواب صحيح = 10 نقاط XP.'
+  listen: 'اسمع الكلمة الألمانية واختر معناها الصحيح بالعربية من 4 اختيارات. كل جواب صحيح = 10 نقاط XP.',
+  typing: 'انظر إلى المعنى بالعربية وجملة المثال، ثم اكتب الكلمة الألمانية (بالأداة أو بدونها، لا مشكلة). كل جواب صحيح = 10 نقاط XP.'
 };
 document.querySelectorAll('#quizModePills .pill').forEach(function (p) {
   p.addEventListener('click', function () {
@@ -2238,11 +2333,11 @@ function renderQuestion() {
   let prompt = '';
   if (quiz.mode === 'listen') {
     prompt = '<div style="text-align:center"><button class="btn btn-gold" id="qListenBig" style="font-size:22px">🔊 اسمع الكلمة</button>' +
-      '<p class="muted">اسمع الكلمة الألمانية واختار معناها بالعربية</p></div>';
+      '<p class="muted">اسمع الكلمة الألمانية واختر معناها بالعربية</p></div>';
   } else if (quiz.mode === 'typing') {
     prompt = '<div class="q-word">' + esc(q.w.ar) + '</div>' +
       '<p style="text-align:center" class="muted">جملة المثال: <span dir="ltr">' + esc(q.w.ex) + '</span><br>' + esc(q.w.exAr) + '</p>' +
-      '<p style="text-align:center" class="muted">كتب الكلمة الألمانية (تقدر تكتبها بلا أداة der/die/das):</p>' +
+      '<p style="text-align:center" class="muted">اكتب الكلمة الألمانية (يمكنك كتابتها بدون أداة der/die/das):</p>' +
       '<button class="btn btn-outline" id="qListenBtn">🔊 استمع</button>' +
       '<input class="type-input" id="typeInput" type="text" lang="de" dir="ltr" placeholder="...die Antwort" autocomplete="off">' +
       '<button class="btn btn-gold" id="btnSubmitType"><svg class="i-ok" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg> تأكيد الجواب</button>' +
@@ -2283,13 +2378,13 @@ function renderQuestion() {
     });
   }
 }
-/* شرح الغلط في المفردات: الجواب الصحيح + المثال + تنبيه صادق إلا ما كانتش قاعدة مكتوبة */
+/* شرح الغلط في المفردات: الجواب الصحيح + المثال + تنبيه صادق إذا لم تكن هناك قاعدة مكتوبة */
 function wordWhyHtml(w) {
   var out = '<p class="muted" style="margin:6px 0 0"><span dir="ltr"><b>' + esc(deFull(w)) + '</b></span> = ' + esc(w.ar) + '</p>';
   if (w.ex) {
     out += '<p class="muted" style="margin:4px 0 0"><span dir="ltr">' + esc(w.ex) + '</span><br>' + esc(w.exAr || '') + '</p>';
   }
-  out += '<p class="muted" style="margin:6px 0 0;font-size:13px">لا يوجد شرح مكتوب لهاد الكلمة فالتطبيق — المثال أعلاه يوضح الاستعمال.</p>';
+  out += '<p class="muted" style="margin:6px 0 0;font-size:13px">لا يوجد شرح مكتوب لهذه الكلمة في التطبيق — المثال أعلاه يوضح الاستعمال.</p>';
   return out;
 }
 function recordWordAnswer(w, ok) {

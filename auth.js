@@ -130,7 +130,7 @@ window.FIREBASE_CONFIG = null;
   function ensureFirebase() {
     if (firebaseReady) return Promise.resolve(true);
     if (!window.FIREBASE_CONFIG) {
-      setStatus('تسجيل الدخول مازال ما تفعلّش — سوف يتفعل من بعد ما يكمل إعداد Firebase. الدخول كضيف موظف عادي بلا مشكل.');
+      setStatus('تسجيل الدخول لم يُفعَّل بعد — سيُفعَّل بعد إكمال إعداد Firebase. الدخول كضيف يعمل بشكل عادي دون أي مشكلة.');
       return Promise.resolve(false);
     }
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
@@ -186,7 +186,7 @@ window.FIREBASE_CONFIG = null;
   function signInWithProvider(providerName) {
     /* بدون إعداد Firebase: لا نحاول شيئا، فقط رسالة واضحة */
     if (!window.FIREBASE_CONFIG) {
-      setStatus('تسجيل الدخول مازال ما تفعلّش — سوف يتفعل من بعد ما يكمل إعداد Firebase. الدخول كضيف موظف عادي بلا مشكل.');
+      setStatus('تسجيل الدخول لم يُفعَّل بعد — سيُفعَّل بعد إكمال إعداد Firebase. الدخول كضيف يعمل بشكل عادي دون أي مشكلة.');
       return Promise.resolve(null);
     }
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
@@ -240,7 +240,7 @@ window.FIREBASE_CONFIG = null;
           }
         }
         if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
-          setStatus('ألغيتَ تسجيل الدخول — تقدر تكمل كضيف، أو تعاود المحاولة.');
+          setStatus('ألغيتَ تسجيل الدخول — يمكنك المتابعة كضيف، أو إعادة المحاولة.');
           return null;
         }
         if (code === 'auth/network-request-failed') {
@@ -258,7 +258,7 @@ window.FIREBASE_CONFIG = null;
 
   /* ---------------- الواجهة العامة ---------------- */
   function init() {
-    /* الضيف هو الافتراضي: نقرأ فقط الاسم المحفوظ محليا للعرض، بلا أي اتصال */
+    /* الضيف هو الافتراضي: نقرأ فقط الاسم المحفوظ محلياً للعرض، بدون أي اتصال */
     try {
       var cached = readCachedUser();
       if (cached) {
@@ -393,7 +393,7 @@ window.FIREBASE_CONFIG = null;
     }
   };
 
-  /* تهيئة تلقائية خفيفة عند جاهزية الصفحة (قراءة الاسم المحفوظ فقط، بلا شبكة) */
+  /* تهيئة تلقائية خفيفة عند جاهزية الصفحة (قراءة الاسم المحفوظ فقط، بدون شبكة) */
   if (typeof document !== 'undefined') {
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', init);

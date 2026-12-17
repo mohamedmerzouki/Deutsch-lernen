@@ -1072,7 +1072,7 @@ window.SCENARIO_PACKS_B1 = [
       },
       {
         "de": "Ich fühle mich nicht gut.",
-        "ar": "لا أشعر أنني بحال جيدة."
+        "ar": "لا أشعر أنني بحالة جيدة."
       },
       {
         "de": "Mir ist schlecht.",

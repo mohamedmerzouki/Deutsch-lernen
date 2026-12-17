@@ -1,8 +1,8 @@
 /* scenarios.js — قسم «مواقف B1»: حوارات واقعية + جمل جاهزة + تمارين بالشرح
    ----------------------------------------------------------------------------
-   البيانات كتجي من scenarios-b1/scenarios-b1-data.js (window.SCENARIO_PACKS_B1).
-   هذا الملف كيعرض فقط: ما كيعدلش ولا كيزيد أي محتوى.
-   التصحيح: الجواب كيتقارن مع answer + alt_answers، بعد trim وتوحيد الحروف.
+   البيانات تأتي من scenarios-b1/scenarios-b1-data.js (window.SCENARIO_PACKS_B1).
+   هذا الملف يعرض فقط: لا يعدّل ولا يزيد أي محتوى.
+   التصحيح: الجواب يُقارن مع answer + alt_answers، بعد trim وتوحيد الحروف.
    بعد كل جواب يظهر: الشرح العربي، اسم القاعدة بالألمانية، ومثال ثاني بالعربية.
    -------------------------------------------------------------------------- */
 (function () {
@@ -103,7 +103,7 @@
   /* ================= موقف واحد ================= */
   function feedbackHtml(ex, ok, value) {
     var accepted = [ex.answer].concat(ex.alt_answers || []);
-    var altLine = accepted.length > 1 ? '<p class="muted" style="margin:4px 0 0">كيتقبل حتى: ' + accepted.map(function (a) { return '<b dir="ltr">' + esc(a) + '</b>'; }).join(' • ') + '</p>' : '';
+    var altLine = accepted.length > 1 ? '<p class="muted" style="margin:4px 0 0">يُقبل أيضاً: ' + accepted.map(function (a) { return '<b dir="ltr">' + esc(a) + '</b>'; }).join(' • ') + '</p>' : '';
     return '<div class="sc-fb ' + (ok ? 'ok' : 'bad') + '">' +
       '<p class="sc-verdict">' + (ok ? ICO_OK + ' صحيح' : ICO_NO + ' ليس صحيح — الجواب: <b dir="ltr">' + esc(ex.answer) + '</b>') + '</p>' +
       altLine +
